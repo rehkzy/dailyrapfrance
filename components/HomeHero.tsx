@@ -2,6 +2,7 @@ import { Play, Flame, User, Clapperboard, Users, Globe, Swords, Tv, ChevronRight
 import LivePlayersBadge from "@/components/LivePlayersBadge";
 import StreakNudge from "@/components/StreakNudge";
 import DailyCard from "@/components/DailyCard";
+import { configToSearch, DEFAULT_CONFIG } from "@/lib/presets";
 
 /*
  * Accueil v3 — sobre, noir, la typo et les covers de la marque. Plus de mur de visages en
@@ -24,14 +25,20 @@ const MODES = [
   { href: "/jouer?mode=party", label: "Soirée TV", tag: "TV + tél.", Icon: Tv, hot: true },
 ];
 
-/* Les covers : les vraies, celles des playlists Spotify DailyRapFrance */
+/* Les covers : les vraies, celles des playlists Spotify DailyRapFrance. Chacune ouvre
+   directement le blind test de cette playlist (thème pl-*, solo, lancement immédiat). */
 const COVERS = [
-  { src: "/themes/playlists/pl-rap-fr-2026.jpg", alt: "Playlist Rap français" },
-  { src: "/themes/playlists/pl-radar.jpg", alt: "Playlist Dernières sorties" },
-  { src: "/themes/playlists/pl-nouvelle-gen.jpg", alt: "Playlist Nouvelle génération" },
-  { src: "/themes/playlists/pl-tiktok.jpg", alt: "Playlist Hits TikTok" },
-  { src: "/themes/playlists/pl-mood-triste.jpg", alt: "Playlist Mood triste" },
+  { id: "pl-rap-fr-2026", src: "/themes/playlists/pl-rap-fr-2026.jpg", alt: "Rap français 2026" },
+  { id: "pl-radar", src: "/themes/playlists/pl-radar.jpg", alt: "Dernières sorties" },
+  { id: "pl-nouvelle-gen", src: "/themes/playlists/pl-nouvelle-gen.jpg", alt: "Nouvelle génération" },
+  { id: "pl-tiktok", src: "/themes/playlists/pl-tiktok.jpg", alt: "Hits TikTok" },
+  { id: "pl-mood-triste", src: "/themes/playlists/pl-mood-triste.jpg", alt: "Mood triste" },
+  { id: "pl-perdu", src: "/themes/playlists/pl-perdu.jpg", alt: "Perdu(e)" },
+  { id: "pl-nouvel-an", src: "/themes/playlists/pl-nouvel-an.jpg", alt: "Nouvel an" },
+  { id: "pl-booba", src: "/themes/playlists/pl-booba.jpg", alt: "Booba prime" },
+  { id: "pl-ete", src: "/themes/playlists/pl-ete.jpg", alt: "Rap estival" },
 ];
+const playHref = (theme: string) => `/jouer?${configToSearch({ ...DEFAULT_CONFIG, theme }, { autostart: "1" })}`;
 
 function ModeGrid({ className = "" }: { className?: string }) {
   return (
@@ -47,11 +54,13 @@ function ModeGrid({ className = "" }: { className?: string }) {
   );
 }
 
-function CoverFan({ className = "" }: { className?: string }) {
+function CoverFan({ className = "", limit = COVERS.length }: { className?: string; limit?: number }) {
   return (
-    <div className={`h3-fan ${className}`} aria-hidden="true">
-      {COVERS.map((c, i) => (
-        <img key={c.src} src={c.src} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" style={{ "--i": i } as React.CSSProperties} />
+    <div className={`h3-fan ${className}`} aria-label="Blind tests des playlists DailyRapFrance">
+      {COVERS.slice(0, limit).map((c, i) => (
+        <a key={c.id} href={playHref(c.id)} title={`Blind test ${c.alt}`} aria-label={`Lancer le blind test ${c.alt}`} style={{ "--i": i } as React.CSSProperties}>
+          <img src={c.src} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+        </a>
       ))}
     </div>
   );
@@ -103,7 +112,7 @@ export default function HomeHero() {
               </ul>
             </div>
             <div className="h3-stage">
-              <CoverFan className="h3-fan-d" />
+              <CoverFan className="h3-fan-d" limit={3} />
             </div>
           </div>
 

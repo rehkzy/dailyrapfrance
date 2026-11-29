@@ -20,27 +20,25 @@
 
 /* L'éventail de covers : le seul visuel. Verre autour, ombre portée, légère rotation. */
 .h3-fan { position: relative; }
+.h3-fan a { display: block; position: absolute; width: var(--w); border-radius: 18px; transition: transform 0.6s var(--lg-gentle, ease); }
+.h3-fan a:active { transform: scale(0.96) !important; }
 .h3-fan img {
-  position: absolute; width: var(--w); aspect-ratio: 1; object-fit: cover; border-radius: 18px;
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: inherit;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-  transform: rotate(calc((var(--i) - 2) * 7deg)) translateY(calc(abs(var(--i) - 2) * 14px));
-  transform-origin: 50% 140%;
-  left: calc(50% - var(--w) / 2 + (var(--i) - 2) * var(--step));
-  transition: transform 0.6s var(--lg-gentle, ease);
 }
+.h3-fan a { transform-origin: 50% 140%; }
 /* Téléphone : bande d'éventail sous les boutons, débordant un peu des bords */
 /* Téléphone : une bande droite de covers (défile au doigt), pas d'éventail — propre */
 .h3-fan-m { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 22px 20px 6px; margin: 0; scroll-snap-type: x proximity; }
 .h3-fan-m::-webkit-scrollbar { display: none; }
-.h3-fan-m img { position: static; flex: 0 0 auto; width: 128px; transform: none; border-radius: 16px; scroll-snap-align: start; }
+.h3-fan-m a { position: static; flex: 0 0 auto; width: 128px; transform: none; border-radius: 16px; scroll-snap-align: start; }
 /* Ordinateur : grand éventail dans la colonne droite */
 /* Ordinateur : trois covers en éventail serré, à droite, jamais sous le titre */
 .h3-fan-d { --w: 270px; --step: 118px; height: 400px; }
-.h3-fan-d img { top: 40px; border-radius: 24px; }
-.h3-fan-d img:nth-child(n+4) { display: none; }
-.h3-fan-d img { left: calc(50% - var(--w) / 2 + (var(--i) - 1) * var(--step)); transform: rotate(calc((var(--i) - 1) * 8deg)) translateY(calc(abs(var(--i) - 1) * 16px)); }
-.h3-fan-d img:nth-child(2) { z-index: 2; }
-.h3-fan-d:hover img { transform: rotate(calc((var(--i) - 1) * 11deg)) translateY(calc(abs(var(--i) - 1) * 10px)); }
+.h3-fan-d a { top: 40px; border-radius: 24px; left: calc(50% - var(--w) / 2 + (var(--i) - 1) * var(--step)); transform: rotate(calc((var(--i) - 1) * 8deg)) translateY(calc(abs(var(--i) - 1) * 16px)); }
+.h3-fan-d a:nth-child(2) { z-index: 2; }
+.h3-fan-d:hover a { transform: rotate(calc((var(--i) - 1) * 11deg)) translateY(calc(abs(var(--i) - 1) * 10px)); }
+.h3-fan-d a:hover { z-index: 3; transform: rotate(0deg) translateY(-6px) scale(1.04); }
 .h3-stage { position: relative; }
 .h3-stage::before {
   content: ""; position: absolute; inset: 20% 6% 2% 6%; border-radius: 40px;
@@ -79,5 +77,5 @@
 .h3-facts { display: flex; gap: 26px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--ink-3); }
 .h3-facts b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--ink); line-height: 1; margin-bottom: 4px; }
 
-@media (prefers-reduced-motion: reduce) { .h3-fan img, .h3-mode { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .h3-fan a, .h3-mode { transition: none; } }
 .h3-m .h3-glow { opacity: 0.55; }
