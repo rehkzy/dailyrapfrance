@@ -1,4 +1,5 @@
 import { deezerFetch } from "@/lib/deezerTrack";
+import { spotifyPlaylistTracks } from "@/lib/spotifyPlaylist";
 /*
  * Tendances — ce qui s'écoute en ce moment, via les playlists éditoriales Deezer France (pas de clé).
  *   rap   : genre 116 (Rap/Hip-Hop), le cœur du média
@@ -50,7 +51,30 @@ export async function getTrending(kind: TrendKind = "rap", limit = 20): Promise<
   return playlistTracks(PLAYLISTS[kind], limit);
 }
 
-/** Dernières sorties rap FR (les ajouts les plus récents de la playlist nouveautés). */
+/* La playlist Radar Sorties de DailyRapFrance (Spotify) : Florian la met à jour à chaque
+   vague de sorties, la plus récente toujours en haut. C'est LA source des « Sorties » ; l'ordre
+   de la playlist est conservé tel quel (plus c'est haut, plus c'est récent). */
+const RADAR_SORTIES_SPOTIFY = "4v3Fs4airsfeUO6bLMc2St";
+
+/** Dernières sorties rap FR, du plus récent au plus ancien — l'ordre de la playlist Radar Sorties. */
 export async function getNewReleases(limit = 20): Promise<TrendTrack[]> {
+  try {
+    const tracks = await spotifyPlaylistTracks(RADAR_SORTIES_SPOTIFY, 60);
+    if (tracks.length >= 5) {
+      return tracks.slice(0, limit).map((t, i) => ({
+        id: t.id,
+        title: t.title,
+        artist: t.artist?.name ?? "",
+        artistId: t.artist?.id ?? 0,
+        cover: t.album?.cover_medium ?? t.album?.cover_big ?? "",
+        preview: t.preview || null,
+        link: `https://www.deezer.com/track/${t.id}`,
+        rank: i + 1,
+      }));
+    }
+  } catch {
+    /* repli Deezer ci-dessous */
+  }
+  // Repli : la playlist éditoriale Deezer, triée par date d'ajout.
   return playlistTracks(PLAYLISTS.sorties, limit, true);
 }
