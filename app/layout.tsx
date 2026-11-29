@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import "./globals.css";
+import "./liquid-glass.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -213,6 +214,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9972214408882751" crossOrigin="anonymous" data-drf-ads="1" />
       </head>
       <body className="font-sans antialiased">
+        {/* Réglage Liquid Glass (Paramètres › Apparence) appliqué avant le premier rendu, sans flash */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var g=localStorage.getItem('drf-glass');if(g==='tinted'||g==='clear')document.documentElement.setAttribute('data-glass',g)}catch(e){}" }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: toJsonLd(JSONLD_SITE) }}

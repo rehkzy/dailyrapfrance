@@ -1,0 +1,286 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   LIQUID GLASS — couche « chrome » de DailyRapFrance (novembre 2026)
+
+   Principe (HIG Apple, iOS 26 → 27) : le verre liquide sert à la COUCHE FONCTIONNELLE —
+   barres de navigation, dock, boutons, segments, champs, feuilles, toasts — qui flotte
+   au-dessus du contenu. Le contenu lui-même (cartes, affiches, listes) reste en matériau
+   standard : jamais de verre sur du verre, jamais de verre sur de grandes surfaces.
+
+   Recette du matériau (valeurs mesurées dans le kit Figma iOS 27 et transcrites pour le web,
+   voir seunghan91/ios27-design-system › materials.json) :
+     · fond teinté de la marque (noir-rouge) à alpha variable,
+     · backdrop blur + saturation : ce que le verre « réfracte » ce sont nos halos rouges,
+     · reflet spéculaire en haut (dégradé blanc très court),
+     · lisière claire (ring 0.75px) + bord sombre externe (nouveau iOS 27 : sépare du fond),
+     · ombre portée 8/48 pour le flottement.
+
+   Curseur de transparence iOS 27 (Réglages › Apparence › Liquid Glass) : reproduit par une
+   variable --lg-t (0 = entièrement teinté, 1 = ultra-transparent) qui pilote ensemble
+   l'opacité et le flou. Réglable dans Paramètres › Apparence (html[data-glass]).
+   `prefers-reduced-transparency` gagne toujours.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --lg-t: 0.5;
+  /* dérivés (courbes du kit : opacityScale 1.6 − 1.1t ; blurScale 0.5 + 0.8t) */
+  --lg-os: calc(1.6 - 1.1 * var(--lg-t));
+  --lg-bs: calc(0.5 + 0.8 * var(--lg-t));
+  --lg-a: min(0.96, calc(0.58 * var(--lg-os)));          /* alpha du fond : 0.93 → 0.29 */
+  --lg-a-strong: min(0.98, calc(0.72 * var(--lg-os)));   /* feuilles, tiroirs */
+  --lg-blur: calc(22px * var(--lg-bs));                  /* 11px → 29px */
+  --lg-blur-sm: calc(14px * var(--lg-bs));
+  --lg-tint: 18, 9, 11;                                  /* noir-rouge de la charte */
+  --lg-rim: rgba(255, 255, 255, 0.22);                   /* lisière lumineuse (haut) */
+  --lg-ring: rgba(255, 255, 255, 0.11);                  /* anneau gris clair 0.75px */
+  --lg-edge: rgba(0, 0, 0, 0.5);                         /* bord sombre externe (iOS 27) */
+  --lg-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --lg-shadow-sm: 0 8px 15px rgba(0, 0, 0, 0.18);
+  --lg-r-lg: 34px;
+  --lg-r-md: 22px;
+  --lg-r-sm: 16px;
+  /* ressorts (approximations CSS des UISpringTimingParameters) */
+  --lg-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lg-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --lg-stiff: cubic-bezier(0.5, 0, 0.75, 0);
+}
+html[data-glass="tinted"] { --lg-t: 0.15; }
+html[data-glass="clear"] { --lg-t: 0.85; }
+@media (prefers-reduced-transparency: reduce) {
+  :root, html[data-glass] { --lg-t: 0; }
+}
+
+/* ── Le matériau ─────────────────────────────────────────────────────────── */
+.lg,
+.nav-panel,
+.brand-dock,
+.sheet,
+.drawer-sheet,
+.toast,
+.live-toast,
+.segmented,
+.chip,
+.filter-pill,
+.answer-input,
+.back-to-top,
+.choice,
+.action-row,
+.hub-link,
+.mode-tile,
+.lobby-bar,
+.feed-rail-btn,
+.help-tip-pop,
+.dm-menu,
+.dm-composer,
+.chat-sheet,
+.dm-sheet,
+.notif-chip,
+.glass,
+.glass-strong,
+.tabbar,
+.dock,
+.swipe-btn,
+.swipe-cat,
+.swipe-play-pill,
+.theme-row-more {
+  --_a: var(--lg-a);
+  background-color: rgba(var(--lg-tint), var(--_a));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.65) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.65) brightness(1.04);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 0.75px var(--lg-ring),
+    0 0 0 1px var(--lg-edge),
+    var(--lg-shadow);
+}
+/* Petits contrôles : blur plus léger, ombre courte (kit : Regular / Small) */
+.chip, .filter-pill, .answer-input, .nav-item, .feed-rail-btn, .swipe-cat, .swipe-play-pill, .notif-chip, .back-to-top, .toast, .live-toast {
+  backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),
+    inset 0 0 0 0.75px var(--lg-ring),
+    0 0 0 1px var(--lg-edge),
+    var(--lg-shadow-sm);
+}
+/* Surfaces épaisses : feuilles et tiroirs, plus teintés pour la lisibilité du texte long */
+.sheet, .drawer-sheet, .chat-sheet, .dm-sheet, .dm-menu, .help-tip-pop { --_a: var(--lg-a-strong); }
+.sheet { border-radius: var(--lg-r-lg) var(--lg-r-lg) 0 0; border: 0; }
+@media (min-width: 640px) { .sheet { border-radius: var(--lg-r-lg); } }
+.drawer-sheet { border: 0 !important; border-radius: var(--lg-r-lg) var(--lg-r-lg) 0 0 !important; }
+.sheet-backdrop, .dm-sheet-backdrop, .dm-menu-backdrop { background: rgba(0, 0, 0, 0.42); backdrop-filter: blur(10px) saturate(0.9); -webkit-backdrop-filter: blur(10px) saturate(0.9); }
+
+/* ── En-tête : effet de bord de défilement (iOS 27 « uniform top bar ») ────────
+   En haut de page : transparent, le logo et les liens flottent sur le contenu.
+   Dès que le contenu défile dessous : barre uniforme en verre. ────────────── */
+.nav-panel {
+  border: 0 !important;
+  transition: background-color 0.35s var(--lg-gentle), box-shadow 0.35s var(--lg-gentle), backdrop-filter 0.35s var(--lg-gentle);
+}
+.nav-panel[data-scrolled="false"] {
+  background-color: rgba(var(--lg-tint), 0);
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.nav-panel[data-scrolled="false"]::after { opacity: 0; }
+/* flou progressif sous la barre quand on a défilé : le contenu « passe sous le verre » */
+.nav-panel::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(var(--lg-tint), calc(var(--_a) * 0.55)), rgba(var(--lg-tint), 0));
+  opacity: 1;
+  transition: opacity 0.35s var(--lg-gentle);
+}
+.nav-panel { border-radius: 0 0 var(--lg-r-md) var(--lg-r-md) !important; }
+.nav-panel[data-scrolled="false"] { border-radius: 0 !important; }
+/* Liens de la barre : le lien actif est une pilule de verre clair, pas un bloc blanc */
+.nav-item { border-radius: 999px; }
+.nav-item[data-active="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0505;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Dock mobile : indicateur « goutte » qui glisse entre les onglets ───────── */
+.brand-dock { border: 0; overflow: visible; }
+.brand-dock-ind {
+  position: absolute;
+  top: 7px; bottom: 7px;
+  width: calc((100% - 84px) / 4 - 10px);
+  left: calc(5px + var(--i, 0) * ((100% - 84px) / 4) + var(--skip, 0) * 84px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 0.75px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  pointer-events: none;
+  transition: left 0.45s var(--lg-snappy), width 0.45s var(--lg-snappy), opacity 0.2s;
+}
+.brand-dock-ind[data-hidden="true"] { opacity: 0; }
+.brand-dock-item { position: relative; z-index: 1; }
+.brand-dock-item[data-active="true"] .brand-dock-label::after { display: none; }
+.brand-dock-item[data-active="true"] { color: #fff; }
+.brand-dock-item[data-active="true"] svg { color: var(--red-glow); }
+/* Le disque Jouer : verre rouge « prominent » (glassProminent), signature conservée */
+.brand-dock-play {
+  border: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(145deg, #ff3b4e 0%, #f0001c 55%, #9a0012 130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 6px rgba(80, 0, 10, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 0 0 4px rgba(var(--lg-tint), var(--_a, 0.8)),
+    0 14px 34px rgba(240, 0, 28, 0.5);
+  transition: transform 0.3s var(--lg-snappy), box-shadow 0.3s;
+}
+.brand-dock-play:active { transform: scale(0.92); }
+
+/* ── Boutons principaux : verre rouge « prominent » ──────────────────────────
+   Le sticker à ombre décalée devient une pilule de verre teintée rouge : même rouge,
+   même typo, mais un reflet en haut, une lisière, un bord sombre, et un enfoncement
+   élastique au lieu de la translation. ───────────────────────────────────── */
+.sticker, .btn-primary, .game-btn-primary, .action-row[data-primary="true"], .choice[data-primary="true"], .filter-pill.is-active, .chip[data-active="true"] {
+  border-radius: var(--lg-r-sm) !important;
+  border: 0;
+  background-color: var(--red);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(135deg, #ff3b4e 0%, #f0001c 60%, #c40016 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 10px 28px rgba(240, 0, 28, 0.35);
+  transform: none;
+  transition: transform 0.35s var(--lg-snappy), box-shadow 0.25s, filter 0.2s;
+}
+.sticker:hover, .btn-primary:hover, .game-btn-primary:hover:not(:disabled) { filter: brightness(1.08); background-color: var(--red); transform: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.45), 0 14px 34px rgba(240, 0, 28, 0.45); }
+.sticker:active, .btn-primary:active, .game-btn-primary:active:not(:disabled), .choice[data-primary="true"]:active { transform: scale(0.965); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(240, 0, 28, 0.35); }
+.sticker-sm { border-radius: 13px !important; }
+.sticker { border-radius: 18px !important; }
+.filter-pill.is-active, .chip[data-active="true"] { border-radius: 999px !important; }
+/* Bouton fantôme : verre clair */
+.sticker-ghost, .game-btn-dark {
+  background-color: rgba(var(--lg-tint), var(--lg-a));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 45%);
+  backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.5);
+  -webkit-backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.5);
+  border: 0;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 0 0 0.75px var(--lg-ring), 0 0 0 1px var(--lg-edge), var(--lg-shadow-sm);
+  transform: none;
+}
+.sticker-ghost:hover, .game-btn-dark:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.1); transform: none; }
+.sticker-ghost:active, .game-btn-dark:active:not(:disabled) { transform: scale(0.965); }
+
+/* ── Segments, chips, champs ─────────────────────────────────────────────── */
+.segmented { border-radius: 999px; padding: 4px; }
+.segmented > button, .segmented > a { border-radius: 999px; transition: background-color 0.3s var(--lg-gentle), color 0.2s, transform 0.3s var(--lg-snappy); }
+.segmented > button[aria-pressed="true"], .segmented > a[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0505;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.segmented > button:not([aria-pressed="true"]):hover, .segmented > a:not([aria-pressed="true"]):hover { background: rgba(255, 255, 255, 0.08); }
+.chip, .filter-pill { border: 0; color: var(--ink-2); }
+.chip:hover, .filter-pill:hover { background-color: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.answer-input { border: 0; border-radius: var(--lg-r-sm); }
+.answer-input:focus { background-color: rgba(var(--lg-tint), var(--lg-a)); box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 0 0 0.75px var(--lg-ring), 0 0 0 1px var(--lg-edge), 0 0 0 3px rgba(240, 0, 28, 0.35), var(--lg-shadow-sm); }
+
+/* ── Rangées-boutons (choice, action-row, hub-link, mode-tile) ───────────── */
+.choice, .action-row, .hub-link, .mode-tile { border: 0; }
+.choice { border-radius: var(--lg-r-md); }
+.choice:hover, .action-row:hover, .hub-link:hover { background-color: rgba(255, 255, 255, 0.09); }
+.choice:active, .action-row:active, .hub-link:active, .mode-tile:active { transform: scale(0.98); transition-timing-function: var(--lg-snappy); }
+.choice[data-primary="true"] { border-radius: var(--lg-r-md) !important; }
+.theme-row-more { border: 0; }
+
+/* ── Toasts : pilules de verre qui apparaissent par ressort ──────────────── */
+.toast, .live-toast { border: 0; animation: lg-appear 0.3s var(--lg-snappy); }
+@keyframes lg-appear {
+  from { opacity: 0; transform: translateX(-50%) scale(0.85); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.live-toast { animation-name: lg-appear-plain; }
+@keyframes lg-appear-plain {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+.sheet { animation: lg-sheet 0.5s var(--lg-gentle); }
+@keyframes lg-sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.back-to-top { border: 0; }
+
+/* ── Cartes de contenu : matériau standard, rayons harmonisés avec le verre ──
+   (pas de blur : c'est la couche contenu — on aligne seulement le vocabulaire) ── */
+.ticket, .card { border-radius: var(--lg-r-md); border-color: rgba(255, 255, 255, 0.09); }
+.card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.25), 0 10px 30px -12px rgba(0, 0, 0, 0.4); }
+
+/* ── Sélecteur de thème : barre collante en verre ────────────────────────── */
+#theme-picker > .sticky {
+  background-color: rgba(var(--lg-tint), var(--lg-a-strong)) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.6);
+  border-radius: 0 0 var(--lg-r-md) var(--lg-r-md);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 1px 0 var(--lg-edge), 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Mouvement réduit : fondu seul, pas de ressort ni d'échelle ──────────── */
+@media (prefers-reduced-motion: reduce) {
+  .brand-dock-ind, .segmented > button, .segmented > a, .sticker, .btn-primary, .nav-panel { transition: opacity 0.2s ease, background-color 0.2s ease; }
+  .toast, .live-toast, .sheet { animation: lg-fade 0.2s ease; }
+  @keyframes lg-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Cover de playlist : elle porte déjà son titre et son logo — pas d'étiquette par-dessus */
+.theme-poster[data-plain] .theme-poster-tag { display: none; }
+.theme-poster[data-plain] .theme-poster-label { right: 12px; }

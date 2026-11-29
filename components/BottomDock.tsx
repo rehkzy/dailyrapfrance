@@ -40,9 +40,14 @@ export default function BottomDock() {
       </a>
     );
   };
+  // Indicateur « goutte » : position de l'onglet actif (0,1 à gauche du disque ; 2,3 à droite)
+  const all = [...LEFT, ...RIGHT];
+  const activeIdx = all.findIndex((i) => i.match(pathname));
+  const indStyle = { "--i": activeIdx < 0 ? 0 : activeIdx, "--skip": activeIdx >= 2 ? 1 : 0 } as React.CSSProperties;
   return (
     <nav className="brand-dock-wrap lg:hidden" aria-label="Menu principal">
       <div className="brand-dock">
+        <span className="brand-dock-ind" style={indStyle} data-hidden={activeIdx < 0} aria-hidden="true" />
         {LEFT.map((i) => <Item key={i.href} {...i} />)}
         <a href="/jouer" aria-label="Jouer" aria-current={onPlay ? "page" : undefined} className="brand-dock-play" data-active={onPlay}>
           <BrandMark size={24} className="text-white" />

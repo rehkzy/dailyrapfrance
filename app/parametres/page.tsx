@@ -9,6 +9,7 @@ import AccountSecurity from "@/components/AccountSecurity";
 import HelpLinks from "@/components/HelpLinks";
 import SoundSettings from "@/components/SoundSettings";
 import ProfileViewsToggle from "@/components/ProfileViewsToggle";
+import GlassSetting from "@/components/GlassSetting";
 import SignInCta from "@/components/SignInCta";
 import ShareProfileCard from "@/components/ShareProfileCard";
 import { loadProfileBundle } from "@/lib/profileData";
@@ -85,6 +86,9 @@ export default async function ParametresPage() {
 
       <h2 className="stage-kicker mt-10 mb-2.5">Confidentialité</h2>
       <ProfileViewsToggle userId={user.id} initialOn={profile?.profile_views_on !== false} />
+
+      <h2 className="stage-kicker mt-10 mb-2.5">Apparence</h2>
+      <GlassSetting />
 
       <h2 className="stage-kicker mt-10 mb-2.5">Son et notifications</h2>
       <SoundSettings />

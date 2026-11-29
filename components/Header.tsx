@@ -153,7 +153,17 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(true);
   const pathname = usePathname();
+
+  // Effet de bord de défilement (Liquid Glass) : transparent tout en haut, barre de verre
+  // uniforme dès que le contenu passe dessous.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -173,7 +183,7 @@ export default function Header() {
   // En mode app (écran d'accueil iOS, barre de statut translucide), le header passait sous
   // l'heure et la batterie dès qu'on scrollait : on réserve la zone sûre en haut.
   return (
-    <header className="nav-panel sticky top-0 z-50 rounded-none border-x-0 border-t-0" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+    <header className="nav-panel sticky top-0 z-50 rounded-none border-x-0 border-t-0" data-scrolled={scrolled || open} style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center gap-3">
         <a href="/" className="flex items-center shrink-0 group/logo" aria-label="DailyRapFrance — accueil">
           <img
@@ -199,7 +209,7 @@ export default function Header() {
           {!onGame && (
             <a
               href="/jouer"
-              className="hidden lg:inline-flex items-center gap-2 h-10 pl-3 pr-5 whitespace-nowrap shrink-0 rounded-full bg-gold hover:bg-glow text-white text-sm font-bold transition-colors shadow-brand"
+              className="sticker !rounded-full !min-h-0 hidden lg:inline-flex items-center gap-2 h-10 pl-3 pr-5 whitespace-nowrap shrink-0 text-white !text-sm font-bold"
             >
               <BrandMark size={18} className="text-white" />
               Jouer

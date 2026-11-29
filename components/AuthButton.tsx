@@ -56,8 +56,8 @@ export default function AuthButton({ variant = "desktop" }: { variant?: "desktop
     return (
       <button
         onClick={signIn}
-        className={`bg-gold text-white rounded-full text-xs font-medium whitespace-nowrap shrink-0 hover:bg-glow transition-colors ${
-          variant === "mobile" ? "w-full py-3 text-sm" : "px-4 py-1.5"
+        className={`sticker !rounded-full !min-h-0 text-white font-semibold whitespace-nowrap shrink-0 ${
+          variant === "mobile" ? "w-full h-12 !text-[15px]" : "h-9 !px-4 !text-xs"
         }`}
       >
         Se connecter
