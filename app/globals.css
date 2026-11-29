@@ -38,7 +38,8 @@ body {
   content: "";
   position: absolute;
   border-radius: 50%;
-  opacity: 0.35;
+  /* 0.35 → 0.16 (accueil v3) : le rouge reste une lueur que le verre réfracte, plus un dégradé plein écran */
+  opacity: 0.16;
 }
 
 .bg-orbs::before {

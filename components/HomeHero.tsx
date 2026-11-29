@@ -1,0 +1,131 @@
+import { Play, Flame, User, Clapperboard, Users, Globe, Swords, Tv, ChevronRight } from "lucide-react";
+import LivePlayersBadge from "@/components/LivePlayersBadge";
+import StreakNudge from "@/components/StreakNudge";
+import DailyCard from "@/components/DailyCard";
+
+/*
+ * Accueil v3 — sobre, noir, la typo et les covers de la marque. Plus de mur de visages en
+ * bichromie ni de dégradé plein écran : UN visuel (les covers des playlists, celles que Florian
+ * a faites), une promesse, un bouton.
+ *
+ * Deux expériences, pas une page responsive :
+ *  · Téléphone : un écran d'app. Promesse courte, Jouer sous le pouce, puis les six modes en
+ *    grille d'icônes (comme un écran d'accueil iOS), puis le défi de la semaine.
+ *  · Ordinateur : page éditoriale sur deux colonnes — le texte à gauche, un éventail de covers
+ *    dans un cadre de verre à droite ; en dessous, le défi et la partie libre côte à côte.
+ */
+
+const MODES = [
+  { href: "/jouer?mode=solo", label: "Solo", tag: "1 joueur", Icon: User },
+  { href: "/jouer?mode=clips", label: "Le clip", tag: "Vidéo", Icon: Clapperboard },
+  { href: "/jouer?mode=local", label: "Entre potes", tag: "1 téléphone", Icon: Users },
+  { href: "/jouer?mode=online", label: "En ligne", tag: "Un lien", Icon: Globe },
+  { href: "/jouer?mode=online&match=1v1", label: "Matchmaking", tag: "1 vs 1", Icon: Swords },
+  { href: "/jouer?mode=party", label: "Soirée TV", tag: "TV + tél.", Icon: Tv, hot: true },
+];
+
+/* Les covers : les vraies, celles des playlists Spotify DailyRapFrance */
+const COVERS = [
+  { src: "/themes/playlists/pl-rap-fr-2026.jpg", alt: "Playlist Rap français" },
+  { src: "/themes/playlists/pl-radar.jpg", alt: "Playlist Dernières sorties" },
+  { src: "/themes/playlists/pl-nouvelle-gen.jpg", alt: "Playlist Nouvelle génération" },
+  { src: "/themes/playlists/pl-tiktok.jpg", alt: "Playlist Hits TikTok" },
+  { src: "/themes/playlists/pl-mood-triste.jpg", alt: "Playlist Mood triste" },
+];
+
+function ModeGrid({ className = "" }: { className?: string }) {
+  return (
+    <nav className={`h3-modes ${className}`} aria-label="Façons de jouer">
+      {MODES.map((m) => (
+        <a key={m.href} href={m.href} className="h3-mode" data-hot={m.hot || undefined}>
+          <span className="h3-mode-ic"><m.Icon size={22} strokeWidth={2.2} /></span>
+          <span className="h3-mode-label">{m.label}</span>
+          <span className="h3-mode-tag">{m.tag}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function CoverFan({ className = "" }: { className?: string }) {
+  return (
+    <div className={`h3-fan ${className}`} aria-hidden="true">
+      {COVERS.map((c, i) => (
+        <img key={c.src} src={c.src} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" style={{ "--i": i } as React.CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
+export default function HomeHero() {
+  return (
+    <>
+      {/* ───────── Téléphone : écran d'app ───────── */}
+      <section className="h3 h3-m lg:hidden" aria-labelledby="h3-title-m">
+        <div className="h3-glow" aria-hidden="true" />
+        <div className="relative px-5 pt-6 pb-2">
+          <div className="mb-4"><LivePlayersBadge /></div>
+          <h1 id="h3-title-m" className="h3-title">Reconnais le son<br /><em>avant tes potes.</em></h1>
+          <p className="h3-sub">Le blind test rap français. Gratuit, sans application.</p>
+          <div className="mt-5 flex flex-col gap-2.5">
+            <a href="/jouer" className="sticker w-full h-14 text-base"><Play size={18} fill="currentColor" /> Jouer</a>
+            <a href="/blindtest/defi" className="sticker sticker-ghost w-full h-12 text-sm"><Flame size={16} /> Le défi de la semaine</a>
+          </div>
+          <StreakNudge />
+        </div>
+        <CoverFan className="h3-fan-m" />
+        <div className="px-5 pt-1">
+          <p className="h3-kicker">Comment tu joues ?</p>
+          <ModeGrid />
+          <div className="mt-5"><DailyCard /></div>
+        </div>
+      </section>
+
+      {/* ───────── Ordinateur : éditorial, deux colonnes ───────── */}
+      <section className="h3 h3-d hidden lg:block" aria-labelledby="h3-title-d">
+        <div className="h3-glow" aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-10">
+          <div className="grid grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+            <div>
+              <div className="mb-6"><LivePlayersBadge /></div>
+              <h1 id="h3-title-d" className="h3-title h3-title-d">Reconnais le son<br /><em>avant tes potes.</em></h1>
+              <p className="h3-sub max-w-md">Le blind test rap français. 190 thèmes, six façons de jouer, seul ou à huit, sur téléphone ou sur la TV. Gratuit.</p>
+              <div className="mt-8 flex items-center gap-3">
+                <a href="/jouer" className="sticker h-14 px-8 text-base"><Play size={18} fill="currentColor" /> Jouer maintenant</a>
+                <a href="/blindtest/defi" className="sticker sticker-ghost h-14 px-6 text-sm"><Flame size={16} /> Le défi de la semaine</a>
+              </div>
+              <StreakNudge />
+              <ul className="h3-facts" aria-label="En bref">
+                <li><b>190</b> thèmes</li>
+                <li><b>6</b> façons de jouer</li>
+                <li><b>30 s</b> par extrait</li>
+                <li><b>0</b> application à installer</li>
+              </ul>
+            </div>
+            <div className="h3-stage">
+              <CoverFan className="h3-fan-d" />
+            </div>
+          </div>
+
+          <ModeGrid className="h3-modes-d mt-14" />
+
+          <div className="grid gap-4 grid-cols-[1.15fr_1fr] items-stretch mt-10">
+            <DailyCard />
+            <div className="free-card p-8 flex flex-col">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted mb-5">
+                <span className="w-2 h-2 rounded-full bg-white/60" aria-hidden="true" />
+                Partie libre
+              </span>
+              <h2 className="poster-title text-4xl xl:text-5xl max-w-md">Je choisis mon mode et mon thème.</h2>
+              <p className="mt-3 text-base text-ink-muted max-w-md">Artistes, époques, styles, régions, tes playlists : tu règles, tu lances.</p>
+              <div className="mt-auto pt-6 flex items-center gap-3">
+                <a href="/jouer" className="sticker h-14 px-7 text-base"><Play size={18} fill="currentColor" /> Lancer une partie</a>
+                <a href="/blindtest" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-muted hover:text-ink">Tous les thèmes <ChevronRight size={16} /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,5 +1,5 @@
 import { ArrowRight, User, Users, Globe, Swords, Tv, QrCode, Smartphone, Flame, Timer, Skull, Shuffle, Trophy, Clapperboard, Sparkles, Play, CalendarDays } from "lucide-react";
-import DailyCard from "@/components/DailyCard";
+import HomeHero from "@/components/HomeHero";
 import SavedPresets from "@/components/SavedPresets";
 import LiveCounters from "@/components/LiveCounters";
 import HomeFaq from "@/components/HomeFaq";
@@ -15,13 +15,9 @@ import TrendingStrip from "@/components/TrendingStrip";
 import NewsList from "@/components/NewsList";
 import { getNews } from "@/lib/news";
 import { ChevronRight, Newspaper, Gift, Info } from "lucide-react";
-import LivePlayersBadge from "@/components/LivePlayersBadge";
-import StreakNudge from "@/components/StreakNudge";
 import { AppStoreCallout } from "@/components/AppComingSoon";
 import { THEME_OPTIONS } from "@/lib/themes";
 import { themeSlug } from "@/lib/seo";
-import { resolveArtist } from "@/lib/deezerArtist";
-import { artworkAt } from "@/lib/artworkSize";
 
 /*
  * Accueil v2 — construit autour d'une seule idée : on vient ici pour jouer, maintenant ou
@@ -82,71 +78,11 @@ const POPULAR_THEME_LINKS = THEME_OPTIONS.filter((t) => t.id !== "mix")
 
 export const revalidate = 1800;
 
-// Les visages du mur d'accueil : les têtes d'affiche des thèmes artiste, résolues côté
-// serveur (cache 24 h chez Deezer, page régénérée toutes les 30 min).
-const WALL_ARTISTS = ["Jul", "Ninho", "SCH", "PNL", "Aya Nakamura", "Gazo", "Werenoi", "Tiakola", "Damso", "Nekfeu", "Booba", "SDM"];
-
 export default async function Home() {
-  const [news, wallRaw] = await Promise.all([
-    getNews(4).then((n) => n.slice(0, 4)),
-    Promise.all(WALL_ARTISTS.map((n) => resolveArtist(n).catch(() => null))),
-  ]);
-  const wall = wallRaw.filter((a): a is NonNullable<typeof a> => !!a?.picture_medium);
+  const news = await getNews(4).then((n) => n.slice(0, 4));
   return (
     <>
-      {/* Hero : la promesse en une ligne, puis directement le défi de la semaine. */}
-      <section className="relative overflow-hidden hero">
-        {/* Le mur : les visages du rap FR en bichromie, comme sur les affiches de thème. */}
-        {wall.length > 0 && (
-          <div className="hero-wall" aria-hidden="true">
-            {wall.map((a, i) => (
-              <img key={a.id} src={artworkAt(a.picture_medium!, 1000)} alt="" loading={i < 4 ? "eager" : "lazy"} decoding="async" />
-            ))}
-          </div>
-        )}
-        <div className="hero-mark" aria-hidden="true"><BrandMark size={520} /></div>
-        <div className="hero-fade" aria-hidden="true" />
-        <div className="relative z-[2] max-w-5xl mx-auto px-5 sm:px-6 pt-12 sm:pt-20 pb-8">
-          <div className="mb-4"><LivePlayersBadge /></div>
-          <h1 className="poster-title text-[2.75rem] sm:text-6xl md:text-7xl max-w-3xl">
-            Reconnais le son <span className="hero-accent">avant tes potes.</span>
-          </h1>
-          <p className="text-base sm:text-lg text-ink-muted mt-3 mb-6 max-w-xl">Le blind test rap français. Gratuit, seul, entre potes, en ligne ou sur la TV.</p>
-          <div className="flex flex-wrap items-center gap-3 mb-10">
-            <a href="/jouer" className="sticker h-14 px-8 text-base"><Play size={18} fill="currentColor" /> Jouer maintenant</a>
-            <a href="/blindtest/defi" className="sticker sticker-ghost h-14 px-6 text-sm"><Flame size={16} /> Le défi de la semaine</a>
-          </div>
-          <StreakNudge />
-
-          {/* Deux façons de commencer, à égalité : le défi commun, ou une partie comme on veut. */}
-          <div className="grid gap-4 md:grid-cols-[1.15fr_1fr] md:items-stretch">
-            <DailyCard />
-            <div className="free-card p-6 sm:p-8 flex flex-col">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted mb-5">
-                <span className="w-2 h-2 rounded-full bg-white/60" aria-hidden="true" />
-                Partie libre
-              </span>
-              <h2 className="poster-title text-3xl sm:text-4xl md:text-5xl max-w-md">Je choisis mon mode et mon thème.</h2>
-              <p className="mt-3 text-sm sm:text-base text-ink-muted max-w-md">Plus de 80 thèmes. Seul, entre potes, en ligne ou sur la TV.</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {[
-                  { href: "/jouer?mode=solo", l: "Solo" },
-                  { href: "/jouer?mode=clips", l: "Devine le clip" },
-                  { href: "/jouer?mode=local", l: "Entre potes" },
-                  { href: "/jouer?mode=online", l: "Inviter mes amis" },
-                  { href: "/jouer?mode=online&match=1v1", l: "Matchmaking" },
-                  { href: "/jouer?mode=party", l: "Soirée TV" },
-                ].map((m) => (
-                  <a key={m.href} href={m.href} className="h-9 px-3.5 rounded-full bg-white/8 border border-white/10 text-xs font-semibold hover:bg-white/14 inline-flex items-center">{m.l}</a>
-                ))}
-              </div>
-              <div className="mt-auto pt-6">
-                <a href="/jouer" className="sticker w-full h-14 text-base"><Play size={18} fill="currentColor" /> Lancer une partie</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Connecté : le fil des potes, et les soirées enregistrées */}
       <ActivityFeed />
