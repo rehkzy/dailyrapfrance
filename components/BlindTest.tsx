@@ -24,7 +24,6 @@ import { gimmicksOf, isSoundbiteTheme } from "@/lib/gimmicks";
 import { lockScroll, unlockScroll } from "@/lib/scrollLock";
 import { qcmStageOrder, qcmStageOptions, qcmIsCorrect, qcmCorrectLabel } from "@/lib/qcmStages";
 import EmailAuthForm from "@/components/EmailAuthForm";
-import AdSlot from "@/components/AdSlot";
 import SoundCheck from "@/components/SoundCheck";
 import ReviewPrompt from "@/components/ReviewPrompt";
 import SeasonBanner from "@/components/SeasonBanner";
@@ -1517,7 +1516,6 @@ export default function BlindTest() {
                     <span className="min-w-0 flex-1"><b>Mode découverte</b> : {GUEST_ROUNDS} manches en QCM, avec un peu de pub. <button type="button" onClick={() => setShowAuth(true)} className="underline font-semibold">Un compte gratuit</button> enlève la pub et ouvre tout : score, classement, potes, salons.</span>
                   </div>
                 )}
-                {guest && <AdSlot slot="setup" className="mt-4" />}
               </div>
 
               <details className="group adv-card ticket mb-6 lg:mb-0" open={wide || undefined}>
@@ -1667,7 +1665,6 @@ export default function BlindTest() {
           <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10 lg:items-start">
           <div>
           <h2 className="stage-title mt-4 mb-5">{solo ? (perfect === roundOutcomes.length && perfect > 0 ? "Sans faute." : topScore >= roundOutcomes.length * 2 ? "Solide." : "Fini.") : `${ranked[0]?.name} gagne.`}</h2>
-          {guest && <AdSlot slot="final" className="mb-5" />}
           {user && solo && <ReviewPrompt userId={user.id} />}
 
           <ResultTicket

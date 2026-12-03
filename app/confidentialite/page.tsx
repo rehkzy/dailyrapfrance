@@ -7,7 +7,7 @@ export const metadata = {
 /* Page demandée par Google (écran de consentement OAuth) et utile à tout le monde : complète
    mais en français clair. Google vérifie qu'elle détaille précisément les données collectées,
    leur usage, leur partage, leur conservation, et les droits de l'utilisateur. */
-const UPDATED = "4 novembre 2026";
+const UPDATED = "4 décembre 2026";
 
 export default function ConfidentialitePage() {
   return (
@@ -34,7 +34,8 @@ export default function ConfidentialitePage() {
           <h3>Si tu joues sans compte</h3>
           <ul>
             <li>Aucune donnée nominative. Tes scores, réglages et parties restent dans ton navigateur (stockage local).</li>
-            <li>Une mesure d&apos;audience : pages vues, pays et ville approximatifs (déduits de l&apos;adresse IP), type d&apos;appareil et navigateur, page d&apos;origine. L&apos;adresse IP est utilisée pour cette déduction et pour la sécurité (anti-abus), sans profil publicitaire.</li>
+            <li>Une mesure d&apos;audience : pages vues, pays et ville approximatifs (déduits de l&apos;adresse IP), type d&apos;appareil et navigateur, page d&apos;origine. L&apos;adresse IP est utilisée pour cette déduction et pour la sécurité (anti-abus).</li>
+            <li>Des publicités Google AdSense sont affichées aux visiteurs sans compte (voir la section « Publicité » ci-dessous). Avec un compte, tu ne vois aucune publicité.</li>
           </ul>
           <h3>Si tu crées un compte</h3>
           <ul>
@@ -73,7 +74,7 @@ export default function ConfidentialitePage() {
               <tr><td>E-mails liés au compte (bienvenue, sécurité)</td><td>E-mail</td><td>Exécution du service</td></tr>
             </tbody>
           </table>
-          <p className="mt-3">Nous ne faisons ni revente de données, ni publicité ciblée, ni profilage. Nous ne prenons aucune décision automatisée ayant un effet juridique sur toi.</p>
+          <p className="mt-3">Nous ne vendons pas tes données. La seule publicité du site est celle de Google AdSense, affichée aux visiteurs sans compte, sur la base de ton consentement (voir « Publicité »). Nous ne prenons aucune décision automatisée ayant un effet juridique sur toi.</p>
         </div>
 
         <div>
@@ -82,7 +83,7 @@ export default function ConfidentialitePage() {
           <ul>
             <li><strong className="text-ink">Supabase</strong> (base de données, authentification, temps réel, stockage des avatars) — hébergement dans l&apos;Union européenne.</li>
             <li><strong className="text-ink">Vercel</strong> (hébergement du site, protection contre les abus).</li>
-            <li><strong className="text-ink">Google</strong> (connexion avec Google ; mesure d&apos;audience via Google Analytics, anonymisée).</li>
+            <li><strong className="text-ink">Google</strong> (connexion avec Google ; mesure d&apos;audience via Google Analytics, anonymisée ; publicité Google AdSense pour les visiteurs sans compte).</li>
             <li><strong className="text-ink">Deezer et YouTube</strong> (extraits audio et clips du blind test) : ton navigateur charge les extraits directement depuis leurs serveurs ; nous ne leur transmettons pas ton compte.</li>
             <li><strong className="text-ink">Resend</strong> (envoi des e-mails liés au compte).</li>
           </ul>
@@ -122,7 +123,24 @@ export default function ConfidentialitePage() {
 
         <div>
           <h2>8. Cookies et stockage local</h2>
-          <p>Uniquement ce qui est nécessaire : le cookie de session de connexion, un cookie de parrainage (30 jours, pour attribuer ton inscription à la personne qui t&apos;a invité), et le stockage local du navigateur pour tes réglages et parties hors compte. Google Analytics est configuré sans cookie publicitaire. Aucun cookie tiers de publicité.</p>
+          <p>Cookies du site : le cookie de session de connexion, un cookie de parrainage (30 jours, pour attribuer ton inscription à la personne qui t&apos;a invité), et le stockage local du navigateur pour tes réglages et parties hors compte. Google Analytics est configuré sans cookie publicitaire.</p>
+          <p className="mt-2">Cookies publicitaires (visiteurs sans compte uniquement) : ceux de Google et de ses partenaires, décrits ci-dessous. Ils ne sont déposés qu&apos;après ton choix dans le message de consentement affiché à ta première visite.</p>
+        </div>
+
+        <div id="publicite">
+          <h2>Publicité</h2>
+          <p>Pour financer le jeu gratuit, DailyRapFrance affiche des annonces <strong className="text-ink">Google AdSense</strong> aux visiteurs qui n&apos;ont pas de compte. Avec un compte, il n&apos;y a aucune publicité.</p>
+          <ul>
+            <li>Des fournisseurs tiers, y compris Google, utilisent des cookies pour diffuser des annonces en fonction de tes visites précédentes sur ce site ou sur d&apos;autres sites.</li>
+            <li>Les cookies publicitaires de Google permettent à Google et à ses partenaires de diffuser des annonces en fonction de tes visites sur ce site et/ou sur d&apos;autres sites Internet.</li>
+            <li>Tu peux désactiver la publicité personnalisée dans les{" "}
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-glow font-semibold">paramètres des annonces Google</a>, ou désactiver les cookies de fournisseurs tiers sur{" "}
+              <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-glow font-semibold">aboutads.info</a> et{" "}
+              <a href="https://www.youronlinechoices.com/fr/" target="_blank" rel="noopener noreferrer" className="text-glow font-semibold">youronlinechoices.com</a>.</li>
+            <li>Comment Google utilise les données des sites partenaires :{" "}
+              <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener noreferrer" className="text-glow font-semibold">policies.google.com/technologies/partner-sites</a>.</li>
+            <li>Dans l&apos;Union européenne, un message de consentement (plateforme de gestion du consentement certifiée par Google) te demande ton accord avant tout cookie publicitaire ; tu peux changer d&apos;avis à tout moment en rouvrant ce message (bouton « Confidentialité » affiché par Google).</li>
+          </ul>
         </div>
 
         <div>

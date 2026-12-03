@@ -7,6 +7,9 @@ import { oauthCallbackUrl } from "@/lib/authRedirect";
 
 /*
  * Publicité — uniquement pour les visiteurs SANS compte. Connecté = zéro pub, c'est le deal.
+ *  · Seulement sur des pages de CONTENU (accueil, pages thème/guide). Jamais sur un écran de
+ *    jeu (réglages, manche, fin de partie) ni sur l'Actu (titres repris d'autres médias) :
+ *    règles AdSense « écrans sans contenu de l'éditeur » et « contenu copié ».
  *  · Google AdSense si NEXT_PUBLIC_ADSENSE_CLIENT est défini (ca-pub-…), avec un id de bloc
  *    par emplacement dans NEXT_PUBLIC_ADSENSE_SLOT_<SLOT> (sinon bloc auto « responsive »).
  *  · Sans configuration : une « pub maison » qui vend le compte (pas de trou dans la page).
@@ -47,7 +50,8 @@ export default function AdSlot({ slot, className = "" }: { slot: keyof typeof SL
   }
   return (
     <div className={`ad-box ${className}`}>
-      <span className="ad-box-tag">Publicité · <button type="button" onClick={signIn} className="underline">sans pub avec un compte</button></span>
+      {/* Libellé seul, sans bouton collé à l'annonce (règles AdSense : rien qui pousse au clic près d'une annonce) */}
+      <span className="ad-box-tag">Publicité</span>
       <ins ref={ref} className="adsbygoogle" style={{ display: "block" }} data-ad-client={CLIENT} data-ad-slot={SLOTS[slot]} data-ad-format="auto" data-full-width-responsive="true" />
     </div>
   );

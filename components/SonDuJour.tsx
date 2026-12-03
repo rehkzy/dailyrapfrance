@@ -7,7 +7,6 @@ import { useUser } from "@/lib/useUser";
 import { sfx } from "@/lib/sfx";
 import { markPlayedToday } from "@/lib/dailyStreak";
 import BrandLoader from "@/components/BrandLoader";
-import AdSlot from "@/components/AdSlot";
 
 /*
  * Le son du jour — façon Wordle : un seul morceau pour tout le monde, 6 essais, l'extrait
@@ -172,7 +171,6 @@ export default function SonDuJour() {
           </div>
           <p className="text-xs text-ink-faint mt-4">{st.played} joué{st.played > 1 ? "s" : ""} · {st.won} trouvé{st.won > 1 ? "s" : ""} · série {st.streak}</p>
           <p className="note mt-3">Nouveau son demain à minuit</p>
-          {!user && <AdSlot slot="final" className="mt-4" />}
         </div>
       )}
     </div>
