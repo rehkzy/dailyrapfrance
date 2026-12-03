@@ -70,6 +70,8 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
         open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       }`}
       aria-hidden={!open}
+      // Menu fermé : hors d'atteinte au clavier aussi (Tab ne doit pas tomber sur ses liens)
+      inert={!open}
     >
       <button type="button" aria-label="Fermer le menu" onClick={onClose} className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       {/*

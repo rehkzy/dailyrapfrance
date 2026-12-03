@@ -961,6 +961,12 @@ export default function BlindTest() {
 
   function playAgain() {
     clearTimers();
+    // L'adresse ne doit plus relancer de partie toute seule si la page est rechargée
+    // (« Quitter » depuis un lien …&autostart=1 laissait l'autostart dans l'URL).
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has("autostart")) { u.searchParams.delete("autostart"); window.history.replaceState(window.history.state, "", u.pathname + (u.search || "")); }
+    } catch {}
     setPhase("setup");
     setWizardStep(0);
     setTracks([]);

@@ -1162,9 +1162,6 @@ function BlindTestRoom({
     setError(null);
   }
 
-  // Quitter POUR DE VRAI (hôte uniquement) : supprime le salon (cascade → room_players,
-  // room_round_solves). Ferme la partie pour tout le monde — c'est pour ça que seul l'hôte
-  // y a accès désormais (voir isHost plus bas).
   // Quitter — hôte ou non, même mécanique : le serveur retire ma ligne, passe la main si
   // j'étais l'hôte, ferme le salon s'il est vide. Les autres reçoivent la suppression en
   // temps réel (« X a quitté ») et la partie continue pour eux.
@@ -1598,12 +1595,12 @@ function BlindTestRoom({
         <div className="feed-top">
           {confirmingQuit ? (
             <div className="flex items-center gap-1 text-xs font-semibold shrink-0">
-              <span className="text-ink-muted">{isHost ? "Fermer ?" : "Quitter ?"}</span>
+              <span className="text-ink-muted">{players.length > 1 ? "Quitter ? Les autres continuent." : "Quitter ?"}</span>
               <button onClick={leaveRoom} className="text-riseNeg px-2 py-1 min-h-[36px]">Oui</button>
               <button onClick={() => setConfirmingQuit(false)} className="text-ink-faint px-2 py-1 min-h-[36px]">Non</button>
             </div>
           ) : (
-            <button type="button" onClick={() => setConfirmingQuit(true)} aria-label={isHost ? "Quitter le salon (le ferme pour tout le monde)" : "Quitter le salon"} className="feed-icon"><LogOut size={15} /></button>
+            <button type="button" onClick={() => setConfirmingQuit(true)} aria-label={isHost && players.length > 1 ? "Quitter le salon (un autre joueur devient hôte)" : "Quitter le salon"} className="feed-icon"><LogOut size={15} /></button>
           )}
           <div className="flex-1 min-w-0">
             <div className="seg-progress" aria-hidden="true">
