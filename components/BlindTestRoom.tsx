@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Users, Copy, Check, ArrowLeft, SkipForward, Share2, VolumeX, RotateCcw, LogOut, Tv, ChevronRight, MessageCircle, Headphones } from "lucide-react";
+import { Users, Copy, Check, ArrowLeft, SkipForward, Share2, VolumeX, Volume2, RotateCcw, LogOut, Tv, ChevronRight, MessageCircle, Headphones } from "lucide-react";
 import { THEME_OPTIONS } from "@/lib/themes";
 import { fieldsFor, fieldPrompt, guessableFeats } from "@/lib/fields";
 import { enablePush, pushEnabled, pushSupport } from "@/lib/pushClient";
 import { Icon } from "@iconify/react";
 import VerifiedBadge from "@/components/VerifiedBadge";
+import { serverNow, serverIso, syncServerClock } from "@/lib/serverClock";
 import { createClient } from "@/lib/supabase/client";
 import { generateRoomCode } from "@/lib/roomCode";
 import { checkGuess } from "@/lib/blindtest-match";
@@ -354,18 +355,23 @@ function BlindTestRoom({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room?.status, room?.current_round]);
 
+  // Horloge commune : tout le salon raisonne en heure serveur (lib/serverClock).
+  useEffect(() => { void syncServerClock(); }, []);
   useEffect(() => {
     if (screen !== "playing" || !room?.round_started_at) return;
     const startedAt = new Date(room.round_started_at).getTime();
+    let lastSec = -1;
 
     function check() {
-      const elapsed = (Date.now() - startedAt) / 1000;
+      const elapsed = (serverNow() - startedAt) / 1000;
       // Sas "Prépare-toi" — purement visuel, le vrai chrono (ci-dessous) tourne déjà
       // pareil pour tout le monde en arrière-plan, donc le bonus de rapidité reste juste.
       setShowIntro(elapsed < PRE_ROUND_GRACE_SECONDS);
       if (elapsed < roundSecs) {
-        setTimeLeft(Math.max(0, Math.round(roundSecs - elapsed)));
-        if (roundSecs - elapsed <= 6) sfx.tick();
+        const left = Math.max(0, Math.round(roundSecs - elapsed));
+        setTimeLeft(left);
+        if (left <= 6 && left !== lastSec) sfx.tick();
+        lastSec = left;
       } else if (elapsed < roundSecs + REVEAL_SECONDS) {
         setTimeLeft(0);
         if (!revealedRef.current) {
@@ -379,8 +385,12 @@ function BlindTestRoom({
       }
     }
     check();
-    const id = setInterval(check, 1000);
-    return () => clearInterval(id);
+    // Fin du sas pile au même instant chez tout le monde (avant : au tic suivant d'un
+    // intervalle d'1 s propre à chaque téléphone → jusqu'à 1 s d'écart sur le départ du son).
+    const introLeftMs = startedAt + PRE_ROUND_GRACE_SECONDS * 1000 - serverNow();
+    const introT = introLeftMs > 0 ? setTimeout(check, introLeftMs + 5) : null;
+    const id = setInterval(check, 250);
+    return () => { clearInterval(id); if (introT) clearTimeout(introT); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, room?.round_started_at, room?.current_round]);
 
@@ -430,10 +440,10 @@ function BlindTestRoom({
   const [onlineNow, setOnlineNow] = useState(0);
   useEffect(() => onPresenceCount(setOnlineNow), []);
   useEffect(() => { setPushOn(pushEnabled()); }, [screen]);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => serverNow());
   useEffect(() => {
     if (screen !== "lobby" || !room?.is_public) return;
-    const id = setInterval(() => setNow(Date.now()), 500);
+    const id = setInterval(() => setNow(serverNow()), 500);
     return () => clearInterval(id);
   }, [screen, room?.is_public]);
   const startsIn = room?.starts_at ? Math.max(0, Math.ceil((new Date(room.starts_at).getTime() - now) / 1000)) : null;
@@ -479,9 +489,9 @@ function BlindTestRoom({
       const res = await fetch("/api/rooms/public", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "bot-plan", roomId, round }) }).catch(() => null);
       const data = res && res.ok ? await res.json().catch(() => null) as { startedAt: string | null; plans: { botId: string; steps: { i: number; atMs: number }[] }[] } | null : null;
       if (!data || cancelled || !data.plans?.length) return;
-      const startedAt = data.startedAt ? new Date(data.startedAt).getTime() : Date.now();
+      const startedAt = data.startedAt ? new Date(data.startedAt).getTime() : serverNow();
       for (const pl of data.plans) for (const st of pl.steps) {
-        const delay = Math.max(0, startedAt + st.atMs - Date.now());
+        const delay = Math.max(0, startedAt + st.atMs - serverNow());
         timers.push(setTimeout(async () => {
           const r = await fetch("/api/rooms/public", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "bot-act", roomId, round, botId: pl.botId, i: st.i }) }).then((x) => x.json()).catch(() => null) as { react?: { emoji: string; from: string } } | null;
           if (r?.react) roomChannelRef.current?.send({ type: "broadcast", event: "reaction", payload: r.react });
@@ -495,7 +505,7 @@ function BlindTestRoom({
   const endRoundEarly = useCallback(async () => {
     const r = roomRef.current;
     if (!r) return;
-    const past = new Date(Date.now() - roundSecs * 1000).toISOString();
+    const past = serverIso(roundSecs * 1000);
     await supabase.from("rooms").update({ round_started_at: past }).eq("id", r.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -536,7 +546,7 @@ function BlindTestRoom({
     if (next >= r.tracks.length) {
       await supabase.from("rooms").update({ status: "finished" }).eq("id", r.id).eq("current_round", r.current_round);
     } else {
-      await supabase.from("rooms").update({ current_round: next, round_started_at: new Date().toISOString() }).eq("id", r.id).eq("current_round", r.current_round);
+      await supabase.from("rooms").update({ current_round: next, round_started_at: serverIso() }).eq("id", r.id).eq("current_round", r.current_round);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -747,7 +757,7 @@ function BlindTestRoom({
           answer_mode: answerMode,
           status: "playing",
           current_round: 0,
-          round_started_at: new Date().toISOString(),
+          round_started_at: serverIso(),
         })
         .eq("id", r.id);
       setSolves([]);
@@ -777,7 +787,7 @@ function BlindTestRoom({
       }
       await supabase
         .from("rooms")
-        .update({ tracks, status: "playing", current_round: 0, round_started_at: new Date().toISOString() })
+        .update({ tracks, status: "playing", current_round: 0, round_started_at: serverIso() })
         .eq("id", room.id);
     } finally {
       setBusy(false);
@@ -791,14 +801,48 @@ function BlindTestRoom({
   const audioUnlockedRef = useRef(false);
   const [needsTap, setNeedsTap] = useState(false);
   const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+  // Extrait de la manche en cours (renseigné plus bas) et état du sas, lus par les gestes.
+  const previewUrlRef = useRef<string | null>(null);
+  const showIntroRef = useRef(true);
+  showIntroRef.current = showIntro;
+  function ensureSource(a: HTMLAudioElement) {
+    const want = previewUrlRef.current;
+    if (want && a.src !== want) { a.src = want; a.load(); }
+  }
+  // Position où en est la manche pour tout le salon (heure serveur), pour qu'un joueur qui
+  // touche l'écran en retard entende la même chose que les autres au même moment — et pas
+  // l'extrait depuis le début, décalé.
+  function syncedOffset(): number {
+    const r = roomRef.current;
+    if (!r?.round_started_at || isSoundbiteTheme(r.theme)) return 0;
+    const pos = (serverNow() - new Date(r.round_started_at).getTime()) / 1000 - PRE_ROUND_GRACE_SECONDS;
+    return pos > 0.6 ? pos : 0;
+  }
+  function seekTo(a: HTMLAudioElement, pos: number) {
+    if (pos <= 0) return;
+    const set = () => { try { const d = a.duration; a.currentTime = Number.isFinite(d) && d > 0 ? pos % d : pos; } catch {} };
+    if (a.readyState >= 1) set(); else a.addEventListener("loadedmetadata", set, { once: true });
+  }
   function unlockAudio() {
     const a = unlockRef.current;
     if (!a || audioUnlockedRef.current) return;
+    // En pleine manche, le geste sert directement à lancer le VRAI extrait, calé sur les
+    // autres. Avant, il remplaçait la source par un silence juste avant que le bouton
+    // « Touche pour lancer le son » appelle play() : le joueur entendait… du silence.
+    if (screenRef.current === "playing" && !showIntroRef.current && !revealedRef.current) {
+      launchExtract();
+      return;
+    }
+    // Ailleurs (lobby, sas) : un silence joué dans le geste débloque l'élément, puis on
+    // remet aussitôt l'extrait de la manche — il n'est plus jamais écrasé.
     try {
       a.src = SILENT_WAV;
-      a.play().then(() => { a.pause(); audioUnlockedRef.current = true; }).catch(() => {});
-    } catch {}
-    // (la source du vrai extrait est posée par l'effet ci-dessous dès que la manche arrive)
+      a.play()
+        .then(() => { a.pause(); audioUnlockedRef.current = true; ensureSource(a); })
+        .catch(() => ensureSource(a));
+    } catch {
+      ensureSource(a);
+    }
   }
   // UN SEUL élément audio pour toute la vie du salon : débloqué par le premier geste
   // (Créer / Rejoindre / Démarrer), il garde ce droit de lecture ; on ne change ensuite que
@@ -855,6 +899,9 @@ function BlindTestRoom({
     setNeedsTap(false);
     const a = audioRef.current;
     if (!a) return;
+    if (!a.paused && a.src === previewUrlRef.current) return; // déjà en lecture (double geste)
+    ensureSource(a);
+    seekTo(a, syncedOffset());
     a.play()
       .then(() => { audioUnlockedRef.current = true; })
       .catch((err: unknown) => {
@@ -897,6 +944,7 @@ function BlindTestRoom({
   }, [room?.current_round, screen]);
   // La source de l'extrait suit la manche (même élément, nouvelle URL)
   const previewUrlNow = track ? (previewOverride[track.id] ?? track.previewUrl) : null;
+  previewUrlRef.current = previewUrlNow;
   useEffect(() => {
     const a = audioRef.current;
     if (!a || !previewUrlNow) return;
@@ -944,6 +992,7 @@ function BlindTestRoom({
       const audio = audioRef.current;
       if (!audio) return;
       audio.load();
+      seekTo(audio, syncedOffset());
       audio
         .play()
         .then(() => setAudioError(false))
@@ -987,7 +1036,7 @@ function BlindTestRoom({
   async function insertSolve(field: FieldKey) {
     if (!room) return { error: new Error("no room") };
     const startedAt = room.round_started_at ? new Date(room.round_started_at).getTime() : null;
-    const elapsed = startedAt ? (Date.now() - startedAt) / 1000 : Infinity;
+    const elapsed = startedAt ? (serverNow() - startedAt) / 1000 : Infinity;
     const bonus = speedBonus(elapsed);
     const base = { room_id: room.id, round_index: room.current_round, field, user_id: user.id };
     const { error } = await supabase.from("room_round_solves").insert({ ...base, bonus });
@@ -1280,6 +1329,14 @@ function BlindTestRoom({
 
           <div id="lobby-chat"><LobbyChat roomId={room.id} userId={user.id} name={me?.display_name ?? displayName} avatarUrl={avatarUrl} /></div>
 
+          {/* Un téléphone qui n'a reçu aucun geste refuse de lancer le son tout seul à la
+              1re manche (règle des navigateurs). Matchmaking et liens d'invitation n'ont pas
+              toujours de bouton à toucher avant le départ : on le demande ici, une fois. */}
+          {!armed && (!party || phoneAudio) && (
+            <button type="button" onClick={() => { unlockAudio(); setArmed(true); sfx.click(); }} className="sticker w-full h-14 mb-3">
+              <Volume2 size={18} /> Activer le son
+            </button>
+          )}
           {(!party || phoneAudio) && <SoundCheck className="mb-3 text-left" />}
 
           {!room.is_public && (

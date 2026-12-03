@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { Crown, Volume2, VolumeX, Maximize2, Play, SkipForward, RotateCcw } from "lucide-react";
+import { serverNow, serverIso, syncServerClock } from "@/lib/serverClock";
 import { createClient } from "@/lib/supabase/client";
 import { DRMark3D } from "@/components/BlindTestLogo";
 import BrandMark from "@/components/BrandMark";
@@ -72,6 +73,7 @@ export default function PartyDisplay({ code }: { code: string }) {
   useEffect(() => { if (joinUrl) QRCode.toDataURL(joinUrl, { width: 640, margin: 1, color: { dark: "#0a0707", light: "#ffffff" } }).then(setQr).catch(() => setQr(null)); }, [joinUrl]);
 
   /* ── Données ── */
+  useEffect(() => { void syncServerClock(); }, []);
   useEffect(() => {
     const supabase = createClient();
     supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null)).catch(() => {});
@@ -114,7 +116,7 @@ export default function PartyDisplay({ code }: { code: string }) {
     if (room?.status !== "playing" || !room.round_started_at) { setRevealed(false); return; }
     const startedAt = new Date(room.round_started_at).getTime();
     const tick = () => {
-      const elapsed = (Date.now() - startedAt) / 1000;
+      const elapsed = (serverNow() - startedAt) / 1000;
       setRemaining(Math.max(0, Math.ceil(roundSecs - elapsed)));
       setRevealed(elapsed >= roundSecs && elapsed < roundSecs + REVEAL_SECONDS + 12);
     };
@@ -143,8 +145,8 @@ export default function PartyDisplay({ code }: { code: string }) {
       if (cancelled) return;
       if (a.src !== src) { a.src = src; a.load(); }
       // on se cale sur l'horloge de la manche si on arrive en cours
-      const startedAt = room.round_started_at ? new Date(room.round_started_at).getTime() : Date.now();
-      const offset = Math.max(0, (Date.now() - startedAt) / 1000) % 30;
+      const startedAt = room.round_started_at ? new Date(room.round_started_at).getTime() : serverNow();
+      const offset = Math.max(0, (serverNow() - startedAt) / 1000) % 30;
       const go = () => { try { a.currentTime = offset; } catch {} void a.play().catch(() => {}); };
       if (a.readyState >= 2) go(); else a.addEventListener("canplay", go, { once: true });
     })();
@@ -187,7 +189,7 @@ export default function PartyDisplay({ code }: { code: string }) {
       const tracks: Track[] = data.tracks ?? [];
       if (tracks.length < 3) { setHostError("Pas assez de titres pour ce thème."); return; }
       if (r.status === "finished") await supabase.from("room_round_solves").delete().eq("room_id", r.id);
-      await supabase.from("rooms").update({ tracks, status: "playing", current_round: 0, round_started_at: new Date().toISOString() }).eq("id", r.id);
+      await supabase.from("rooms").update({ tracks, status: "playing", current_round: 0, round_started_at: serverIso() }).eq("id", r.id);
       setSolves([]);
     } catch { setHostError("Impossible de lancer — réessaie."); } finally { setBusy(false); }
   }
@@ -195,7 +197,7 @@ export default function PartyDisplay({ code }: { code: string }) {
     const r = roomRef.current;
     if (!r) return;
     sfx.click();
-    await createClient().from("rooms").update({ round_started_at: new Date(Date.now() - roundSecs * 1000).toISOString() }).eq("id", r.id);
+    await createClient().from("rooms").update({ round_started_at: serverIso(roundSecs * 1000) }).eq("id", r.id);
   }
   // Après la révélation, l'hôte fait avancer la manche. Le téléphone de l'hôte le fait aussi
   // s'il est ouvert : la condition sur current_round rend le double appel inoffensif.
@@ -205,12 +207,12 @@ export default function PartyDisplay({ code }: { code: string }) {
     const cur = room.current_round;
     const total = room.tracks.length;
     const id = setInterval(async () => {
-      const elapsed = (Date.now() - startedAt) / 1000;
+      const elapsed = (serverNow() - startedAt) / 1000;
       if (elapsed < roundSecs + REVEAL_SECONDS + 0.6) return;
       clearInterval(id);
       const supabase = createClient();
       if (cur + 1 >= total) await supabase.from("rooms").update({ status: "finished" }).eq("id", room.id).eq("current_round", cur);
-      else await supabase.from("rooms").update({ current_round: cur + 1, round_started_at: new Date().toISOString() }).eq("id", room.id).eq("current_round", cur);
+      else await supabase.from("rooms").update({ current_round: cur + 1, round_started_at: serverIso() }).eq("id", room.id).eq("current_round", cur);
     }, 500);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
