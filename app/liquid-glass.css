@@ -67,7 +67,6 @@ html[data-glass="clear"] { --lg-t: 0.85; }
 .hub-link,
 .mode-tile,
 .lobby-bar,
-.feed-rail-btn,
 .help-tip-pop,
 .dm-menu,
 .dm-composer,
@@ -96,7 +95,7 @@ html[data-glass="clear"] { --lg-t: 0.85; }
     var(--lg-shadow);
 }
 /* Petits contrôles : blur plus léger, ombre courte (kit : Regular / Small) */
-.chip, .filter-pill, .answer-input, .nav-item, .feed-rail-btn, .swipe-cat, .swipe-play-pill, .notif-chip, .back-to-top, .toast, .live-toast {
+.chip, .filter-pill, .answer-input, .nav-item, .swipe-cat, .swipe-play-pill, .notif-chip, .back-to-top, .toast, .live-toast {
   backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
   -webkit-backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
   box-shadow:
@@ -284,3 +283,90 @@ html[data-glass="clear"] { --lg-t: 0.85; }
 /* Cover de playlist : elle porte déjà son titre et son logo — pas d'étiquette par-dessus */
 .theme-poster[data-plain] .theme-poster-tag { display: none; }
 .theme-poster[data-plain] .theme-poster-label { right: 12px; }
+
+/* ── Rejoindre avec un code : 5 cases façon code SMS ─────────────────────── */
+.join-ic {
+  width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.02) 55%), linear-gradient(145deg, #ff3b4e, #f0001c 60%, #a80013);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.45), 0 12px 30px rgba(240,0,28,.35);
+}
+.join-boxes { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 340px; margin: 0 auto; cursor: text; }
+.join-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; /* pas de zoom iOS */ color: transparent; caret-color: transparent; }
+.join-box {
+  aspect-ratio: 4 / 5; display: grid; place-items: center; border-radius: 16px;
+  font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; color: var(--ink);
+  background-color: rgba(var(--lg-tint), var(--lg-a));
+  background-image: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 45%);
+  backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6); -webkit-backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 0 0 .75px var(--lg-ring), 0 0 0 1px var(--lg-edge), var(--lg-shadow-sm);
+  transition: box-shadow .2s, transform .3s var(--lg-snappy);
+}
+.join-box[data-filled] { transform: scale(1.02); }
+.join-input:focus ~ .join-box[data-caret] { box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 0 0 .75px var(--lg-ring), 0 0 0 1px var(--lg-edge), 0 0 0 3px rgba(240,0,28,.55); }
+.way-join {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--lg-r-md); color: var(--ink);
+  background-color: rgba(var(--lg-tint), var(--lg-a));
+  background-image: linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,0) 45%);
+  backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6); -webkit-backdrop-filter: blur(var(--lg-blur-sm)) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--lg-rim), inset 0 0 0 .75px var(--lg-ring), 0 0 0 1px var(--lg-edge), var(--lg-shadow-sm);
+  transition: transform .35s var(--lg-snappy), background-color .2s;
+}
+.way-join:hover { background-color: rgba(255,255,255,.09); }
+.way-join:active { transform: scale(.98); }
+.way-join-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex-shrink: 0;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.02) 55%), linear-gradient(145deg, #ff3b4e, #f0001c 60%, #a80013);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.45), 0 6px 16px rgba(240,0,28,.3); }
+
+/* ── Rail d'actions en jeu (Joker, +10 s, Passer, chat, réactions…) ─────────
+   Style iOS 27 : des PASTILLES de verre rondes, l'icône seule dedans, le libellé en petit
+   dessous, sans cadre autour du bouton. (Avant : chaque bouton était un rectangle de verre
+   avec une pastille dedans — « des cadres ».) ── */
+.feed-rail { gap: 16px; right: 10px; }
+.feed-rail-btn {
+  background: none !important; box-shadow: none !important; border: 0 !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  padding: 0; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: .01em; color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.6);
+}
+.feed-rail-icon {
+  width: 52px; height: 52px; border-radius: 50%; border: 0; color: #fff;
+  background-color: rgba(var(--lg-tint), calc(var(--lg-a) * 0.75));
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.22) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,0) 70%);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 1px rgba(255,255,255,.06),
+    inset 0 0 0 .75px rgba(255,255,255,.16),
+    0 0 0 1px rgba(0,0,0,.45),
+    0 8px 22px rgba(0,0,0,.45);
+  transition: transform .35s var(--lg-snappy), background-color .2s;
+}
+.feed-rail-icon svg, .feed-rail-icon > * { filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.feed-rail-btn:hover .feed-rail-icon { background-color: rgba(255,255,255,.14); }
+.feed-rail-btn:active .feed-rail-icon { transform: scale(.88); }
+.feed-rail-btn[aria-pressed="true"] .feed-rail-icon { background-color: rgba(255,255,255,.88); color: #0a0505; }
+/* Joker de temps : verre teinté or (signal d'urgence), pas un disque plein */
+.feed-rail-icon-gold {
+  background-color: rgba(255, 196, 61, .78) !important; color: #2a0006 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 1px rgba(0,0,0,.45), 0 8px 22px rgba(255,196,61,.35) !important;
+}
+
+/* ── Menu mobile : grille d'icônes façon écran d'accueil iOS 27 ──────────── */
+.drawer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; }
+.drawer-tile { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.drawer-tile-ic {
+  width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; color: #fff;
+  background-color: rgba(255, 255, 255, .07);
+  background-image: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.2), rgba(255,255,255,.03) 50%, rgba(255,255,255,0) 72%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 .75px rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.45), 0 8px 20px rgba(0,0,0,.35);
+  transition: transform .35s var(--lg-snappy), background-color .2s;
+}
+.drawer-tile:active .drawer-tile-ic { transform: scale(.9); }
+.drawer-tile[data-active] .drawer-tile-ic {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.02) 55%), linear-gradient(145deg, #ff3b4e, #f0001c 60%, #a80013);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 1px rgba(0,0,0,.45), 0 8px 20px rgba(240,0,28,.35);
+}
+.drawer-tile-label { font-size: 11.5px; font-weight: 600; line-height: 1.15; color: var(--ink-2); max-width: 76px; }
+.drawer-tile[data-active] .drawer-tile-label { color: var(--ink); }

@@ -4,7 +4,7 @@ import { EXPLORE_LINKS, SPACE_LINKS, MEDIA_LINKS, type NavLink } from "@/lib/sit
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { Menu as MenuIcon, X as CloseIcon, Play, Trophy, Users, Home, Sparkles, Gift, Newspaper } from "lucide-react";
+import { Menu as MenuIcon, X as CloseIcon, Play, Trophy, Users, Home, Sparkles, Gift, Newspaper, KeyRound } from "lucide-react";
 import { InstagramIcon, TikTokIcon, XIcon } from "./SocialIcons";
 import AuthButton from "./AuthButton";
 import DailyCard from "@/components/DailyCard";
@@ -105,7 +105,8 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
         <div className="flex-1 min-h-0 px-5 pt-4 pb-8 overflow-y-auto overscroll-contain" data-lenis-prevent>
           {/* Hiérarchie : 1 action (jouer), 1 rendez-vous (le défi), 1 nouveauté (créer), puis les
               pages. Les modes de jeu se choisissent dans /jouer, pas dans un menu. */}
-          <a href="/jouer" className="sticker w-full h-14 mb-3"><Play size={18} fill="currentColor" /> Jouer</a>
+          <a href="/jouer" className="sticker w-full h-14 mb-2"><Play size={18} fill="currentColor" /> Jouer</a>
+          <a href="/rejoindre" className="sticker sticker-ghost w-full h-12 mb-3 !text-sm"><KeyRound size={16} /> J&apos;ai un code de salon</a>
           <div className="mb-3">
             <DailyCard variant="compact" />
           </div>
@@ -117,17 +118,19 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
             </span>
           </a>
 
+          {/* Plan du site en grille d'icônes (façon écran d'accueil iOS) : tout est visible d'un
+              coup d'œil, plus besoin de faire défiler une longue liste pour trouver une page. */}
           <nav className="space-y-5 mb-6" aria-label="Plan du site">
             {DRAWER_GROUPS.map((g) => (
               <div key={g.title}>
-                <p className="stage-kicker mb-2">{g.title}</p>
-                <div className="space-y-0.5">
+                <p className="stage-kicker mb-2.5">{g.title}</p>
+                <div className="drawer-grid">
                   {g.links.map((item) => {
                     const active = isActive(pathname, item.href.split("#")[0]);
                     return (
-                      <a key={item.href} href={item.href} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${active ? "bg-gold/12 text-gold" : "text-ink hover:bg-white/5"}`}>
-                        <item.Icon size={18} className={active ? "text-gold" : "text-ink-faint"} />
-                        <span className="text-[15px] font-medium flex-1">{item.label}</span>
+                      <a key={item.href} href={item.href} className="drawer-tile" data-active={active || undefined} aria-current={active ? "page" : undefined}>
+                        <span className="drawer-tile-ic"><item.Icon size={22} /></span>
+                        <span className="drawer-tile-label">{item.short ?? item.label}</span>
                       </a>
                     );
                   })}
@@ -208,10 +211,16 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Rejoindre avec un code : visible sur TOUTES les pages (retour joueurs : introuvable
+              quand il était sous les cinq cartes de /jouer). Sur téléphone il remplace le bouton
+              Jouer, déjà présent en gros dans le dock. */}
+          <a href="/rejoindre" className="sticker sticker-ghost !rounded-full !min-h-0 inline-flex items-center gap-1.5 h-9 !px-3.5 whitespace-nowrap shrink-0 !text-[13px] font-bold" aria-label="Rejoindre un salon avec un code">
+            <KeyRound size={15} /> <span>Code</span><span className="hidden lg:inline">&nbsp;de salon</span>
+          </a>
           {!onGame && (
             <a
               href="/jouer"
-              className="sticker !rounded-full !min-h-0 hidden lg:inline-flex items-center gap-2 h-10 pl-3 pr-5 whitespace-nowrap shrink-0 text-white !text-sm font-bold"
+              className="sticker !rounded-full !min-h-0 !hidden lg:!inline-flex items-center gap-2 h-10 pl-3 pr-5 whitespace-nowrap shrink-0 text-white !text-sm font-bold"
             >
               <BrandMark size={18} className="text-white" />
               Jouer

@@ -1,4 +1,4 @@
-import { Play, Flame, User, Clapperboard, Users, Globe, Swords, Tv, ChevronRight } from "lucide-react";
+import { Play, Flame, KeyRound, User, Clapperboard, Users, Globe, Swords, Tv, ChevronRight } from "lucide-react";
 import LivePlayersBadge from "@/components/LivePlayersBadge";
 import StreakNudge from "@/components/StreakNudge";
 import DailyCard from "@/components/DailyCard";
@@ -78,7 +78,10 @@ export default function HomeHero() {
           <p className="h3-sub">Le blind test rap français. Gratuit, sans application.</p>
           <div className="mt-5 flex flex-col gap-2.5">
             <a href="/jouer" className="sticker w-full h-14 text-base"><Play size={18} fill="currentColor" /> Jouer</a>
-            <a href="/blindtest/defi" className="sticker sticker-ghost w-full h-12 text-sm"><Flame size={16} /> Le défi de la semaine</a>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a href="/blindtest/defi" className="sticker sticker-ghost h-12 !px-3 text-sm"><Flame size={16} /> Défi</a>
+              <a href="/rejoindre" className="sticker sticker-ghost h-12 !px-3 text-sm"><KeyRound size={16} /> J&apos;ai un code</a>
+            </div>
           </div>
           <StreakNudge />
         </div>
@@ -102,6 +105,7 @@ export default function HomeHero() {
               <div className="mt-8 flex items-center gap-3">
                 <a href="/jouer" className="sticker h-14 px-8 text-base"><Play size={18} fill="currentColor" /> Jouer maintenant</a>
                 <a href="/blindtest/defi" className="sticker sticker-ghost h-14 px-6 text-sm"><Flame size={16} /> Le défi de la semaine</a>
+                <a href="/rejoindre" className="sticker sticker-ghost h-14 px-6 text-sm"><KeyRound size={16} /> J&apos;ai un code</a>
               </div>
               <StreakNudge />
               <ul className="h3-facts" aria-label="En bref">

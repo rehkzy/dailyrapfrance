@@ -1259,6 +1259,14 @@ export default function BlindTest() {
                       le nombre de joueurs, le matériel. */}
                   {/* UN seul écran, dans l'ordre naturel : seul → même téléphone → contre des inconnus →
                       entre amis → soirée. Pictos maison, sous-titre qui dit où l'on est. */}
+                  {/* Code de salon EN HAUT : c'est ce que cherche quelqu'un qu'un pote vient d'inviter. */}
+                  {!customSet && (
+                    <a href="/rejoindre" className="way-join mb-4">
+                      <span className="way-join-ic"><KeyRound size={18} /></span>
+                      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight">Un pote t&apos;a donné un code ?</span><span className="block text-xs text-ink-faint">Rejoins son salon en 5 caractères</span></span>
+                      <ChevronRight size={18} className="text-ink-faint shrink-0" />
+                    </a>
+                  )}
                   <div className="ways">
                     <button type="button" onClick={() => { sfx.click(); if (customSet) { setBranch("solo"); return; } setMode("solo"); setSetupError(null); setWizardStep(1); }} className="way" data-tone="solo">
                       <span className="way-scene"><SoloIcon /></span>
@@ -1326,14 +1334,6 @@ export default function BlindTest() {
                       <ChevronRight size={18} className="way-go" />
                     </button>
                   </div>
-
-                  {!customSet && mode !== "local" && (
-                    <form className="way-code" onSubmit={(e) => { e.preventDefault(); const v = (new FormData(e.currentTarget).get("code") as string ?? "").trim().toUpperCase(); if (v) window.location.href = `/jouer?mode=online&room=${encodeURIComponent(v)}`; }}>
-                      <KeyRound size={18} className="text-gold shrink-0" />
-                      <input name="code" placeholder="Un pote t'a donné un code ? Tape-le ici" aria-label="Code du salon" autoCapitalize="characters" autoComplete="off" maxLength={8} />
-                      <button type="submit" className="sticker sticker-sm">Rejoindre</button>
-                    </form>
-                  )}
 
                   {!customSet && mode !== "local" && <a href="/jouer?mode=solo&theme=pop&autostart=1" className="action-row mb-3">
                     <span className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-white/10 text-white"><Icon icon="game-icons:play-button" width={22} /></span>

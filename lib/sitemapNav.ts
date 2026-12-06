@@ -7,7 +7,7 @@ import { Trophy, Users, Gift, Calendar, Mic2, Sparkles, LayoutGrid, Settings, Ne
  *  · Mon espace : ce qui appartient à la personne (profil, amis, parrainage, mes blind tests)
  *  · Média      : DailyRapFrance en tant que média (actu, à propos)
  */
-export type NavLink = { href: string; label: string; sub?: string; Icon: LucideIcon; tag?: string };
+export type NavLink = { href: string; label: string; sub?: string; Icon: LucideIcon; tag?: string; /** libellé court pour la grille d'icônes du menu mobile */ short?: string };
 
 export const PLAY_LINKS: NavLink[] = [
   { href: "/son-du-jour", label: "Le son du jour", sub: "Un morceau, six essais, le même pour tous", Icon: CalendarDays, tag: "Chaque jour" },
@@ -20,11 +20,11 @@ export const PLAY_LINKS: NavLink[] = [
 ];
 
 export const EXPLORE_LINKS: NavLink[] = [
-  { href: "/blindtest/defi", label: "Défi de la semaine", sub: "Même thème pour tous, jusqu'à dimanche", Icon: Calendar },
+  { href: "/blindtest/defi", label: "Défi de la semaine", short: "Défi", sub: "Même thème pour tous, jusqu'à dimanche", Icon: Calendar },
   { href: "/blindtest/classement", label: "Classement", sub: "Par thème et par variante", Icon: Trophy },
-  { href: "/blindtest", label: "Tous les thèmes", sub: "Époques, styles, villes, artistes", Icon: LayoutGrid },
-  { href: "/blindtests", label: "Blind tests des joueurs", sub: "Créés par la communauté", Icon: Users },
-  { href: "/artistes", label: "Top sons par artiste", sub: "Les 10 titres à connaître", Icon: Mic2 },
+  { href: "/blindtest", label: "Tous les thèmes", short: "Thèmes", sub: "Époques, styles, villes, artistes", Icon: LayoutGrid },
+  { href: "/blindtests", label: "Blind tests des joueurs", short: "Communauté", sub: "Créés par la communauté", Icon: Users },
+  { href: "/artistes", label: "Top sons par artiste", short: "Artistes", sub: "Les 10 titres à connaître", Icon: Mic2 },
 ];
 
 export const SPACE_LINKS: NavLink[] = [
@@ -32,11 +32,11 @@ export const SPACE_LINKS: NavLink[] = [
   { href: "/notifications", label: "Notifications", sub: "Demandes, invitations, scores battus", Icon: Bell },
   { href: "/messages", label: "Messages", sub: "Entre amis, chiffrés de bout en bout", Icon: MessageCircle },
   { href: "/parrainage", label: "Parrainage", sub: "2 places pour Kaaris", Icon: Gift },
-  { href: "/creer#mine-title", label: "Mes blind tests", sub: "Rejouer, renvoyer le lien", Icon: Sparkles },
+  { href: "/creer#mine-title", label: "Mes blind tests", short: "Mes blind tests", sub: "Rejouer, renvoyer le lien", Icon: Sparkles },
   { href: "/parametres", label: "Réglages", sub: "Pseudo, avatar, compte", Icon: Settings },
 ];
 
 export const MEDIA_LINKS: NavLink[] = [
-  { href: "/actu", label: "Actu & tendances", sub: "Sons du moment, sorties, articles", Icon: Newspaper },
+  { href: "/actu", label: "Actu & tendances", short: "Actu", sub: "Sons du moment, sorties, articles", Icon: Newspaper },
   { href: "/a-propos", label: "À propos", sub: "Le média, depuis 2020", Icon: Info },
 ];
