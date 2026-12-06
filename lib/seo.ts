@@ -284,7 +284,7 @@ export const GUIDE_LANDINGS: Landing[] = [
       { h2: "Les réglages qu'on te conseille", p: "QCM pour que tout le monde participe, y compris ceux qui connaissent le refrain sans le titre. Extraits de 25 secondes. Gages soft avant minuit, corsés après. Et le mode équipes 2v2 si vous êtes nombreux : les duos se forment tout seuls autour de la table." },
     ],
     [{ q: "Combien de personnes peuvent jouer au réveillon ?", a: "Des dizaines : chaque téléphone est une manette, la TV fait l'affichage commun. Au-delà de 8, le mode soirée est plus confortable que le salon privé." }, { q: "Il faut une bonne connexion ?", a: "Une 4G ou un wifi correct suffit : les extraits font trente secondes. Si le wifi de la maison est faible, le partage de connexion d'un téléphone fait l'affaire pour la TV." }, { q: "Peut-on préparer la soirée à l'avance ?", a: "Oui : crée ton blind test perso avec le constructeur (titres Deezer, ordre, durée), il t'attend dans Mon espace. Le jour J, tu le lances en mode soirée en un tap." }],
-    "/jouer?mode=party", "Préparer mon réveillon"),
+    "/jouer?mode=party&theme=pl-nouvel-an", "Préparer mon réveillon"),
 
   guide("noel", "Blind test rap de Noël : le jeu pour la soirée en famille", "Blind Test de Noël — Rap FR pour Toutes les Générations, sur la TV | DailyRapFrance",
     "Un blind test rap français pour les fêtes de Noël en famille : des thèmes par génération (90s, 2000s, 2010s, aujourd'hui), la TV diffuse, les téléphones répondent, sans application.",
@@ -295,7 +295,7 @@ export const GUIDE_LANDINGS: Landing[] = [
       { h2: "Le petit plus pour les cadeaux", p: "Un blind test perso avec les sons qui racontent l'année de la famille (le mariage, les vacances, la chanson du petit dernier) : le constructeur te laisse chercher les titres sur Deezer et les ordonner en quelques minutes. Ça fait un cadeau qui ne coûte rien et dont on reparle." },
     ],
     [{ q: "Les extraits sont-ils adaptés à un public familial ?", a: "Les extraits de trente secondes viennent de Deezer et le rap reste du rap : pour une table très mélangée, privilégie les thèmes 90s, 2000s et mélodique, ou construis ton propre blind test avec des titres que tu as choisis." }, { q: "Peut-on jouer sans TV ?", a: "Oui : sur un seul téléphone qui passe de main en main (mode local, buzzer), ou en salon privé si chacun est sur son téléphone, même dans la même pièce." }],
-    "/jouer?mode=party", "Lancer le blind test de Noël"),
+    "/jouer?mode=party&theme=noel-famille", "Lancer le blind test de Noël"),
 
   guide("retro-2026", "Rétro 2026 : le blind test des sons rap de l'année", "Blind Test Rétro 2026 — Les Sons Rap FR qui ont Marqué l'Année | DailyRapFrance",
     "Le blind test des morceaux rap français qui ont fait 2026 : les hits, les sorties marquantes, les sons viraux. À jouer seul, entre potes ou en soirée pour clore l'année.",

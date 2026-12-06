@@ -52,6 +52,8 @@ export const ALL_DECADE_PLAYLISTS = [1182010551, 4676814864, 5175061384, 9563400
 export const THEME_ARTISTS: Record<string, string[]> = {
   // --- Du moment -------------------------------------------------------------------------
   // Les 12 artistes les plus streamés de 2026 (Spotify France, juillet 2026 + Wrapped 2025)
+  // Noël en famille : des voix que les parents ET les ados reconnaissent, 90s → 2026
+  "noel-famille": ["mc solaar", "iam", "diam's", "soprano", "sexion d'assaut", "bigflo & oli", "black m", "gims", "orelsan", "jul", "naps", "tiakola"],
   "hits-2026": ["jul", "gims", "ninho", "werenoi", "plk", "sdm", "damso", "tiakola", "hamza", "l2b", "gazo", "la rvfleuze"],
   // Nouvelle génération 2025-2026 (révélations Flammes / NRJ, n°1 2026)
   "nouvelle-gen": ["la rvfleuze", "mauvais djo", "lagui", "jolagreen23", "r2", "nono la grinta", "rnboi", "l2b", "typhee", "zed", "bilouki", "la mano 1.9", "theodora"],

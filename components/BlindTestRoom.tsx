@@ -85,6 +85,8 @@ export default function BlindTestRoomWrapper(props: {
   custom?: RoomCustom | null;
   autoQuickMatch?: boolean;
   matchFormat?: MatchFormat;
+  /** Thème choisi d'avance (lien d'une page thème ou guide, ex. Noël) : écran des réglages direct */
+  initialTheme?: string | null;
 }) {
   return <BlindTestRoom {...props} />;
 }
@@ -97,6 +99,7 @@ function BlindTestRoom({
   custom = null,
   autoQuickMatch = false,
   matchFormat = "royale",
+  initialTheme = null,
 }: {
   user: User;
   onExit?: () => void;
@@ -105,6 +108,7 @@ function BlindTestRoom({
   custom?: RoomCustom | null;
   autoQuickMatch?: boolean;
   matchFormat?: MatchFormat;
+  initialTheme?: string | null;
 }) {
   const supabase = createClient();
   const [screen, setScreen] = useState<"menu" | "lobby" | "playing" | "final">("menu");
@@ -1192,7 +1196,7 @@ function BlindTestRoom({
     return (
       <>
         {sharedAudio}
-        <RoomMenu busy={busy} error={error} joinCode={joinCode} setJoinCode={setJoinCode} onCreate={createRoom} onJoin={joinRoom} onQuickMatch={party ? undefined : quickMatch} onExit={onExit} party={party} custom={custom} />
+        <RoomMenu busy={busy} error={error} joinCode={joinCode} setJoinCode={setJoinCode} onCreate={createRoom} onJoin={joinRoom} onQuickMatch={party ? undefined : quickMatch} onExit={onExit} party={party} custom={custom} initialTheme={initialTheme} />
       </>
     );
   }
@@ -1877,6 +1881,7 @@ function RoomMenu({
   onExit,
   party = false,
   custom = null,
+  initialTheme = null,
 }: {
   busy: boolean;
   error: string | null;
@@ -1888,16 +1893,18 @@ function RoomMenu({
   onExit?: () => void;
   party?: boolean;
   custom?: RoomCustom | null;
+  initialTheme?: string | null;
 }) {
   /*
    * Deux écrans, comme en solo : 1) le thème (ou l'artiste), 2) les réglages — manches,
    * durée des extraits, mode de réponse, gages — puis « Créer le salon ». Un blind test
    * perso saute l'écran du thème. Le code d'un pote se rejoint depuis l'écran 1.
    */
-  const [step, setStep] = useState<"theme" | "settings">(custom ? "settings" : "theme");
+  const presetTheme = !custom && initialTheme && THEME_OPTIONS.some((t) => t.id === initialTheme) ? initialTheme : null;
+  const [step, setStep] = useState<"theme" | "settings">(custom || presetTheme ? "settings" : "theme");
   const [rounds, setRounds] = useState(custom ? custom.ids.length : 10);
   const [seconds, setSeconds] = useState(custom?.secs ?? ROUND_SECONDS);
-  const [theme, setTheme] = useState(custom ? "custom" : "mix");
+  const [theme, setTheme] = useState(custom ? "custom" : presetTheme ?? "mix");
   const [surprise, setSurprise] = useState<string | null>(null);
   const [answerMode, setAnswerMode] = useState<"text" | "qcm" | null>(custom?.answer ?? null);
   const [gagesEnabled, setGagesEnabled] = useState(party);

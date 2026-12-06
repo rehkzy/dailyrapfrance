@@ -25,6 +25,8 @@ export const THEME_CATEGORIES = ["Du moment", "Playlists", "Époques", "Styles",
 // Mis à jour le 25/10/2026 : classements 2026, Flammes 2026, NRJ Music Awards 2026.
 export const THEME_OPTIONS: ThemeOption[] = [
   // --- Du moment
+  // Saison : Noël en famille (rap FR qui parle à toutes les générations — parents 90s/2000s, ados 2026)
+  { id: "noel-famille", label: "Noël en famille", text: "MC Solaar, IAM, Diam's, Soprano, Bigflo & Oli, Jul, Tiakola… toutes les générations", Icon: Star, category: "Du moment", keywords: "noël noel famille fêtes décembre réveillon toutes générations" },
   { id: "pop", label: "Top 50", text: "Les sons les plus populaires du moment", Icon: Flame, category: "Du moment" },
   { id: "sorties", label: "Sorti cette semaine", text: "Les nouveautés rap FR des 15 derniers jours — ça change tout seul", Icon: Sparkles, category: "Du moment", keywords: "nouveautés sorties semaine nouveau son" },
   { id: "hits-2026", label: "Les stars de 2026", text: "Jul, Gims, Ninho, Werenoi, PLK, SDM, Tiakola...", Icon: Star, category: "Du moment", keywords: "2026 top streams" },

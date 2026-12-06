@@ -108,6 +108,9 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   const wallNames = l.kind === "theme" ? [] : (WALL[l.slug] ?? ["Jul", "Ninho", "SCH", "PNL", "Gazo", "Werenoi", "Tiakola", "Damso"]);
   const wall = (await Promise.all(wallNames.map((n) => resolveArtist(n).catch(() => null)))).filter((a): a is NonNullable<typeof a> => !!a?.picture_medium);
   const isGuide = l.kind === "guide";
+  // Un guide (Noël, Nouvel An…) peut pointer vers un thème : on le garde sur TOUS ses liens de jeu.
+  const guideTheme = isGuide ? new URL(l.playHref, "https://dailyrapfrance.best").searchParams.get("theme") : null;
+  const pageTheme = l.kind === "theme" && l.theme ? l.theme.id : guideTheme;
 
   const relatedThemes = l.kind === "theme" && l.theme
     ? THEME_LANDINGS.filter((t) => t.theme?.category === l.theme?.category && t.slug !== l.slug).slice(0, 8)
@@ -153,7 +156,12 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                 <Users size={16} className="text-gold" /> Entre potes sur ce thème
               </a>
             )}
-            {isGuide && (
+            {isGuide && guideTheme && (
+              <a href={`/jouer?mode=local&theme=${guideTheme}`} className="inline-flex items-center justify-center gap-2 h-14 px-6 rounded-full glass text-sm font-medium hover:border-gold/40 transition-colors">
+                <Users size={16} className="text-gold" /> Sur un seul téléphone
+              </a>
+            )}
+            {isGuide && !guideTheme && (
               <a href="/jouer" className="inline-flex items-center justify-center gap-2 h-14 px-6 rounded-full glass text-sm font-medium hover:border-gold/40 transition-colors">
                 <Users size={16} className="text-gold" /> Voir tous les modes
               </a>
@@ -228,7 +236,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {MODE_LINKS.filter((m) => m.href !== `/blindtest/${l.slug}`).map((m) => (
-              <a key={m.href} href={l.kind === "theme" && l.theme ? `${MODE_LANDINGS.find((x) => `/blindtest/${x.slug}` === m.href)?.playHref}&theme=${l.theme.id}` : m.href} className="card p-4 flex items-center gap-3 text-sm font-medium">
+              <a key={m.href} href={pageTheme ? `${MODE_LANDINGS.find((x) => `/blindtest/${x.slug}` === m.href)?.playHref}&theme=${pageTheme}` : m.href} className="card p-4 flex items-center gap-3 text-sm font-medium">
                 <m.Icon size={16} className="text-gold" /> {m.label}
               </a>
             ))}

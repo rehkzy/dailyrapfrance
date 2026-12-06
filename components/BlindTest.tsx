@@ -1185,6 +1185,7 @@ export default function BlindTest() {
             custom={customSet ? { title: customSet.t, ids: customSet.i, secs: customSet.s, answer: customSet.a } : null}
             autoQuickMatch={quickMatchWanted}
             matchFormat={quickMatchFormat}
+            initialTheme={deepLinkTheme}
           />
         </div>
       </div>
