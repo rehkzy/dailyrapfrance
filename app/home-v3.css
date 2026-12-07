@@ -79,3 +79,8 @@
 
 @media (prefers-reduced-motion: reduce) { .h3-fan a, .h3-mode { transition: none; } }
 .h3-m .h3-glow { opacity: 0.55; }
+
+/* Lien discret « rejoindre avec un code » sous les boutons de l'accueil */
+.h3-joinlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-3); transition: color .2s; }
+.h3-joinlink b { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(240, 0, 28, .7); text-underline-offset: 3px; }
+.h3-joinlink:hover, .h3-joinlink:hover b { color: var(--ink); }

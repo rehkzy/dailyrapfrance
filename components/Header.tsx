@@ -211,12 +211,6 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Rejoindre avec un code : visible sur TOUTES les pages (retour joueurs : introuvable
-              quand il était sous les cinq cartes de /jouer). Sur téléphone il remplace le bouton
-              Jouer, déjà présent en gros dans le dock. */}
-          <a href="/rejoindre" className="sticker sticker-ghost !rounded-full !min-h-0 inline-flex items-center gap-1.5 h-9 !px-3.5 whitespace-nowrap shrink-0 !text-[13px] font-bold" aria-label="Rejoindre un salon avec un code">
-            <KeyRound size={15} /> <span>Code</span><span className="hidden lg:inline">&nbsp;de salon</span>
-          </a>
           {!onGame && (
             <a
               href="/jouer"
