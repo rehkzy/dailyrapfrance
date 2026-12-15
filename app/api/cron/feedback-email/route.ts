@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminClient } from "@/lib/adminAuth";
 import { sendEmail, emailConfigured, FEEDBACK_TEMPLATE } from "@/lib/email";
+import { optedOutIds, unsubUrl } from "@/lib/emailPrefs";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -42,11 +43,12 @@ export async function GET(req: NextRequest) {
 
   const { data: logged } = await db.from("email_log").select("user_id").eq("kind", KIND);
   const already = new Set((logged ?? []).map((l) => l.user_id));
-  const pending = candidates.filter((c) => !already.has(c.id)).slice(0, 40);
+  const optout = await optedOutIds(db);
+  const pending = candidates.filter((c) => !already.has(c.id) && !optout.has(c.id)).slice(0, 40);
 
   let sent = 0;
   for (const c of pending) {
-    const r = await sendEmail(c.email, FEEDBACK_TEMPLATE.subject, FEEDBACK_TEMPLATE.body);
+    const r = await sendEmail(c.email, FEEDBACK_TEMPLATE.subject, FEEDBACK_TEMPLATE.body, "branded", unsubUrl(c.id));
     if (r.ok) {
       sent++;
       await db.from("email_log").insert({ user_id: c.id, kind: KIND });

@@ -23,7 +23,9 @@ export async function sendEmail(
   to: string,
   subject: string,
   bodyText: string,
-  style: EmailStyle = "branded"
+  style: EmailStyle = "branded",
+  /** Lien de désinscription en un clic (lib/emailPrefs.unsubUrl) — à passer pour tout envoi à un joueur. */
+  unsubscribeUrl?: string
 ): Promise<{ ok: boolean; error?: string }> {
   if (!emailConfigured()) return { ok: false, error: "RESEND_API_KEY ou EMAIL_FROM manquante." };
   const res = await fetch(RESEND_URL, {
@@ -36,13 +38,16 @@ export async function sendEmail(
       from: process.env.EMAIL_FROM,
       to: [to],
       subject,
-      html: style === "plain" ? plainHtml(bodyText) : brandedHtml(subject, bodyText),
-      text: `${bodyText}\n\n—\nPour ne plus recevoir nos nouvelles : réponds « stop » à ce mail.`,
+      html: (style === "plain" ? plainHtml(bodyText) : brandedHtml(subject, bodyText)).replace(
+        /réponds simplement « stop » à ce mail\./,
+        unsubscribeUrl ? `<a href="${unsubscribeUrl}" style="color:inherit;text-decoration:underline;">désinscris-toi en un clic</a>.` : "réponds simplement « stop » à ce mail."
+      ),
+      text: `${bodyText}\n\n—\nPour ne plus recevoir nos nouvelles : ${unsubscribeUrl ?? "réponds « stop » à ce mail."}`,
       // En-tête de désinscription (Gmail/Apple Mail affichent un lien "Se désabonner") —
       // une réponse "stop" suffit, traitée à la main depuis la boîte contact.
-      headers: {
-        "List-Unsubscribe": `<mailto:${(process.env.EMAIL_FROM ?? "").match(/<([^>]+)>/)?.[1] ?? "contact@dailyrapfrance.best"}?subject=stop>`,
-      },
+      headers: unsubscribeUrl
+        ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+        : { "List-Unsubscribe": `<mailto:${(process.env.EMAIL_FROM ?? "").match(/<([^>]+)>/)?.[1] ?? "contact@dailyrapfrance.best"}?subject=stop>` },
     }),
   });
   if (!res.ok) {

@@ -138,6 +138,8 @@ function BlindTestRoom({
   // Toutes les lignes du salon ; `players` = ceux qui jouent, `spectators` = ceux qui
   // regardent (arrivés en cours de partie). Tout le reste du composant raisonne sur `players`.
   const [allRows, setPlayers] = useState<PlayerRow[]>([]);
+  const allRowsRef = useRef<PlayerRow[]>([]);
+  allRowsRef.current = allRows;
   const players = useMemo(() => allRows.filter((p) => !p.spectator), [allRows]);
   const spectators = useMemo(() => allRows.filter((p) => !!p.spectator), [allRows]);
   const isSpectator = !!allRows.find((p) => p.user_id === user.id)?.spectator;
@@ -204,6 +206,9 @@ function BlindTestRoom({
   const repeatCountRef = useRef(0);
   const roomRef = useRef<RoomRow | null>(null);
   roomRef.current = room;
+  // Heure du dernier événement temps réel reçu sur le salon (voir le filet de sécurité du tick)
+  const roomEventAtRef = useRef(0);
+  const rejoinAtRef = useRef(0);
 
   const displayName = user.user_metadata?.full_name || user.user_metadata?.name || "Joueur";
   const avatarUrl = (user.user_metadata?.avatar_url as string | undefined) ?? null;
@@ -220,6 +225,9 @@ function BlindTestRoom({
         setReactions((prev) => [...prev, { id, emoji: payload.emoji, from: payload.from }]);
         setTimeout(() => setReactions((prev) => prev.filter((r) => r.id !== id)), 2000);
       })
+      .on("broadcast", { event: "rematch" }, ({ payload }) => {
+        pushNotice(`${payload.from} veut une revanche`);
+      })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: `id=eq.${room.id}` }, () => {
         supabase
           .from("rooms")
@@ -230,6 +238,7 @@ function BlindTestRoom({
             if (!data) return;
             const prevHost = roomRef.current?.host_id;
             if (prevHost && prevHost !== (data as RoomRow).host_id && (data as RoomRow).host_id === user.id) pushNotice("L'hôte est parti — c'est toi qui mènes la partie maintenant");
+            roomEventAtRef.current = Date.now();
             setRoom(data as RoomRow);
           });
       })
@@ -351,6 +360,9 @@ function BlindTestRoom({
       sfx.tag();
       // Mémoire de la partie (rivaux, duos) : le serveur recalcule depuis la base.
       void fetch("/api/rooms/result", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId: room.id }) }).catch(() => {});
+      // Score final relu en base : tous les téléphones affichent le même classement, même si
+      // l'un d'eux a raté une réponse en temps réel.
+      supabase.from("room_round_solves").select("*").eq("room_id", room.id).then(({ data }) => { if (data) setSolves(data as SolveRow[]); });
       setScreen("final");
     } else if (room.status === "lobby") {
       setScreen("lobby");
@@ -460,25 +472,89 @@ function BlindTestRoom({
     const fast = room.is_public && room.status === "lobby";
     let stopped = false;
     const tick = async () => {
+      const askedAt = Date.now();
       try {
         const res = await fetch("/api/rooms/public", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "tick", roomId: room.id }) });
         const data = await res.json();
         if (stopped) return;
         if (data.gone) { setClosedMessage("Le salon a été fermé."); setRoom(null); setPlayers([]); setScreen("menu"); return; }
+        // Téléphone verrouillé plus de 90 s : le serveur nous a retirés du salon. On reprend
+        // notre place tout seul (avant : on restait devant la partie sans plus pouvoir marquer).
+        if (res.status === 403 && data.error === "not_member") {
+          const wasSpectator = !!allRowsRef.current.find((p) => p.user_id === user.id)?.spectator;
+          if (!wasSpectator && Date.now() - rejoinAtRef.current > 10_000) {
+            rejoinAtRef.current = Date.now();
+            const { error: upErr } = await supabase.from("room_players").upsert({ room_id: room.id, user_id: user.id, display_name: displayName });
+            if (!upErr && !stopped) {
+              pushNotice("Tu es de retour dans la partie");
+              supabase.from("room_players").select("*").eq("room_id", room.id).then(({ data: pl }) => { if (pl && !stopped) setPlayers(pl as PlayerRow[]); });
+            }
+          }
+          return;
+        }
         if (fast) {
           if (data.room) setRoom(data.room as RoomRow);
           if (data.players) setPlayers(data.players as PlayerRow[]);
+          return;
+        }
+        /*
+         * Filet de sécurité (tous les salons) : le temps réel peut rater un événement —
+         * réseau mobile qui saute, téléphone verrouillé une minute, onglet en arrière-plan.
+         * Sans ça, un joueur restait bloqué dans le salon d'attente alors que la partie
+         * avait démarré, ou sur une manche déjà finie pour les autres. Le tick rapporte
+         * l'état du salon vu par le serveur : s'il diffère du nôtre, on se recale.
+         * (Ignoré si un événement temps réel est arrivé pendant la requête : il est plus frais.)
+         */
+        const sr = data.room as RoomRow | undefined;
+        const cur = roomRef.current;
+        if (sr && cur && sr.id === cur.id && roomEventAtRef.current < askedAt &&
+          (sr.status !== cur.status || sr.current_round !== cur.current_round || sr.round_started_at !== cur.round_started_at || sr.host_id !== cur.host_id)) {
+          const missedRound = sr.status !== cur.status || sr.current_round !== cur.current_round;
+          setRoom(sr);
+          // Une manche ratée = des réponses ratées aussi : on relit le tableau des scores.
+          if (missedRound && !(sr.status === "playing" && sr.current_round === 0)) {
+            supabase.from("room_round_solves").select("*").eq("room_id", sr.id).then(({ data: sv }) => { if (sv && !stopped) setSolves(sv as SolveRow[]); });
+          }
+        }
+        // Joueurs : si la liste du serveur n'est pas la nôtre (arrivée ou départ raté), on relit tout.
+        const sp = data.players as { user_id: string }[] | undefined;
+        if (sp) {
+          const mine = new Set(allRowsRef.current.map((p) => p.user_id));
+          if (sp.length !== mine.size || sp.some((p) => !mine.has(p.user_id))) {
+            supabase.from("room_players").select("*").eq("room_id", room.id).then(({ data: pl }) => { if (pl && !stopped) setPlayers(pl as PlayerRow[]); });
+          }
         }
       } catch {}
     };
     void tick();
-    const id = setInterval(tick, fast ? 2000 : 8000);
+    // 2 s en matchmaking, 4 s ailleurs (assez court pour se recaler dans la manche en cours)
+    const id = setInterval(tick, fast ? 2000 : 4000);
+    // Retour sur l'onglet / réseau revenu : on se recale tout de suite, sans attendre le tick.
+    const onBack = () => { if (document.visibilityState === "visible") void tick(); };
+    document.addEventListener("visibilitychange", onBack);
+    window.addEventListener("online", onBack);
     // Fermeture de l'onglet : on prévient (le serveur libère la place tout de suite)
     const onHide = () => { try { navigator.sendBeacon("/api/rooms/public", new Blob([JSON.stringify({ action: "leave", roomId: room.id })], { type: "application/json" })); } catch {} };
     window.addEventListener("pagehide", onHide);
-    return () => { stopped = true; clearInterval(id); window.removeEventListener("pagehide", onHide); };
+    return () => { stopped = true; clearInterval(id); window.removeEventListener("pagehide", onHide); document.removeEventListener("visibilitychange", onBack); window.removeEventListener("online", onBack); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, room?.id, room?.is_public, room?.status]);
+
+  // Écran de fin : on surveille la relance par l'hôte (revanche) même si l'événement temps
+  // réel se perd — sinon un joueur restait sur le score final pendant que les autres rejouaient.
+  useEffect(() => {
+    if (screen !== "final" || !room?.id) return;
+    const roomId = room.id;
+    const id = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      supabase.from("rooms").select("*").eq("id", roomId).maybeSingle().then(({ data }) => {
+        const cur = roomRef.current;
+        if (data && cur && cur.id === roomId && (data as RoomRow).status !== cur.status) setRoom(data as RoomRow);
+      });
+    }, 4000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, room?.id]);
 
   // IA (matchmaking) : l'hôte déclenche leurs actions aux instants prévus par le serveur.
   // La partition est déterministe et revérifiée côté serveur, donc un changement d'hôte en
@@ -505,6 +581,18 @@ function BlindTestRoom({
     return () => { cancelled = true; timers.forEach(clearTimeout); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isHost, room?.is_public, room?.status, room?.current_round, room?.round_started_at, screen]);
+
+  // Fin de partie, joueur non hôte : « Rejouer » le faisait SORTIR du salon (retour au menu),
+  // donc le groupe se séparait après une seule partie. Il demande maintenant la revanche à
+  // l'hôte et reste dans le salon : quand l'hôte relance, ça repart pour tout le monde.
+  const rematchAtRef = useRef(0);
+  function askRematch() {
+    if (Date.now() - rematchAtRef.current < 8000) { pushNotice("Demande déjà envoyée — l'hôte relance quand il veut"); return; }
+    rematchAtRef.current = Date.now();
+    sfx.click();
+    void roomChannelRef.current?.send({ type: "broadcast", event: "rematch", payload: { from: allRowsRef.current.find((p) => p.user_id === user.id)?.display_name ?? displayName } });
+    pushNotice("Revanche demandée à l'hôte — reste ici, ça repart tout seul");
+  }
 
   const endRoundEarly = useCallback(async () => {
     const r = roomRef.current;
@@ -1452,6 +1540,16 @@ function BlindTestRoom({
           </div>
         )}
 
+        {!isHost && !room.is_public && (
+          <div className="ticket p-4 mb-4 flex items-center gap-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0" aria-hidden="true" />
+            <p className="text-sm text-ink-muted min-w-0 flex-1">
+              <span className="text-ink font-semibold">Reste ici pour la revanche.</span> Quand {players.find((p) => p.user_id === room.host_id)?.display_name ?? "l'hôte"} relance, la partie repart toute seule.
+            </p>
+            <button type="button" onClick={askRematch} className="sticker sticker-sm shrink-0">Revanche</button>
+          </div>
+        )}
+
         {!isSpectator && <AfterGameFriends userId={user.id} excludeIds={botIdSet} players={players.map((p) => ({ user_id: p.user_id, display_name: p.display_name }))} />}
 
         <ResultTicket
@@ -1464,7 +1562,7 @@ function BlindTestRoom({
           chips={chips}
           headline={`Salon en ligne · ${themeLabelFinal}`}
           subline={`${ranked.length} joueurs · ${room.tracks.length} extraits`}
-          onReplay={() => (isHost ? setReplaying(true) : window.location.assign("/jouer?mode=online"))}
+          onReplay={() => (isHost ? setReplaying(true) : room.is_public ? window.location.assign(`/jouer?mode=online&match=${room.format ?? "royale"}`) : askRematch())}
           onReplaySame={isHost ? () => setReplaying(true) : undefined}
           podium={ranked.map((p) => ({ name: p.display_name, score: scoreFor(p.user_id) }))}
           nextUp={{ href: "/jouer?mode=online&match=1v1", title: "Un duel contre un inconnu ?", sub: "Matchmaking : ça démarre dès qu'un adversaire est trouvé.", icon: "arrow" }}

@@ -31,6 +31,7 @@ const FULL_COUNTDOWN_MS = 3_000;
 // Personne au bout de 10 s → des IA comblent le salon (1 en 1v1, le reste en 2v2, 2-3 en royale).
 const BOT_WAIT_MS = 10_000;
 const ROUND_SECS_DEFAULT = 25;
+const REVEAL_SECS = 3.8; // durée d'affichage de la réponse (comme côté joueur)
 
 type Player = { room_id: string; user_id: string; display_name: string; team: number | null; last_seen_at: string | null; joined_at?: string };
 
@@ -172,6 +173,24 @@ export async function POST(req: NextRequest) {
       if (ghosts.some((g) => g.user_id === room.host_id) && humansLeft.length) {
         await db.from("rooms").update({ host_id: humansLeft[0].user_id }).eq("id", room.id);
         room = { ...room, host_id: humansLeft[0].user_id };
+      }
+    }
+
+    // 2b. arbitre des manches : normalement c'est le téléphone de l'hôte qui passe à la manche
+    //     suivante. S'il est verrouillé, en arrière-plan ou hors réseau, tout le salon restait
+    //     figé (jusqu'à 90 s, le temps que l'hôte soit déclaré parti). Ici, le tick de N'IMPORTE
+    //     QUEL joueur fait avancer une manche en retard de plus de 4 s. Idempotent : la
+    //     condition sur current_round empêche deux avances pour la même manche.
+    if (room.status === "playing" && room.round_started_at && Array.isArray(room.tracks)) {
+      const secs = typeof room.round_seconds === "number" && room.round_seconds >= 10 ? room.round_seconds : ROUND_SECS_DEFAULT;
+      const lateMs = now - new Date(room.round_started_at).getTime() - (secs + REVEAL_SECS + 4) * 1000;
+      if (lateMs > 0) {
+        const cur = room.current_round as number;
+        const patch = cur + 1 >= room.tracks.length ? { status: "finished" } : { current_round: cur + 1, round_started_at: new Date().toISOString() };
+        const { data: moved } = await db.from("rooms").update(patch).eq("id", room.id).eq("status", "playing").eq("current_round", cur).select("*").maybeSingle();
+        if (moved) room = moved;
+        else ({ room, players } = await snapshot(room.id)); // l'hôte vient de le faire : on relit
+        if (!room) return NextResponse.json({ gone: true });
       }
     }
 

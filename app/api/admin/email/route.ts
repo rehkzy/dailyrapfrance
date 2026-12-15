@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { requireAdmin, adminClient } from "@/lib/adminAuth";
 import { sendEmail, emailConfigured } from "@/lib/email";
+import { optedOutIds, unsubUrl } from "@/lib/emailPrefs";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -81,14 +82,15 @@ export async function POST(req: NextRequest) {
   // Dédup : déjà reçus pour cette campagne
   const { data: logged } = await db.from("email_log").select("user_id").eq("kind", kind);
   const already = new Set((logged ?? []).map((l) => l.user_id));
-  const pending = targets.filter((t) => !already.has(t.id));
+  const optout = await optedOutIds(db); // désinscrits : jamais de campagne
+  const pending = targets.filter((t) => !already.has(t.id) && !optout.has(t.id));
 
   const BATCH = 90; // marge sous la limite quotidienne du plan gratuit (100/j)
   const toSend = pending.slice(0, BATCH);
   let sent = 0;
   const errors: string[] = [];
   for (const r of toSend) {
-    const result = await sendEmail(r.email, subject, body, style);
+    const result = await sendEmail(r.email, subject, body, style, unsubUrl(r.id));
     if (result.ok) {
       sent++;
       await db.from("email_log").insert({ user_id: r.id, kind });
