@@ -42,7 +42,12 @@ export async function sendEmail(
         /réponds simplement « stop » à ce mail\./,
         unsubscribeUrl ? `<a href="${unsubscribeUrl}" style="color:inherit;text-decoration:underline;">désinscris-toi en un clic</a>.` : "réponds simplement « stop » à ce mail."
       ),
-      text: `${bodyText}\n\n—\nPour ne plus recevoir nos nouvelles : ${unsubscribeUrl ?? "réponds « stop » à ce mail."}`,
+      // Version texte propre (les filtres anti-spam comparent texte et HTML) : la ligne
+      // « > Libellé|url » du gabarit devient « Libellé : url ».
+      text: `${bodyText.replace(/^>\s*(.+?)\s*\|\s*(https?:\/\/\S+)$/gm, "$1 : $2")}\n\n—\nPour ne plus recevoir nos nouvelles : ${unsubscribeUrl ?? "réponds « stop » à ce mail."}`,
+      // Les réponses arrivent dans une vraie boîte lue (un expéditeur à qui on peut répondre
+      // est mieux classé qu'un « no-reply »).
+      ...(process.env.EMAIL_REPLY_TO ? { reply_to: process.env.EMAIL_REPLY_TO } : {}),
       // En-tête de désinscription (Gmail/Apple Mail affichent un lien "Se désabonner") —
       // une réponse "stop" suffit, traitée à la main depuis la boîte contact.
       headers: unsubscribeUrl
@@ -198,7 +203,7 @@ CEO — DailyRapFrance
 };
 
 export const FEEDBACK_TEMPLATE = {
-  subject: "Alors, ce blind test ? Dis-nous tout 👀",
+  subject: "Ton avis sur le blind test",
   body: `Salut !
 
 Ça fait quelques jours que tu as rejoint le blind test DailyRapFrance — et on aimerait vraiment savoir ce que tu en penses.

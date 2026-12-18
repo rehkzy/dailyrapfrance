@@ -15,6 +15,7 @@ import InstallPrompt from "@/components/InstallPrompt";
 import ReferralCapture from "@/components/ReferralCapture";
 import OnboardingWelcome from "@/components/OnboardingWelcome";
 import LiveNotifier from "@/components/LiveNotifier";
+import CertifiedWelcome from "@/components/CertifiedWelcome";
 import NoPinchZoom from "@/components/NoPinchZoom";
 import AdsLoader from "@/components/AdsLoader";
 import BottomDock from "@/components/BottomDock";
@@ -235,6 +236,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ReferralCapture />
         <OnboardingWelcome />
         <LiveNotifier />
+        <CertifiedWelcome />
         <NoPinchZoom />
         <AdsLoader />
         <BottomDock />

@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { notify } from "@/lib/notify";
+import { sendPushToUsers } from "@/lib/push";
+import { sendEmail, emailConfigured } from "@/lib/email";
+import { optedOutIds, unsubUrl } from "@/lib/emailPrefs";
+import { REFERRAL_CONTEST } from "@/lib/referral";
 import { requireAdmin, adminClient, adminEmails } from "@/lib/adminAuth";
 
 export const dynamic = "force-dynamic";
@@ -105,6 +110,54 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ users, page, perPage, total, hasMore: page * perPage < total, pendingVerification: (await loadAll()).filter((u) => u.verificationRequestedAt && !u.verified).length });
 }
 
+const CERT_KIND = "tx:certified";
+
+async function thankCertified(userId: string, name: string | null): Promise<{ notif: boolean; email: string }> {
+  const db = adminClient();
+  await notify([userId], {
+    kind: "system",
+    title: "Tu es certifié",
+    body: "Merci de jouer autant. Ton badge est visible partout — partage le jeu à tes potes.",
+    url: "/parrainage",
+    dedupe: "certified",
+  });
+  void sendPushToUsers([userId], { title: "Tu es certifié sur DailyRapFrance", body: "Merci de jouer autant. Ton badge est en ligne.", url: "/parrainage", tag: "certified" });
+
+  if (!emailConfigured()) return { notif: true, email: "mailing non configuré" };
+  const [{ data: logged }, optout, { data: authUser }] = await Promise.all([
+    db.from("email_log").select("user_id").eq("user_id", userId).eq("kind", CERT_KIND).maybeSingle(),
+    optedOutIds(db),
+    db.auth.admin.getUserById(userId),
+  ]);
+  const to = authUser?.user?.email;
+  if (logged) return { notif: true, email: "déjà envoyé" };
+  if (optout.has(userId)) return { notif: true, email: "désinscrit des mails" };
+  if (!to) return { notif: true, email: "pas d'adresse" };
+  const first = (name ?? "").trim().split(/\s+/)[0];
+  const r = await sendEmail(
+    to,
+    "Ton compte est certifié",
+    `Salut${first ? ` ${first}` : ""},
+
+Je viens de certifier ton compte sur DailyRapFrance. Tu fais partie des joueurs qui jouent le plus, et je voulais te remercier : le badge s'affiche maintenant à côté de ton nom, sur ton profil, dans les salons et au classement.
+
+Si le jeu te plaît, le meilleur coup de main que tu puisses me donner, c'est de le faire découvrir à tes potes. Ton lien d'invitation est ici :
+
+> Mon lien d'invitation|https://dailyrapfrance.best/parrainage
+
+Chaque ami qui s'inscrit avec ton lien te donne une chance au tirage (${REFERRAL_CONTEST.short}).
+
+Et si tu as une idée ou un truc qui t'agace dans le jeu, réponds directement à ce mail, je lis tout.
+
+Florian
+DailyRapFrance`,
+    "plain",
+    unsubUrl(userId)
+  );
+  if (r.ok) await db.from("email_log").upsert({ user_id: userId, kind: CERT_KIND }, { onConflict: "user_id,kind", ignoreDuplicates: true });
+  return { notif: true, email: r.ok ? "envoyé" : r.error ?? "échec" };
+}
+
 // PATCH /api/admin/users { id, verified } — donne ou retire la certification.
 export async function PATCH(req: NextRequest) {
   const gate = await requireAdmin();
@@ -112,10 +165,16 @@ export async function PATCH(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { id?: string; verified?: boolean } | null;
   if (!body?.id || typeof body.verified !== "boolean") return NextResponse.json({ error: "id et verified requis" }, { status: 400 });
   const db = adminClient();
+  const { data: before } = await db.from("profiles").select("verified, display_name").eq("id", body.id).maybeSingle();
   const { error } = await db.from("profiles").update({ verified: body.verified, ...(body.verified ? {} : { verification_requested_at: null }) }).eq("id", body.id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   cache = null;
-  return NextResponse.json({ ok: true });
+  // Nouvelle certification : on remercie le joueur — fenêtre à sa prochaine visite (la
+  // notification "certified" non lue l'ouvre, voir CertifiedWelcome), cloche, push et mail.
+  // Une seule fois par compte, même si la certification est retirée puis redonnée.
+  let thanked: { notif: boolean; email: string } | undefined;
+  if (body.verified && !before?.verified) thanked = await thankCertified(body.id, (before?.display_name as string | null) ?? null).catch((e) => ({ notif: false, email: String(e) }));
+  return NextResponse.json({ ok: true, thanked });
 }
 
 // DELETE /api/admin/users?id= — supprime un compte (cascade). Jamais un admin.

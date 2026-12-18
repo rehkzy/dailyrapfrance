@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
 
   let sent = 0;
   for (const c of pending) {
-    const r = await sendEmail(c.email, FEEDBACK_TEMPLATE.subject, FEEDBACK_TEMPLATE.body, "branded", unsubUrl(c.id));
+    const r = await sendEmail(c.email, FEEDBACK_TEMPLATE.subject, FEEDBACK_TEMPLATE.body, "plain", unsubUrl(c.id));
     if (r.ok) {
       sent++;
       await db.from("email_log").insert({ user_id: c.id, kind: KIND });

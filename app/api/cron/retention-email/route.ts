@@ -136,9 +136,11 @@ ${SIGN}`,
     for (const [id] of active) {
       if (queued.has(id)) continue;
       jobs.push({
-        id, kind, style: "branded",
+        id, kind, style: "plain",
         subject: `Défi #${n} : ${themeLabel}`,
-        body: `Nouveau défi de la semaine : « ${themeLabel} ».
+        body: `Salut,
+
+Nouveau défi de la semaine : « ${themeLabel} ».
 
 ${theme.text}. 10 extraits, le même thème pour tout le monde, et ton meilleur score compte au classement jusqu'à dimanche soir.${challengers >= 5 ? `\n\n${challengers} joueurs l'ont déjà joué.` : ""}
 

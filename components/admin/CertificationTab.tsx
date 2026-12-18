@@ -16,6 +16,7 @@ export default function CertificationTab() {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<AdminUser[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
 
   const load = useCallback(() => {
     Promise.all([
@@ -35,6 +36,7 @@ export default function CertificationTab() {
     const res = await fetch("/api/admin/users", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: u.id, verified: value }) });
     const d = await res.json();
     if (d.error) { setError(d.error); return; }
+    setInfo(d.thanked ? `${u.displayName ?? "Le joueur"} est certifié. Il verra le message de remerciement à sa prochaine visite · mail : ${d.thanked.email}.` : null);
     load();
     setFound((prev) => prev.map((x) => (x.id === u.id ? { ...x, verified: value } : x)));
   }
@@ -54,6 +56,7 @@ export default function CertificationTab() {
   return (
     <div className="space-y-5">
       {error && <div className="card p-4 text-sm text-riseNeg">{error}</div>}
+      {info && <div className="card p-4 text-sm text-ink" role="status">{info}</div>}
       <Panel title={<span className="inline-flex items-center gap-2">Demandes en attente {pending && pending.length > 0 && <span className="rounded-full bg-gold text-white px-2 py-0.5 text-[10px] font-bold">{pending.length}</span>}</span>}>
         {!pending ? <p className="text-sm text-ink-faint">Chargement…</p> : pending.length === 0 ? <p className="text-sm text-ink-faint">Aucune demande — tout est traité.</p> : (
           <ul className="divide-y divide-white/6">
