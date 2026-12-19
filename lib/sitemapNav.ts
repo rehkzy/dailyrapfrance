@@ -1,4 +1,4 @@
-import { Trophy, Users, Gift, Calendar, Mic2, Sparkles, LayoutGrid, Settings, Newspaper, Info, Tv, Play, Clapperboard, Smartphone, Globe, type LucideIcon, MessageCircle, Bell, CalendarDays } from "lucide-react";
+import { BookOpen, Trophy, Users, Gift, Calendar, Mic2, Sparkles, LayoutGrid, Settings, Newspaper, Info, Tv, Play, Clapperboard, Smartphone, Globe, type LucideIcon, MessageCircle, Bell, CalendarDays } from "lucide-react";
 
 /*
  * Plan du site en trois pôles — la seule source pour le menu desktop, le tiroir mobile,
@@ -38,5 +38,6 @@ export const SPACE_LINKS: NavLink[] = [
 
 export const MEDIA_LINKS: NavLink[] = [
   { href: "/actu", label: "Actu & tendances", short: "Actu", sub: "Sons du moment, sorties, articles", Icon: Newspaper },
+  { href: "/guides", label: "Guides & culture rap", short: "Guides", sub: "Règles, lexique, histoire, conseils", Icon: BookOpen },
   { href: "/a-propos", label: "À propos", sub: "Le média, depuis 2020", Icon: Info },
 ];

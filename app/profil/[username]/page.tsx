@@ -25,7 +25,7 @@ export const revalidate = 30;
 
 export async function generateMetadata({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
-  return { title: `@${username} — Profil DailyRapFrance` };
+  return { title: `@${username} — Profil DailyRapFrance`, robots: { index: false, follow: true } };
 }
 
 /*

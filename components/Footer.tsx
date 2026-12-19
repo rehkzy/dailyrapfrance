@@ -31,7 +31,9 @@ const columns = [
     title: "DailyRapFrance",
     links: [
       { href: "/actu", label: "Actu & tendances" },
+      { href: "/guides", label: "Guides & culture rap" },
       { href: "/a-propos", label: "Notre histoire" },
+      { href: "/contact", label: "Contact" },
       { href: "/blindtest", label: "Le blind test" },
       { href: "/blindtest/soiree", label: "Blind test en soirée" },
       { href: "/confidentialite", label: "Confidentialité" },

@@ -18,6 +18,7 @@ import { ChevronRight, Newspaper, Gift, Info } from "lucide-react";
 import { AppStoreCallout } from "@/components/AppComingSoon";
 import { THEME_OPTIONS } from "@/lib/themes";
 import { themeSlug } from "@/lib/seo";
+import { ARTICLES } from "@/lib/articles";
 
 /*
  * Accueil v2 — construit autour d'une seule idée : on vient ici pour jouer, maintenant ou
@@ -345,6 +346,24 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-2 pb-8" aria-labelledby="lire-title">
+        <p className="stage-kicker mb-1">La rédaction</p>
+        <div className="flex items-end justify-between gap-4 mb-4">
+          <h2 id="lire-title" className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Comprendre le rap français</h2>
+          <a href="/guides" className="text-sm text-gold hover:text-glow shrink-0 inline-flex items-center gap-1">Tous les guides <ChevronRight size={14} /></a>
+        </div>
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {ARTICLES.map((a) => (
+            <li key={a.slug}>
+              <a href={`/guides/${a.slug}`} className="card block p-4 h-full hover:border-gold/40 transition-colors">
+                <span className="text-[11px] uppercase tracking-wider text-gold font-semibold">{a.kicker} · {a.minutes} min</span>
+                <span className="block font-display text-base font-bold leading-snug mt-1">{a.title}</span>
+                <span className="block text-xs text-ink-muted leading-relaxed mt-1.5">{a.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-2 pb-8" aria-labelledby="guides-title">
         <p className="stage-kicker mb-1">Pour tes soirées</p>
         <h2 id="guides-title" className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-4">Le blind test selon l&apos;occasion</h2>
