@@ -46,7 +46,7 @@ type Stats = {
 
 export type AdminUser = {
   id: string; email: string; provider: string; createdAt: string; lastSignInAt: string | null;
-  displayName: string | null; username: string | null; avatarUrl?: string | null; games: number; isOnline: boolean;
+  displayName: string | null; username: string | null; avatarUrl?: string | null; games: number; soloGames?: number; onlineGames?: number; lastGameAt?: string | null; isOnline: boolean;
   lastSeenAt?: string | null; verified: boolean; verificationRequestedAt: string | null;
   isAdmin?: boolean; referrals?: number; customs?: number;
 };

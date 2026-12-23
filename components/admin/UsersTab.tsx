@@ -21,6 +21,7 @@ const FILTERS = [
 const SORTS = [
   { id: "created", label: "Inscription" },
   { id: "lastSeen", label: "Dernière activité" },
+  { id: "lastGame", label: "Dernière partie" },
   { id: "games", label: "Parties" },
   { id: "name", label: "Nom" },
 ];
@@ -103,7 +104,10 @@ export default function UsersTab({ initialQuery = "", initialFilter = "", recipi
                     </span>
                     <span className="block text-xs text-ink-faint truncate">{u.username ? `@${u.username} · ` : ""}{u.email}</span>
                   </span>
-                  <span className="hidden sm:block text-xs text-ink-faint w-20 text-right shrink-0">{u.games} partie{u.games > 1 ? "s" : ""}</span>
+                  <span className="text-xs text-ink-faint w-24 text-right shrink-0 leading-tight">
+                    <span className="block text-ink-muted font-semibold">{u.games} partie{u.games > 1 ? "s" : ""}</span>
+                    {u.lastGameAt && <span className="block text-[10px]">jouée {rel(u.lastGameAt)}</span>}
+                  </span>
                   <span className="hidden md:block text-xs text-ink-faint w-24 text-right shrink-0">{rel(u.lastSeenAt)}</span>
                 </li>
               ))}
@@ -134,7 +138,8 @@ export default function UsersTab({ initialQuery = "", initialFilter = "", recipi
             <dt className="text-ink-faint">E-mail</dt><dd className="truncate" title={selected.email}>{selected.email}</dd>
             <dt className="text-ink-faint">Inscrit</dt><dd>{new Date(selected.createdAt).toLocaleDateString("fr-FR")}</dd>
             <dt className="text-ink-faint">Dernière activité</dt><dd>{rel(selected.lastSeenAt)}</dd>
-            <dt className="text-ink-faint">Parties</dt><dd>{selected.games}</dd>
+            <dt className="text-ink-faint">Parties</dt><dd>{selected.games}{selected.games > 0 ? ` (${selected.soloGames ?? 0} solo · ${selected.onlineGames ?? 0} en salon)` : ""}</dd>
+            <dt className="text-ink-faint">Dernière partie</dt><dd>{selected.lastGameAt ? rel(selected.lastGameAt) : "jamais"}</dd>
             <dt className="text-ink-faint">Filleuls</dt><dd>{selected.referrals ?? 0}</dd>
             <dt className="text-ink-faint">Blind tests créés</dt><dd>{selected.customs ?? 0}</dd>
           </dl>

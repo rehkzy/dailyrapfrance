@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, adminClient } from "@/lib/adminAuth";
 
+import { selectAll } from "@/lib/dbAll";
+
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
@@ -54,10 +56,9 @@ function normPath(p: string | null) {
 function top(map: Map<string, number>, n = 12) { return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([label, value]) => ({ label, value })); }
 function inc(map: Map<string, number>, k: string, by = 1) { map.set(k, (map.get(k) ?? 0) + by); }
 
-async function fetchAll<T>(q: () => PromiseLike<{ data: T[] | null; error: { message: string } | null }>, _label: string): Promise<T[]> {
-  const { data, error } = await q();
-  if (error) throw new Error(error.message);
-  return data ?? [];
+// Par pages de 1000 : l'API plafonne chaque appel à 1000 lignes, quel que soit le .limit().
+async function fetchAll<T>(q: () => { range: (a: number, b: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }> }, _label: string): Promise<T[]> {
+  return selectAll<T>(q);
 }
 
 async function period(from: Date, to: Date) {

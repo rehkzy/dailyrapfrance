@@ -5,6 +5,7 @@ import { sendEmail, emailConfigured } from "@/lib/email";
 import { optedOutIds, unsubUrl } from "@/lib/emailPrefs";
 import { REFERRAL_CONTEST } from "@/lib/referral";
 import { requireAdmin, adminClient, adminEmails } from "@/lib/adminAuth";
+import { selectAll } from "@/lib/dbAll";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +15,13 @@ export const dynamic = "force-dynamic";
  * MONDE — avant, la recherche ne regardait que la page courante de 50 comptes, d'où des
  * joueurs introuvables. On lit auth.users par pages de 1000 (cache 30 s en mémoire).
  *   filter : verification (demandes en attente) · verified · online · admins · new7d
- *   sort   : created (défaut) · lastSeen · games · name
+ *   sort   : created (défaut) · lastSeen · lastGame · games · name
  */
 export type AdminUserRow = {
   id: string; email: string; provider: string; createdAt: string; lastSignInAt: string | null;
-  displayName: string | null; username: string | null; avatarUrl: string | null; games: number;
+  displayName: string | null; username: string | null; avatarUrl: string | null;
+  /** Total des parties : solo (scores enregistrés) + salons en ligne / soirées terminés. */
+  games: number; soloGames: number; onlineGames: number; lastGameAt: string | null;
   isOnline: boolean; lastSeenAt: string | null; verified: boolean; verificationRequestedAt: string | null;
   isAdmin: boolean; referrals: number; customs: number;
 };
@@ -35,19 +38,32 @@ async function loadAll(): Promise<AdminUserRow[]> {
     authUsers.push(...data.users);
     if (data.users.length < 1000) break;
   }
-  const [{ data: profiles }, { data: scores }, { data: refs }, { data: customs }] = await Promise.all([
-    db.from("profiles").select("id, display_name, username, avatar_url, created_at, last_seen_at, verified, verification_requested_at"),
-    db.from("blindtest_scores").select("user_id"),
-    db.from("referrals").select("referrer_id"),
-    db.from("custom_blindtests").select("user_id"),
+  // Tout est lu par pages : un select simple est plafonné à 1000 lignes, ce qui faisait
+  // disparaître les parties (et les profils) les plus récents dès que le site a grossi.
+  type P = { id: string; display_name: string | null; username: string | null; avatar_url: string | null; last_seen_at: string | null; verified: boolean | null; verification_requested_at: string | null };
+  const [profiles, scores, refs, customs, results] = await Promise.all([
+    selectAll<P>(() => db.from("profiles").select("id, display_name, username, avatar_url, last_seen_at, verified, verification_requested_at").order("id")),
+    selectAll<{ user_id: string; created_at: string }>(() => db.from("blindtest_scores").select("user_id, created_at").order("created_at").order("id")),
+    selectAll<{ referrer_id: string }>(() => db.from("referrals").select("referrer_id").order("id")),
+    selectAll<{ user_id: string }>(() => db.from("custom_blindtests").select("user_id").order("id")),
+    // Parties en salon (en ligne, matchmaking, soirée TV) : une ligne par partie terminée.
+    selectAll<{ players: { user_id?: string | null }[] | null; finished_at: string }>(() => db.from("room_results").select("players, finished_at").order("finished_at").order("room_id")).catch(() => []),
   ]);
+  const onlineGames = new Map<string, number>(), lastGame = new Map<string, string>();
+  const seen = (id: string, at: string) => { const cur = lastGame.get(id); if (!cur || at > cur) lastGame.set(id, at); };
+  for (const s of scores) if (s.user_id) seen(s.user_id, s.created_at);
+  for (const r of results) for (const pl of r.players ?? []) {
+    if (!pl?.user_id) continue;
+    onlineGames.set(pl.user_id, (onlineGames.get(pl.user_id) ?? 0) + 1);
+    seen(pl.user_id, r.finished_at);
+  }
   const count = (rows: { [k: string]: unknown }[] | null, key: string) => {
     const m = new Map<string, number>();
     for (const r of rows ?? []) { const k = r[key] as string; m.set(k, (m.get(k) ?? 0) + 1); }
     return m;
   };
   const games = count(scores, "user_id"), referrals = count(refs, "referrer_id"), customsBy = count(customs, "user_id");
-  const profileById = new Map((profiles ?? []).map((p) => [p.id, p]));
+  const profileById = new Map(profiles.map((p) => [p.id, p]));
   const admins = new Set(adminEmails());
   const now = Date.now();
   const rows: AdminUserRow[] = authUsers.map((u) => {
@@ -62,7 +78,10 @@ async function loadAll(): Promise<AdminUserRow[]> {
       displayName: p?.display_name ?? u.user_metadata?.full_name ?? null,
       username: p?.username ?? null,
       avatarUrl: p?.avatar_url ?? null,
-      games: games.get(u.id) ?? 0,
+      games: (games.get(u.id) ?? 0) + (onlineGames.get(u.id) ?? 0),
+      soloGames: games.get(u.id) ?? 0,
+      onlineGames: onlineGames.get(u.id) ?? 0,
+      lastGameAt: lastGame.get(u.id) ?? null,
       isOnline: lastSeenAt ? now - new Date(lastSeenAt).getTime() < 60_000 : false,
       lastSeenAt,
       verified: !!p?.verified,
@@ -101,6 +120,7 @@ export async function GET(req: NextRequest) {
   rows = [...rows].sort((a, b) => {
     if (sort === "lastSeen") return (b.lastSeenAt ?? "").localeCompare(a.lastSeenAt ?? "");
     if (sort === "games") return b.games - a.games;
+    if (sort === "lastGame") return (b.lastGameAt ?? "").localeCompare(a.lastGameAt ?? "");
     if (sort === "name") return (a.displayName ?? a.email).localeCompare(b.displayName ?? b.email, "fr");
     return b.createdAt.localeCompare(a.createdAt);
   });

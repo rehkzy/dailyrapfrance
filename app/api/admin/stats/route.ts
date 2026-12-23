@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, adminClient } from "@/lib/adminAuth";
 
+import { selectAll } from "@/lib/dbAll";
+
 export const dynamic = "force-dynamic";
 
 // GET /api/admin/stats — toutes les métriques du tableau de bord en un appel.
@@ -40,12 +42,8 @@ export async function GET() {
     db.from("rooms").select("id", { count: "exact", head: true }).neq("status", "finished"),
     db.from("friendships").select("id", { count: "exact", head: true }).eq("status", "accepted"),
     // 14 derniers jours de parties — pour la courbe d'activité et les thèmes joués.
-    db
-      .from("blindtest_scores")
-      .select("theme, points, created_at")
-      .gte("created_at", iso(14 * DAY))
-      .order("created_at", { ascending: false })
-      .limit(5000),
+    // Lu par pages : un select simple est plafonné à 1000 lignes (la courbe perdait ses jours les plus anciens).
+    selectAll<{ theme: string; points: number | null; created_at: string }>(() => db.from("blindtest_scores").select("theme, points, created_at").gte("created_at", iso(14 * DAY)).order("created_at", { ascending: false }).order("id")).then((data) => ({ data })),
     db
       .from("profiles")
       .select("id, display_name, username, created_at")
@@ -70,6 +68,12 @@ export async function GET() {
     db.from("custom_blindtests").select("id", { count: "exact", head: true }).eq("is_public", true),
     db.from("referrals").select("id", { count: "exact", head: true }),
     db.from("blindtest_scores").select("id", { count: "exact", head: true }).gte("created_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString()),
+  ]);
+
+  // Parties en salon (en ligne, matchmaking, soirée TV) : comptées à part des scores solo.
+  const [roomGames, roomGames7d] = await Promise.all([
+    db.from("room_results").select("room_id", { count: "exact", head: true }),
+    db.from("room_results").select("room_id", { count: "exact", head: true }).gte("finished_at", iso(7 * DAY)),
   ]);
 
   // Agrégats côté serveur sur la fenêtre 14 jours
@@ -98,8 +102,8 @@ export async function GET() {
       users: usersTotal.count ?? 0,
       users7d: users7d.count ?? 0,
       users30d: users30d.count ?? 0,
-      games: gamesTotal.count ?? 0,
-      games7d: games7d.count ?? 0,
+      games: (gamesTotal.count ?? 0) + (roomGames.count ?? 0),
+      games7d: (games7d.count ?? 0) + (roomGames7d.count ?? 0),
       roomsActive: roomsActive.count ?? 0,
       friendships: friendshipsAccepted.count ?? 0,
       avgPoints14d: scores.length ? Math.round((pointsSum / scores.length) * 10) / 10 : 0,
