@@ -4058,3 +4058,17 @@ body { overflow-x: clip; }
 .festive-go.main { grid-column: 1 / -1; height: 44px; font-size: 14px; background: var(--red); border-color: transparent; color: #fff; }
 .festive-go:active { transform: scale(0.97); }
 @media (min-width: 1024px) { .festive-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } .festive-card { flex: none; min-width: 0; } .festive-go:not(.main) { font-size: 11.5px; gap: 4px; } .festive-go:not(.main) svg { display: none; } }
+
+/* ═══ Accueil : mise en avant de « Devine le clip » ═══ */
+.clip-promo { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; padding: 22px; border-radius: 28px; overflow: hidden; background: radial-gradient(120% 130% at 100% 0%, rgba(240, 0, 28, 0.3), rgba(255, 255, 255, 0.03) 60%); border: 1px solid rgba(255, 255, 255, 0.09); transition: border-color 0.2s; }
+.clip-promo:hover { border-color: rgba(240, 0, 28, 0.5); }
+.clip-promo-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #ff5a6a; }
+.clip-promo-stack { position: relative; height: 230px; display: block; }
+.clip-promo-tile { position: absolute; top: 50%; left: 50%; width: 124px; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, #3a0a10, #120708); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 50px -18px #000; }
+.clip-promo-tile img { width: 100%; height: 100%; object-fit: cover; filter: blur(9px) saturate(1.2) brightness(0.8); transform: scale(1.25); }
+.clip-promo-tile[data-i="0"] { transform: translate(-135%, -50%) rotate(-8deg) scale(0.88); opacity: 0.75; }
+.clip-promo-tile[data-i="1"] { transform: translate(-50%, -50%); z-index: 2; width: 138px; }
+.clip-promo-tile[data-i="2"] { transform: translate(35%, -50%) rotate(8deg) scale(0.88); opacity: 0.75; }
+.clip-promo-play { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; box-shadow: 0 0 30px rgba(240, 0, 28, 0.7); }
+.clip-promo-q { position: absolute; left: 8px; right: 8px; bottom: 10px; text-align: center; font-size: 11px; font-weight: 800; padding: 7px 6px; border-radius: 10px; background: rgba(10, 7, 7, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@media (min-width: 768px) { .clip-promo { grid-template-columns: 1.15fr 1fr; padding: 32px 36px; } .clip-promo-stack { height: 280px; } .clip-promo-tile { width: 150px; } .clip-promo-tile[data-i="1"] { width: 168px; } }
