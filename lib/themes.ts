@@ -27,9 +27,12 @@ export const THEME_OPTIONS: ThemeOption[] = [
   // --- Du moment
   // Saison : Noël en famille (rap FR qui parle à toutes les générations — parents 90s/2000s, ados 2026)
   { id: "noel-famille", label: "Noël en famille", text: "MC Solaar, IAM, Diam's, Soprano, Bigflo & Oli, Jul, Tiakola… toutes les générations", Icon: Star, category: "Du moment", keywords: "noël noel famille fêtes décembre réveillon toutes générations" },
+  { id: "noel-classiques", label: "Noël : les classiques", text: "Mariah Carey, Wham!, Michael Bublé, Tino Rossi… ceux que toute la table reconnaît", Icon: Music, category: "Du moment", keywords: "noël noel christmas chants classiques famille réveillon mariah carey wham", lang: "Tous genres" },
+  { id: "reveillon", label: "Réveillon : les bangers", text: "Bande organisée, Tchikita, Djadja, La kiffance, Sapés comme jamais… les refrains qu'on crie", Icon: Flame, category: "Du moment", keywords: "réveillon nouvel an soirée fête bangers danse 31 décembre ambiance" },
+  { id: "albums-du-moment", label: "Les albums de décembre", text: "Jul « Rien à prouver », Laylow « Intense », Alpha Wann, Zamdane, TIF…", Icon: Disc3, category: "Du moment", keywords: "albums sorties décembre nouveautés jul laylow alpha wann zamdane tif" },
   { id: "pop", label: "Top 50", text: "Les sons les plus populaires du moment", Icon: Flame, category: "Du moment" },
   { id: "sorties", label: "Sorti cette semaine", text: "Les nouveautés rap FR des 15 derniers jours — ça change tout seul", Icon: Sparkles, category: "Du moment", keywords: "nouveautés sorties semaine nouveau son" },
-  { id: "hits-2026", label: "Les stars de 2026", text: "Jul, Gims, Ninho, Werenoi, PLK, SDM, Tiakola...", Icon: Star, category: "Du moment", keywords: "2026 top streams" },
+  { id: "hits-2026", label: "Rétro 2026 : les tubes", text: "melodrama, LOVE YOU, Pocahontas, Pilé, Sexy Nana… les sons les plus écoutés de l'année", Icon: Star, category: "Du moment", keywords: "2026 rétro retro top streams wrapped tubes année theodora disiz jul ninho werenoi" },
   { id: "viral", label: "Viral TikTok", text: "Les sons rap FR qui tournent en boucle", Icon: TrendingUp, category: "Du moment", keywords: "tiktok viral tendance" },
   { id: "nouvelle-gen", label: "Nouvelle génération", text: "La Rvfleuze, Mauvais Djo, Lagui, Jolagreen23, R2...", Icon: Sparkles, category: "Du moment", keywords: "révélation 2026 nouvelle école" },
   { id: "albums-2026", label: "Albums 2026", text: "M.I.L.S IV, Grand Garçon, Numéro d'écrou, Karma...", Icon: Disc3, category: "Du moment", keywords: "sorties 2026" },
@@ -229,7 +232,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
 
 // Mise en avant éditoriale — ces thèmes portent la flamme "tendance" dans les sélecteurs,
 // en plus des thèmes les plus joués calculés depuis les vrais scores (/api/blindtest/trending).
-export const FEATURED_THEME_IDS = ["hits-2026", "nouvelle-gen", "artist-rvfleuze", "artist-mauvais-djo", "viral"];
+export const FEATURED_THEME_IDS = ["noel-classiques", "reveillon", "hits-2026", "albums-du-moment", "noel-famille", "nouvelle-gen", "viral"];
 
 // Thèmes pour lesquels on va chercher une vraie photo d'artiste (pas les thèmes par époque,
 // génériques par nature) — utilisé pour construire l'appel groupé à /api/blindtest/theme-art.

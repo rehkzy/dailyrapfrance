@@ -5,6 +5,7 @@ import LiveCounters from "@/components/LiveCounters";
 import HomeFaq from "@/components/HomeFaq";
 import PlayerReviews from "@/components/PlayerReviews";
 import SeasonBanner from "@/components/SeasonBanner";
+import FestiveShelf from "@/components/FestiveShelf";
 import { GUIDE_LANDINGS } from "@/lib/seo";
 import AdSlot from "@/components/AdSlot";
 import SocialLinks from "@/components/SocialLinks";
@@ -88,6 +89,7 @@ export default async function Home() {
       {/* Connecté : le fil des potes, et les soirées enregistrées */}
       <ActivityFeed />
       <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-2 pb-2"><SeasonBanner /></section>
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 pt-6 pb-4"><FestiveShelf /></div>
       <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-2 pb-2">
         <a href="/son-du-jour" className="sdj-home">
           <span className="sdj-home-ic"><CalendarDays size={20} /></span>

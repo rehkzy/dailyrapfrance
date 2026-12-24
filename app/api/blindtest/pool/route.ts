@@ -4,8 +4,8 @@ export const maxDuration = 30;
 import { NextRequest, NextResponse } from "next/server";
 import { resolveArtist } from "@/lib/deezerArtist";
 import { deezerFetch, fetchTrackDetail, toGameTrack, isPlayableTrack, type DeezerTrackSummary, type DeezerTrackFull } from "@/lib/deezerTrack";
-import { THEME_PLAYLISTS, THEME_ARTISTS, ALL_DECADE_PLAYLISTS, THEME_SPOTIFY } from "@/lib/themeSources";
-import { spotifyPlaylistTracks } from "@/lib/spotifyPlaylist";
+import { THEME_PLAYLISTS, THEME_ARTISTS, ALL_DECADE_PLAYLISTS, THEME_SPOTIFY, THEME_WANTED, THEME_FRESH_ALBUMS } from "@/lib/themeSources";
+import { spotifyPlaylistTracks, mapLimited, cleanForSearch, norm } from "@/lib/spotifyPlaylist";
 import { isSoundbiteTheme, soundbitesFor } from "@/lib/gimmicks";
 
 // Pool de titres du blind test — 100% en direct depuis l'API Deezer, aucune base de données.
@@ -71,6 +71,28 @@ async function fetchPlaylistTracks(id: number): Promise<DeezerTrackSummary[]> {
   } catch {
     return [];
   }
+}
+
+/*
+ * Retrouver LE titre voulu (thèmes à liste de titres) : bon artiste obligatoire, version
+ * originale de préférence (pas de remix, live, acoustique, parodie, karaoké…), et parmi les
+ * candidats restants le plus écouté. Aucun candidat sûr → le titre est laissé de côté.
+ */
+const ALT_VERSION = /remix|acousti|live|version|parodie|instrumental|karaok|edit\b|sped|slowed|cover/i;
+async function matchWanted(w: { title: string; artist: string }): Promise<DeezerTrackSummary | null> {
+  const title = cleanForSearch(w.title);
+  const na = norm(w.artist).split(" ").filter((x) => x.length > 1)[0] ?? norm(w.artist);
+  const nt = norm(title);
+  for (const q of [`artist:"${w.artist}" track:"${title}"`, `${w.artist} ${title}`]) {
+    try {
+      const json = await deezerFetch<{ data?: DeezerTrackSummary[] }>(`/search?q=${encodeURIComponent(q)}&limit=12`, 86400);
+      const ok = (json.data ?? []).filter((t) => t.preview && norm(t.artist?.name ?? "").includes(na) && norm(cleanForSearch(t.title)).startsWith(nt.slice(0, Math.max(4, Math.floor(nt.length * 0.7)))));
+      if (!ok.length) continue;
+      const originals = ok.filter((t) => !ALT_VERSION.test(t.title) || ALT_VERSION.test(w.title));
+      return (originals.length ? originals : ok).sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0))[0];
+    } catch { /* requête suivante */ }
+  }
+  return null;
 }
 
 async function fetchArtistTopTracks(name: string): Promise<DeezerTrackSummary[]> {
@@ -168,7 +190,44 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ tracks });
     }
 
-    if (THEME_SPOTIFY[themeId]) {
+    if (THEME_WANTED[themeId]) {
+      // Sélection de titres précis, retrouvés un par un sur Deezer ; complétée (un tiers au
+      // plus) par le top des artistes du thème quand il en a.
+      const found = (await mapLimited(THEME_WANTED[themeId], 6, (w) => matchWanted(w).catch(() => null))).filter((t): t is DeezerTrackSummary => !!t && !!t.preview);
+      const seen = new Set<number>();
+      const picked = found.filter((t) => (seen.has(t.id) ? false : (seen.add(t.id), true)));
+      const extra = artistListsById[themeId];
+      if (extra?.length) {
+        const lists = await Promise.all(extra.map((n) => fetchArtistTopTracks(n)));
+        const want = Math.max(4, Math.ceil(picked.length / 2));
+        const pad: DeezerTrackSummary[] = [];
+        for (let round = 0; pad.length < want && round < 3; round++) {
+          for (const l of lists) {
+            const t = l.filter((x) => x.preview)[round];
+            if (t && !seen.has(t.id) && pad.length < want) { seen.add(t.id); pad.push(t); }
+          }
+        }
+        picked.push(...pad);
+      }
+      raw = picked;
+    } else if (THEME_FRESH_ALBUMS[themeId]) {
+      // Albums du moment : seulement les titres des projets sortis récemment par ces artistes.
+      const { artists, days } = THEME_FRESH_ALBUMS[themeId];
+      const since = new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+      const perArtist = await Promise.all(artists.map(async (name) => {
+        try {
+          const artist = await resolveArtist(name);
+          if (!artist) return [];
+          const albums = await deezerFetch<{ data?: { id: number; release_date?: string; record_type?: string }[] }>(`/artist/${artist.id}/albums?limit=25`);
+          const fresh = (albums.data ?? []).filter((a) => (a.release_date ?? "") >= since && (a.record_type === "album" || a.record_type === "ep")).slice(0, 2);
+          const lists = await Promise.all(fresh.map((a) => deezerFetch(`/album/${a.id}/tracks?limit=40`).then((r) => r.data ?? []).catch(() => [])));
+          return lists.flat().filter((t) => t.preview).sort(() => Math.random() - 0.5).slice(0, 8);
+        } catch { return []; }
+      }));
+      raw = perArtist.flat();
+      // Fenêtre vide (albums devenus trop anciens, artiste introuvable) : on retombe sur leur top.
+      if (raw.length < 10) raw = (await Promise.all(artists.map((n) => fetchArtistTopTracks(n)))).map((l) => l.filter((t) => t.preview).slice(0, 5)).flat();
+    } else if (THEME_SPOTIFY[themeId]) {
       // Playlists DailyRap : la playlist Spotify du compte, retrouvée titre par titre sur Deezer.
       raw = await spotifyPlaylistTracks(THEME_SPOTIFY[themeId]);
     } else if (THEME_PLAYLISTS[themeId] && themeId !== "90s" && themeId !== "2000s" && themeId !== "2010s" && themeId !== "recent") {

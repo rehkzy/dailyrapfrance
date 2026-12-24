@@ -54,7 +54,8 @@ export const THEME_ARTISTS: Record<string, string[]> = {
   // Les 12 artistes les plus streamés de 2026 (Spotify France, juillet 2026 + Wrapped 2025)
   // Noël en famille : des voix que les parents ET les ados reconnaissent, 90s → 2026
   "noel-famille": ["mc solaar", "iam", "diam's", "soprano", "sexion d'assaut", "bigflo & oli", "black m", "gims", "orelsan", "jul", "naps", "tiakola"],
-  "hits-2026": ["jul", "gims", "ninho", "werenoi", "plk", "sdm", "damso", "tiakola", "hamza", "l2b", "gazo", "la rvfleuze"],
+  // Top 10 des artistes les plus écoutés en France en 2026 (Spotify Wrapped) + les révélations de l'année.
+  "hits-2026": ["jul", "ninho", "werenoi", "gims", "plk", "tiakola", "theodora", "sdm", "pnl", "la rvfleuze", "nono la grinta", "mauvais djo"],
   // Nouvelle génération 2025-2026 (révélations Flammes / NRJ, n°1 2026)
   "nouvelle-gen": ["la rvfleuze", "mauvais djo", "lagui", "jolagreen23", "r2", "nono la grinta", "rnboi", "l2b", "typhee", "zed", "bilouki", "la mano 1.9", "theodora"],
   // Albums 2026 — les sorties marquantes de l'année
@@ -225,6 +226,70 @@ export const THEME_ARTISTS: Record<string, string[]> = {
 };
 
 // Thèmes dont les titres sont figés (IDs vérifiés) — voir pool/route.ts.
+/*
+ * Thèmes à LISTE DE TITRES — quand le thème est une sélection de morceaux précis (tubes de
+ * l'année, classiques de Noël, bangers de soirée) et non une scène d'artistes. Chaque titre
+ * est retrouvé sur Deezer (lib/spotifyPlaylist.ts › matchOnDeezer). Si le thème a aussi une
+ * liste d'artistes dans THEME_ARTISTS, elle complète la sélection (un tiers du pool au plus).
+ */
+export const THEME_WANTED: Record<string, { title: string; artist: string }[]> = {
+  // Rétro 2026 — titres les plus écoutés en France (Spotify Wrapped, 2 déc. 2026) + singles marquants.
+  "hits-2026": [
+    { title: "melodrama", artist: "disiz" }, { title: "LOVE YOU", artist: "Nono La Grinta" }, { title: "Pocahontas", artist: "PLK" },
+    { title: "MON BÉBÉ", artist: "RnBoi" }, { title: "Pilé", artist: "Mauvais Djo" }, { title: "B.M.S", artist: "Rambo Goyard" },
+    { title: "Sexy Nana", artist: "Aya Nakamura" }, { title: "Pineapple", artist: "Leto" }, { title: "Maladie", artist: "Mauvais Djo" },
+    { title: "RENÉ CAOVILLA", artist: "Gambi" }, { title: "Wagyu", artist: "Mauvais Djo" }, { title: "Ma préférée", artist: "Jul" },
+    { title: "Mélo décalé", artist: "Tiakola" }, { title: "Soleil", artist: "Gims" },
+  ],
+  // Noël : les classiques que toute la famille reconnaît (tous genres).
+  "noel-classiques": [
+    { title: "All I Want for Christmas Is You", artist: "Mariah Carey" }, { title: "Last Christmas", artist: "Wham!" },
+    { title: "Rockin' Around the Christmas Tree", artist: "Brenda Lee" }, { title: "Jingle Bell Rock", artist: "Bobby Helms" },
+    { title: "It's Beginning to Look a Lot Like Christmas", artist: "Michael Bublé" }, { title: "Santa Tell Me", artist: "Ariana Grande" },
+    { title: "Feliz Navidad", artist: "José Feliciano" }, { title: "Let It Snow! Let It Snow! Let It Snow!", artist: "Dean Martin" },
+    { title: "Underneath the Tree", artist: "Kelly Clarkson" }, { title: "It's the Most Wonderful Time of the Year", artist: "Andy Williams" },
+    { title: "Happy Xmas (War Is Over)", artist: "John Lennon" }, { title: "Driving Home for Christmas", artist: "Chris Rea" },
+    { title: "Petit Papa Noël", artist: "Tino Rossi" }, { title: "Santa Claus Is Coming To Town", artist: "Jackson 5" },
+    { title: "Snowman", artist: "Sia" }, { title: "Mistletoe", artist: "Justin Bieber" },
+    { title: "Do They Know It's Christmas?", artist: "Band Aid" }, { title: "Merry Christmas", artist: "Ed Sheeran" },
+    { title: "White Christmas", artist: "Bing Crosby" }, { title: "Christmas (Baby Please Come Home)", artist: "Darlene Love" },
+    { title: "Wonderful Christmastime", artist: "Paul McCartney" }, { title: "Jingle Bells", artist: "Frank Sinatra" },
+    { title: "A Holly Jolly Christmas", artist: "Burl Ives" }, { title: "Santa Baby", artist: "Eartha Kitt" },
+    { title: "Thank God It's Christmas", artist: "Queen" }, { title: "Step Into Christmas", artist: "Elton John" },
+    { title: "Fairytale of New York", artist: "The Pogues" }, { title: "Merry Christmas Everyone", artist: "Shakin' Stevens" },
+    { title: "Sleigh Ride", artist: "The Ronettes" }, { title: "Run Rudolph Run", artist: "Chuck Berry" },
+    { title: "One More Sleep", artist: "Leona Lewis" }, { title: "Christmas Tree Farm", artist: "Taylor Swift" },
+    { title: "Like It's Christmas", artist: "Jonas Brothers" }, { title: "Cozy Little Christmas", artist: "Katy Perry" },
+    { title: "Blue Christmas", artist: "Elvis Presley" }, { title: "Winter Wonderland", artist: "Michael Bublé" },
+  ],
+  // Réveillon : les bangers rap FR sur lesquels tout le monde crie le refrain.
+  reveillon: [
+    { title: "Bande organisée", artist: "Kofs" }, { title: "Tchikita", artist: "Jul" }, { title: "On m'appelle l'ovni", artist: "Jul" },
+    { title: "La kiffance", artist: "Naps" }, { title: "Best life", artist: "Naps" }, { title: "Sapés comme jamais", artist: "Gims" },
+    { title: "Bella", artist: "Gims" }, { title: "Wati by Night", artist: "Sexion d'Assaut" }, { title: "Djadja", artist: "Aya Nakamura" },
+    { title: "Pookie", artist: "Aya Nakamura" }, { title: "Réseaux", artist: "Niska" }, { title: "Matuidi Charo (PSG)", artist: "Niska" },
+    { title: "Afro Trap Part. 3 (Champions League)", artist: "MHD" }, { title: "A Kele Nta", artist: "MHD" }, { title: "Ne reviens pas", artist: "Gradur" },
+    { title: "Khapta", artist: "Heuss L'enfoiré" }, { title: "Moulaga", artist: "Heuss L'enfoiré" }, { title: "Suavemente", artist: "Soolking" },
+    { title: "Dalida", artist: "Soolking" }, { title: "Casanova", artist: "Soolking" }, { title: "Les menottes (Tching Tchang Tchong)", artist: "L'Algérino" },
+    { title: "Chocolat", artist: "Lartiste" }, { title: "Popopop", artist: "Gambi" }, { title: "Ramenez la coupe à la maison", artist: "Vegedream" },
+    { title: "Gasolina", artist: "Tiakola" }, { title: "DIE", artist: "Gazo" }, { title: "Jefe", artist: "Ninho" },
+    { title: "Bolide allemand", artist: "SDM" }, { title: "Fade Up", artist: "Zeg P" }, { title: "Reine", artist: "Dadju" },
+    { title: "Bazardée", artist: "KeBlack" }, { title: "DKR", artist: "Booba" },
+    { title: "Macarena", artist: "Damso" }, { title: "Sur ma route", artist: "Black M" }, { title: "Petrouchka", artist: "Soso Maness" },
+    { title: "Zumba Cafew", artist: "Soso Maness" }, { title: "Djomb", artist: "Bosh" }, { title: "Tout va bien", artist: "Alonzo" },
+    { title: "Mon bébé", artist: "RnBoi" }, { title: "melodrama", artist: "disiz" }, { title: "Pilé", artist: "Mauvais Djo" },
+  ],
+};
+
+/*
+ * Thèmes « albums du moment » — uniquement les titres des projets sortis depuis `days` jours
+ * par ces artistes (se vide tout seul quand les albums vieillissent : mettre la liste à jour).
+ * Liste du 24/12/2026 : sorties du 4, 11 et 18 décembre.
+ */
+export const THEME_FRESH_ALBUMS: Record<string, { artists: string[]; days: number }> = {
+  "albums-du-moment": { artists: ["jul", "laylow", "alpha wann", "zamdane", "tif", "le crime", "bouss", "rk", "da uzi", "jksn"], days: 60 },
+};
+
 export const FIXED_TRACK_THEME_IDS = ["imene-elle-give", "artist-benef", "artist-mmz"];
 
 // Visage(s) de couverture — le ou les deux premiers noms de la liste, sauf exceptions.
@@ -233,7 +298,10 @@ export const THEME_LEAD_OVERRIDES: Record<string, string[]> = {
   memes: ["ninho", "koba lad"],
   "13": ["jul", "sch"],
   "imene-elle-give": ["dadju"],
-  "hits-2026": ["jul", "ninho"],
+  "hits-2026": ["theodora", "jul"],
+  "noel-classiques": ["mariah carey", "wham!"],
+  reveillon: ["jul", "gims"],
+  "albums-du-moment": ["jul", "laylow"],
   "nouvelle-gen": ["la rvfleuze", "mauvais djo"],
   belgique: ["damso", "hamza"],
   "nouvelle-pop": ["theodora", "rsko"],

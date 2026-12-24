@@ -255,10 +255,10 @@ export const GUIDE_LANDINGS: Landing[] = [
       { h2: "Les têtes d'affiche", p: "Jul, Gims, Ninho, Werenoi, PLK, SDM, Tiakola : les plus streamés de l'année, ceux dont les sons ont tourné partout, des soirées aux playlists de salle de sport. Si tu n'en reconnais pas la moitié en blind test, tu n'as pas écouté de rap FR en 2026." },
       { h2: "La nouvelle génération", p: "Les artistes qui ont explosé cette année et qui seront têtes d'affiche en 2027 : c'est le thème « Nouvelle gen » du jeu, le plus dur pour les plus de 25 ans et le plus facile pour les lycéens." },
       { h2: "Les sons viraux", p: "Ceux qu'on a entendus cent fois sur TikTok sans jamais connaître le titre : le thème « Viral » est fait pour ça, et c'est celui qui fait le plus rire en soirée." },
-      { h2: "Comment la liste se met à jour", p: "Les sélections suivent les écoutes et les sorties jusqu'au 31 décembre : le blind test « Les stars de 2026 » change à chaque partie, et la Rétro 2026 fera le bilan complet fin décembre." },
+      { h2: "Comment la liste se met à jour", p: "Les sélections suivent les écoutes et les sorties jusqu'au 31 décembre : le blind test « Rétro 2026 : les tubes » reprend les titres les plus écoutés de l'année et change à chaque partie." },
     ],
     [{ q: "Puis-je faire ma propre liste 2026 ?", a: "Oui : le constructeur te laisse chercher les titres sur Deezer, les ordonner, et partager ton blind test à tes potes." }],
-    "/jouer?mode=solo&theme=hits-2026&autostart=1", "Jouer les sons de 2026", { verdict: "Les sons rap FR les plus marquants de 2026 sont ceux de Jul, Gims, Ninho, Werenoi, PLK, SDM et Tiakola côté têtes d'affiche, plus la nouvelle génération et les titres viraux de TikTok ; le blind test « Les stars de 2026 » les rassemble." }),
+    "/jouer?mode=solo&theme=hits-2026&autostart=1", "Jouer les sons de 2026", { verdict: "Les sons rap FR les plus marquants de 2026 sont ceux de Jul, Gims, Ninho, Werenoi, PLK, SDM et Tiakola côté têtes d'affiche, plus la nouvelle génération et les titres viraux de TikTok ; le blind test « Rétro 2026 : les tubes » les rassemble." }),
 
   guide("meilleur-blind-test-soiree", "Le meilleur blind test pour une soirée : TV, téléphone ou en ligne ?", "Meilleur Blind Test de Soirée 2026 — TV + Téléphones, Local ou En Ligne | DailyRapFrance",
     "Quel format de blind test choisir pour une soirée ? TV + téléphones pour les grands groupes, un seul téléphone pour une table, salon en ligne pour les potes à distance. Comparatif et réglages.",
