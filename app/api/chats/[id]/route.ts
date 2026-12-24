@@ -81,7 +81,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const add = wanted.filter((u) => friends.has(u) && !have.has(u));
     if (!add.length) return NextResponse.json({ error: "nobody" }, { status: 400 });
     if (have.size + add.length > MAX_GROUP) return NextResponse.json({ error: "too_many" }, { status: 400 });
-    await db.from("chat_members").insert(add.map((user_id) => ({ chat_id: id, user_id })));
+    const { error: addErr } = await db.from("chat_members").insert(add.map((user_id) => ({ chat_id: id, user_id, role: "member" })));
+    if (addErr) { console.error("[chat] ajout de membres —", addErr.message); return NextResponse.json({ error: "db" }, { status: 500 }); }
     const names = await Promise.all(add.map(nameOf));
     await postMessage(db, id, me, sysBody(`${await nameOf(me)} a ajouté ${names.join(", ")}`), { silent: true, notifyOnly: add });
     return NextResponse.json({ ok: true, added: add.length });

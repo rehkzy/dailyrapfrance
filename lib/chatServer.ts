@@ -74,7 +74,8 @@ export async function ensureDm(db: SupabaseClient, me: string, peer: string): Pr
     const { data: again } = await db.from("chats").select("id").eq("dm_key", dm_key).maybeSingle();
     return again ? { id: again.id } : { error: "db" };
   }
-  await db.from("chat_members").insert([{ chat_id: made.id, user_id: me }, { chat_id: made.id, user_id: peer }]);
+  const { error: memErr } = await db.from("chat_members").insert([{ chat_id: made.id, user_id: me, role: "member" }, { chat_id: made.id, user_id: peer, role: "member" }]);
+  if (memErr) { console.error("[chat] création de conversation —", memErr.message); await db.from("chats").delete().eq("id", made.id); return { error: "db" }; }
   return { id: made.id };
 }
 

@@ -75,7 +75,22 @@ export async function POST(req: NextRequest) {
     if (!wanted.every((id) => friends.has(id))) return NextResponse.json({ error: "not_friends" }, { status: 403 });
     const { data: chat, error } = await db.from("chats").insert({ kind: "group", title, created_by: me }).select("id").single();
     if (error || !chat) return NextResponse.json({ error: "db" }, { status: 500 });
-    await db.from("chat_members").insert([{ chat_id: chat.id, user_id: me, role: "admin" }, ...wanted.map((user_id) => ({ chat_id: chat.id, user_id }))]);
+    // Toutes les lignes portent le rôle : dans un envoi groupé, une colonne absente d'une ligne
+    // vaut NULL (pas la valeur par défaut) et faisait échouer tout l'ajout des membres.
+    const { error: memErr } = await db.from("chat_members").insert([{ chat_id: chat.id, user_id: me, role: "admin" }, ...wanted.map((user_id) => ({ chat_id: chat.id, user_id, role: "member" }))]);
+    if (memErr) {
+      console.error("[chat] création de groupe —", memErr.message);
+      await db.from("chats").delete().eq("id", chat.id);
+      return NextResponse.json({ error: "db" }, { status: 500 });
+    }
+    // Ménage : groupes restés sans aucun membre après une création ratée.
+    const { data: mineGroups } = await db.from("chats").select("id").eq("kind", "group").eq("created_by", me).neq("id", chat.id).limit(50);
+    if (mineGroups?.length) {
+      const { data: withMembers } = await db.from("chat_members").select("chat_id").in("chat_id", mineGroups.map((g) => g.id as string));
+      const alive = new Set((withMembers ?? []).map((m) => m.chat_id as string));
+      const dead = mineGroups.map((g) => g.id as string).filter((id) => !alive.has(id));
+      if (dead.length) await db.from("chats").delete().in("id", dead);
+    }
     const { data: p } = await db.from("profiles").select("display_name,username").eq("id", me).maybeSingle();
     await postMessage(db, chat.id, me, sysBody(`${p?.display_name ?? p?.username ?? "Un pote"} a créé le groupe « ${title} »`));
     return NextResponse.json({ id: chat.id });
