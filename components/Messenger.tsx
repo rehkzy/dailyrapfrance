@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, createContext, useContext, useLayoutEffect } from "react";
 import { Pin, PinOff, Users, UserPlus, LogOut, Pencil, Send, ChevronLeft, MessageCircle, Swords, Plus, Image as ImageIcon, Music2, Search, X, Check, CheckCheck, ShieldCheck, Camera, Mic, BarChart3, Play, Pause, Trash2, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useUser } from "@/lib/useUser";
@@ -103,7 +105,7 @@ function PrivacyNote() {
 /** Avatar d'une conversation : la photo du pote, ou une pastille de groupe. */
 function ChatAvatar({ kind, others, size = 50 }: { kind: "dm" | "group"; others: Lite[]; size?: number }) {
   if (kind === "dm") return (
-    <span className="relative shrink-0" style={{ width: size, height: size }}>
+    <span className="relative shrink-0 block" style={{ width: size, height: size }}>
       <Avatar p={others[0]} size={size} />
       {isOnline(others[0]) && <span className="dm-online" aria-label="En ligne" />}
     </span>
@@ -148,6 +150,7 @@ function FriendPicker({ friends, picked, onToggle }: { friends: Lite[]; picked: 
 }
 
 function NewGroupSheet({ friends, onClose }: { friends: Lite[]; onClose: () => void }) {
+  const router = useRouter();
   const [title, setTitle] = useState("");
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
@@ -158,7 +161,7 @@ function NewGroupSheet({ friends, onClose }: { friends: Lite[]; onClose: () => v
     if (!ok || busy) return;
     setBusy(true); setErr(null);
     const res = await fetch("/api/chats", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "group", title: title.trim(), memberIds: [...picked] }) }).then(async (x) => ({ ok: x.ok, d: await x.json().catch(() => null) })).catch(() => null);
-    if (res?.ok && res.d?.id) { window.location.href = `/messages/c/${res.d.id}`; return; }
+    if (res?.ok && res.d?.id) { window.dispatchEvent(new Event("drf:chat-refresh")); onClose(); router.push(`/messages/c/${res.d.id}`); return; }
     setBusy(false);
     setErr(res?.d?.error === "too_many" ? "30 personnes au maximum dans un groupe." : "Création impossible pour le moment. Réessaie.");
   }
@@ -175,7 +178,8 @@ function NewGroupSheet({ friends, onClose }: { friends: Lite[]; onClose: () => v
 }
 
 /* ── Boîte de réception ─────────────────────────────────────────────────── */
-export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: boolean } = {}) {
+export function Inbox({ shell = false }: { shell?: boolean } = {}) {
+  const activeId = useContext(ActiveChat).id;
   const { user, loading } = useUser();
   const friends = useFriends(user?.id);
   const [items, setItems] = useState<InboxItem[] | null>(null);
@@ -199,7 +203,8 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
     const timer = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 15_000);
     const onVis = () => { if (document.visibilityState === "visible") void refresh(); };
     document.addEventListener("visibilitychange", onVis);
-    return () => { alive = false; if (pending) clearTimeout(pending); clearInterval(timer); document.removeEventListener("visibilitychange", onVis); supabase.removeChannel(ch); };
+    window.addEventListener("drf:chat-refresh", soon); window.addEventListener("drf:chat-read", soon);
+    return () => { alive = false; if (pending) clearTimeout(pending); clearInterval(timer); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("drf:chat-refresh", soon); window.removeEventListener("drf:chat-read", soon); supabase.removeChannel(ch); };
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (loading) return <div className="py-20 grid place-items-center"><BrandLoader size="md" /></div>;
@@ -217,7 +222,7 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
     const mine = c.last?.from === user.id;
     const who = c.kind === "group" && c.last?.from && !mine && pl?.k !== "sys" ? `${(c.members.find((m) => m.id === c.last!.from)?.display_name ?? "Quelqu'un").split(" ")[0]} : ` : "";
     return (
-      <a key={c.id} href={c.kind === "dm" && others[0] ? `/messages/${others[0].username ?? others[0].id}` : `/messages/c/${c.id}`} className="dm-row" data-unread={c.unread > 0} data-active={c.id === activeId} aria-current={c.id === activeId ? "page" : undefined}>
+      <Link key={c.id} href={c.kind === "dm" && others[0] ? `/messages/${others[0].username ?? others[0].id}` : `/messages/c/${c.id}`} className="dm-row" data-unread={c.unread > 0} data-active={c.id === activeId} aria-current={c.id === activeId ? "page" : undefined}>
         <ChatAvatar kind={c.kind} others={others} />
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between gap-2">
@@ -229,7 +234,7 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
             {c.unread > 0 ? <span className="dm-badge">{c.unread > 99 ? "99+" : c.unread}</span> : mine && pl?.k !== "sys" ? (c.last!.seen ? <CheckCheck size={15} className="text-gold shrink-0" /> : <Check size={15} className="text-ink-faint shrink-0" />) : null}
           </span>
         </span>
-      </a>
+      </Link>
     );
   };
   const pinned = list.filter((c) => pins.has(c.id));
@@ -248,10 +253,10 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
       {friends && friends.length > 0 && !q && (
         <div className={`dm-friends-row ${shell ? "lg:hidden" : ""}`} aria-label="Écrire à">
           {friends.map((f) => (
-            <a key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-friend-chip">
+            <Link key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-friend-chip">
               <span className="dm-friend-ring"><Avatar p={f} size={52} /></span>
               <span className="truncate">{(f.display_name ?? "Joueur").split(" ")[0]}</span>
-            </a>
+            </Link>
           ))}
         </div>
       )}
@@ -274,15 +279,16 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
           )}
           {(rest.length > 0 || fresh.length > 0) && (
             <div>
-              {pinned.length > 0 && <p className="dm-section"><MessageCircle size={13} /> Toutes les conversations</p>}
+              {pinned.length > 0 && rest.length > 0 && <p className="dm-section"><MessageCircle size={13} /> Toutes les conversations</p>}
+              {rest.length > 0 && <div className="dm-list">{rest.map(row)}</div>}
+              {fresh.length > 0 && <p className={`dm-section ${rest.length > 0 || pinned.length > 0 ? "mt-4" : ""}`}><Users size={13} /> Écrire à un ami</p>}
               <div className="dm-list">
-                {rest.map(row)}
                 {fresh.map((f) => (
-                  <a key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-row">
+                  <Link key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-row">
                     <ChatAvatar kind="dm" others={[f]} />
                     <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold truncate">{f.display_name ?? "Joueur"}</span><span className="block text-[13px] text-ink-faint">Dis-lui bonjour</span></span>
                     <Send size={15} className="text-ink-faint" />
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -296,34 +302,61 @@ export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: 
   );
 }
 
-/* ── Coquille : liste à gauche, conversation au centre, infos à droite (grand écran) ── */
-export function ChatShell({ activeId, sideTop, children }: { activeId?: string; sideTop?: ReactNode; children?: ReactNode }) {
+/* ── Coquille : liste à gauche, conversation au centre, infos à droite (grand écran) ──
+   Placée dans le layout de /messages : elle reste montée quand on passe d'une conversation à
+   l'autre, donc la liste ne se recharge pas et seule la conversation change. */
+const ActiveChat = createContext<{ id: string | null; set: (id: string | null) => void }>({ id: null, set: () => {} });
+
+export function ChatShell({ sideTop, children, root = "/messages" }: { sideTop?: ReactNode; children?: ReactNode; root?: string }) {
+  const pathname = usePathname();
+  const hasThread = pathname !== root;
+  const [active, setActive] = useState<string | null>(null);
+  const ctx = useMemo(() => ({ id: active, set: setActive }), [active]);
+  const ref = useRef<HTMLDivElement>(null);
   // Sur téléphone, la liste n'est pas montée derrière une conversation ouverte (pas de requêtes inutiles).
   const [wide, setWide] = useState(false);
-  useEffect(() => {
+  // Grand écran : le bloc occupe exactement la hauteur restante sous l'en-tête (quelle que soit
+  // sa hauteur : bandeau d'annonce, menu…), sans jamais passer dessous.
+  useLayoutEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
-    const on = () => setWide(mq.matches);
-    on(); mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    const fit = () => {
+      setWide(mq.matches);
+      const el = ref.current;
+      if (!el) return;
+      if (!mq.matches) { el.style.height = ""; return; }
+      window.scrollTo(0, 0);
+      el.style.height = `${Math.max(420, window.innerHeight - el.getBoundingClientRect().top - 16)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(document.body);
+    window.addEventListener("resize", fit); mq.addEventListener("change", fit);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); mq.removeEventListener("change", fit); };
   }, []);
-  const hasThread = !!children;
   return (
-    <div className="chat-shell" data-view={hasThread ? "thread" : "list"}>
-      <aside className="chat-side">
-        {sideTop}
-        {(!hasThread || wide) && <Inbox activeId={activeId} shell />}
-      </aside>
-      <div className="chat-main">
-        {children ?? (
-          <div className="chat-empty">
-            <span className="w-16 h-16 rounded-3xl bg-gold/15 text-gold grid place-items-center mb-4"><MessageCircle size={28} /></span>
-            <p className="font-display text-xl font-bold">Tes messages</p>
-            <p className="text-sm text-ink-muted mt-1 max-w-xs">Choisis une conversation à gauche, ou crée un groupe pour organiser la prochaine partie.</p>
-          </div>
-        )}
+    <ActiveChat.Provider value={ctx}>
+      <div className="chat-shell" ref={ref} data-view={hasThread ? "thread" : "list"}>
+        <aside className="chat-side">
+          {sideTop}
+          {(!hasThread || wide) && <Inbox shell />}
+        </aside>
+        <div className="chat-main">
+          {hasThread ? children : (
+            <div className="chat-empty">
+              <span className="w-16 h-16 rounded-3xl bg-gold/15 text-gold grid place-items-center mb-4"><MessageCircle size={28} /></span>
+              <p className="font-display text-xl font-bold">Tes messages</p>
+              <p className="text-sm text-ink-muted mt-1 max-w-xs">Choisis une conversation à gauche, ou crée un groupe pour organiser la prochaine partie.</p>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </ActiveChat.Provider>
   );
+}
+
+/** Affiché pendant qu'une conversation se charge : la liste reste en place. */
+export function ThreadLoading() {
+  return <div className="dm-thread grid place-items-center"><BrandLoader size="md" /></div>;
 }
 
 /* ── Bulles ─────────────────────────────────────────────────────────────── */
@@ -407,6 +440,8 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
   const c = useChat(initial, user?.id ?? null);
   const { chat, msgs } = c;
   const supabase = useMemo(() => createClient(), []);
+  const setActive = useContext(ActiveChat).set;
+  useEffect(() => { setActive(initial.id); return () => setActive(null); }, [initial.id, setActive]);
   const isGroup = chat.kind === "group";
   const others = chat.members.filter((m) => m.id !== user?.id);
   const peer: Lite = isGroup ? { id: chat.id, username: null, display_name: chatName(chat, others), avatar_url: null } : (others[0] ?? { id: "", username: null, display_name: "Joueur", avatar_url: null });
@@ -610,7 +645,7 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
     <div className="dm-thread-bg" aria-hidden="true" />
     <div className="dm-thread" ref={threadRef}>
       <header className="dm-top">
-        <a href="/messages" className="dm-icon-btn" aria-label="Retour"><ChevronLeft size={22} /></a>
+        <Link href="/messages" className="dm-icon-btn" aria-label="Retour"><ChevronLeft size={22} /></Link>
         {isGroup ? (
           <button type="button" onClick={() => setInfo(true)} className="flex items-center gap-2.5 min-w-0 flex-1 text-left">
             <ChatAvatar kind="group" others={others} size={38} />
@@ -1041,6 +1076,7 @@ function PanelWrap({ title, onClose, children }: { title: string; onClose: () =>
 function GroupInfoSheet({ chat, me, onClose, onChanged, panel = false }: { chat: ChatInfo; me: string; onClose: () => void; onChanged: () => void; panel?: boolean }) {
   const W = panel ? PanelWrap : Sheet;
   const friends = useFriends(me);
+  const router = useRouter();
   const amAdmin = chat.members.find((m) => m.id === me)?.role === "admin";
   const [mode, setMode] = useState<"view" | "add" | "rename">("view");
   const [picked, setPicked] = useState<Set<string>>(new Set());
@@ -1096,7 +1132,7 @@ function GroupInfoSheet({ chat, me, onClose, onChanged, panel = false }: { chat:
           <p className="text-sm mb-3">Quitter « {chat.title ?? "ce groupe"} » ? Tu ne verras plus ses messages.</p>
           <div className="flex gap-2">
             <button type="button" onClick={() => setConfirmLeave(false)} className="flex-1 h-10 rounded-xl bg-white/8 text-sm font-bold">Annuler</button>
-            <button type="button" disabled={busy} onClick={() => void run("leave", {}, () => { window.location.href = "/messages"; })} className="flex-1 h-10 rounded-xl bg-[#f0001c] text-sm font-bold">Quitter</button>
+            <button type="button" disabled={busy} onClick={() => void run("leave", {}, () => { window.dispatchEvent(new Event("drf:chat-refresh")); router.push("/messages"); })} className="flex-1 h-10 rounded-xl bg-[#f0001c] text-sm font-bold">Quitter</button>
           </div>
         </div>
       ) : (

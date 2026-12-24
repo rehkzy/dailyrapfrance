@@ -4005,8 +4005,8 @@ body { overflow-x: clip; }
 .tv .soundcheck { font-size: 0.85em; align-self: flex-start; }
 
 /* ═══ Messagerie : coquille liste / conversation / infos ═══ */
-.dm-online { position: absolute; right: 0; bottom: 0; width: 26%; height: 26%; min-width: 9px; min-height: 9px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px #0d0808; }
-.dm-section { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: rgba(245, 232, 232, 0.5); margin: 2px 4px 8px; }
+.dm-online { position: absolute; right: 0; bottom: 0; width: 26%; aspect-ratio: 1; min-width: 9px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 2px #0d0808; }
+.dm-section { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: rgba(245, 232, 232, 0.5); margin: 14px 4px 8px; }
 .dm-row[data-active="true"] { background: rgba(240, 0, 28, 0.16); box-shadow: inset 3px 0 0 var(--red); }
 .dm-ava { width: 30px; flex: 0 0 30px; margin-right: 8px; align-self: flex-end; }
 .dm-from { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 1px; }
@@ -4019,8 +4019,8 @@ body { overflow-x: clip; }
   body:has(.chat-shell) { overflow: hidden; }
   body:has(.chat-shell) footer:not(.dm-composer) { display: none; }
   .chat-shell {
-    position: fixed; top: 84px; bottom: 16px; left: max(16px, calc(50% - 720px)); right: max(16px, calc(50% - 720px)); z-index: 30;
-    display: grid; grid-template-columns: 350px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; border-radius: 26px;
+    position: relative; margin: 14px auto 0; width: min(1280px, calc(100% - 40px)); height: 70vh; /* hauteur réelle posée par ChatShell */
+    display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); overflow: hidden; border-radius: 26px;
     background: radial-gradient(90% 50% at 60% -10%, rgba(138, 0, 16, 0.28), transparent 60%), #0d0808; border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 30px 80px -30px #000;
   }
@@ -4043,5 +4043,5 @@ body { overflow-x: clip; }
   .chat-shell .dm-line > .relative { max-width: min(70%, 560px); }
 }
 @media (min-width: 1280px) {
-  .chat-info { display: block; width: 300px; flex: 0 0 300px; overflow-y: auto; padding: 24px 16px; border-left: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.015); }
+  .chat-info { display: block; width: 290px; flex: 0 0 290px; overflow-y: auto; padding: 24px 16px; border-left: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.015); }
 }
