@@ -4072,3 +4072,33 @@ body { overflow-x: clip; }
 .clip-promo-play { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; box-shadow: 0 0 30px rgba(240, 0, 28, 0.7); }
 .clip-promo-q { position: absolute; left: 8px; right: 8px; bottom: 10px; text-align: center; font-size: 11px; font-weight: 800; padding: 7px 6px; border-radius: 10px; background: rgba(10, 7, 7, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 @media (min-width: 768px) { .clip-promo { grid-template-columns: 1.15fr 1fr; padding: 32px 36px; } .clip-promo-stack { height: 280px; } .clip-promo-tile { width: 150px; } .clip-promo-tile[data-i="1"] { width: 168px; } }
+
+/* ═══ Hub Jouer : choix du jeu (blind test audio / Devine le clip) ═══ */
+.game-picks { display: grid; gap: 12px; }
+.game-pick { display: flex; flex-direction: column; text-align: left; padding: 18px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04); transition: transform 0.15s, border-color 0.2s; }
+.game-pick:active { transform: scale(0.985); }
+.game-pick[data-game="audio"] { background: radial-gradient(130% 120% at 0% 0%, rgba(240, 0, 28, 0.34), rgba(255, 255, 255, 0.03) 62%); border-color: rgba(240, 0, 28, 0.45); }
+.game-pick[data-game="clip"] { background: radial-gradient(130% 120% at 100% 0%, rgba(247, 239, 230, 0.16), rgba(255, 255, 255, 0.03) 62%); border-color: rgba(247, 239, 230, 0.28); }
+.game-pick:hover { border-color: rgba(255, 255, 255, 0.5); }
+.game-pick-top { display: flex; align-items: center; justify-content: space-between; }
+.game-pick-ic { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
+.game-pick[data-game="audio"] .game-pick-ic { background: var(--red); color: #fff; box-shadow: 0 10px 26px -8px rgba(240, 0, 28, 0.8); }
+.game-pick[data-game="clip"] .game-pick-ic { background: #f7efe6; color: #0a0707; }
+.game-pick-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: rgba(245, 232, 232, 0.8); }
+.game-pick-title { font-family: var(--font-display, inherit); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin-top: 16px; }
+.game-pick-sub { font-size: 14px; line-height: 1.45; color: rgba(245, 232, 232, 0.72); margin-top: 8px; }
+.game-pick-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.game-pick-facts span { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); color: rgba(245, 232, 232, 0.8); }
+.game-pick-cta { display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; margin-top: 16px; border-radius: 15px; font-size: 15px; font-weight: 800; }
+.game-pick[data-game="audio"] .game-pick-cta { background: var(--red); color: #fff; }
+.game-pick[data-game="clip"] .game-pick-cta { background: #f7efe6; color: #0a0707; }
+@media (min-width: 720px) { .game-picks { grid-template-columns: 1fr 1fr; } .game-pick-sub { min-height: 4.4em; } }
+@media (max-width: 719px) {
+  .game-pick { padding: 14px; border-radius: 22px; }
+  .game-pick-ic { width: 46px; height: 46px; border-radius: 15px; }
+  .game-pick-ic svg { width: 24px; height: 24px; }
+  .game-pick-title { font-size: 25px; margin-top: 10px; }
+  .game-pick-sub { font-size: 13px; margin-top: 5px; }
+  .game-pick-facts { display: none; }
+  .game-pick-cta { height: 44px; margin-top: 12px; font-size: 14.5px; }
+}

@@ -147,6 +147,12 @@ export default function BlindTest() {
   const [quickMatchWanted, setQuickMatchWanted] = useState(matchParam === "1v1" || matchParam === "2v2" || matchParam === "royale");
   const [quickMatchFormat, setQuickMatchFormat] = useState<"1v1" | "2v2" | "royale">(matchParam === "1v1" || matchParam === "2v2" ? matchParam : "royale");
   const [branch, setBranch] = useState<"solo" | "multi" | "match" | null>(deepLinkMode ? (deepLinkMode === "solo" ? "solo" : "multi") : null);
+  // Tout premier choix, obligatoire : à QUEL jeu on joue — le blind test (on écoute) ou
+  // Devine le clip (on regarde). Un lien qui précise déjà quelque chose (mode, thème, salon,
+  // blind test perso, défi…) vaut choix du blind test et saute cet écran.
+  const [game, setGame] = useState<"audio" | null>(
+    deepLinkMode || deepLinkTheme || joinRoomCode || isCustom || matchParam || searchParams.get("daily") || searchParams.get("preset") || searchParams.get("from") || searchParams.get("jeu") === "blindtest" ? "audio" : null
+  );
   const [themeId, setThemeId] = useState<string>(isCustom ? CUSTOM_THEME_ID : deepLinkTheme ?? "mix");
   const [variant, setVariant] = useState<Variant>(deepLink.variant ?? "classic");
   // Source : extrait audio Deezer ou clip YouTube (mode « Devine le clip »).
@@ -1224,7 +1230,34 @@ export default function BlindTest() {
           ) : wizardStep === 0 ? (
             <>
               {/* ÉTAPE 0 — deux portes, pas plus : seul ou à plusieurs. Puis 3 choix max. */}
-              {branch === null ? (
+              {branch === null && game === null && !customSet ? (
+                <>
+                  <p className="stage-kicker mt-4 mb-2">Deux jeux, un choix</p>
+                  <h2 className="stage-title mb-1">Tu joues<br />à quoi ?</h2>
+                  <p className="text-sm text-ink-muted mb-5">Choisis ton jeu pour commencer. Gratuit, sans application.</p>
+                  <div className="game-picks">
+                    <button type="button" onClick={() => { sfx.click(); setGame("audio"); }} className="game-pick" data-game="audio">
+                      <span className="game-pick-top"><span className="game-pick-ic"><Icon icon="game-icons:headphones" width={30} /></span><span className="game-pick-tag">Tu écoutes</span></span>
+                      <span className="game-pick-title">Blind test</span>
+                      <span className="game-pick-sub">Un extrait de 30 secondes : retrouve le titre, l&apos;artiste et le featuring avant les autres.</span>
+                      <span className="game-pick-facts"><span>Seul ou à plusieurs</span><span>En ligne · sur la TV</span><span>80+ thèmes</span></span>
+                      <span className="game-pick-cta">Jouer au blind test <ChevronRight size={18} /></span>
+                    </button>
+                    <a href="/jouer?mode=clips" onClick={() => sfx.click()} className="game-pick" data-game="clip">
+                      <span className="game-pick-top"><span className="game-pick-ic"><Clapperboard size={28} /></span><span className="game-pick-tag">Tu regardes</span></span>
+                      <span className="game-pick-title">Devine le clip</span>
+                      <span className="game-pick-sub">Le clip officiel en plein écran, lancé après l&apos;intro : dis qui est à l&apos;écran, puis swipe au suivant.</span>
+                      <span className="game-pick-facts"><span>En solo</span><span>Vidéo plein écran</span><span>3 propositions</span></span>
+                      <span className="game-pick-cta">Jouer avec les clips <ChevronRight size={18} /></span>
+                    </a>
+                  </div>
+                  <a href="/rejoindre" className="way-join mt-4">
+                    <span className="way-join-ic"><KeyRound size={18} /></span>
+                    <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight">Un pote t&apos;a donné un code ?</span><span className="block text-xs text-ink-faint">Rejoins son salon en 5 caractères</span></span>
+                    <ChevronRight size={18} className="text-ink-faint shrink-0" />
+                  </a>
+                </>
+              ) : branch === null ? (
                 <>
                   {customSet ? (
                     <>
@@ -1241,7 +1274,8 @@ export default function BlindTest() {
                     </>
                   ) : (
                     <>
-                      <p className="stage-kicker mt-4 mb-2">Blind test rap français</p>
+                      <button type="button" onClick={() => { setGame(null); setMode(null); }} className="back-link mt-3"><ChevronLeft size={16} /> Changer de jeu</button>
+                      <p className="stage-kicker mt-2 mb-2">Blind test · tu écoutes</p>
                       <h2 className="stage-title mb-1">Tu joues<br />comment ?</h2>
                       <p className="text-sm text-ink-muted mb-5">Gratuit, sans application.</p>
                     </>
