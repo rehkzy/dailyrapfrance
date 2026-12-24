@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
  * Trois filets pour ne jamais rater un message : le temps réel, une relecture toutes les
  * quelques secondes tant que l'écran est visible, et une relecture au retour sur l'onglet.
  */
-export type Lite = { id: string; username: string | null; display_name: string | null; avatar_url: string | null; verified?: boolean | null };
+export type Lite = { id: string; username: string | null; display_name: string | null; avatar_url: string | null; verified?: boolean | null; last_seen_at?: string | null };
 export type Member = Lite & { role: string; last_read_at: string };
 export type ChatInfo = { id: string; kind: "dm" | "group"; title: string | null; members: Member[] };
 export type DM = { id: number; msgId: string; from: string; peer: string; text: string | null; at: string; mine: boolean; read: boolean };

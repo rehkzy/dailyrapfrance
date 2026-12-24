@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { adminClient } from "@/lib/adminAuth";
-import { Thread } from "@/components/Messenger";
+import { ChatShell, Thread } from "@/components/Messenger";
 import { Thread as LegacyThread } from "@/components/MessengerLegacy";
 import { chatInfo, chatsReady, currentUserId, ensureDm } from "@/lib/chatServer";
 import SignInCta from "@/components/SignInCta";
@@ -38,5 +38,5 @@ export default async function ThreadPage({ params }: { params: Promise<{ usernam
   }
   const chat = await chatInfo(db, dm.id);
   if (!chat) notFound();
-  return <Thread chat={chat} />;
+  return <ChatShell activeId={chat.id}><Thread chat={chat} /></ChatShell>;
 }

@@ -10,13 +10,13 @@ import { previewOf, parsePayload } from "@/lib/dm";
  * Messagerie v2 — côté serveur. Les tables (chats, chat_members, chat_messages) ne sont
  * écrites que d'ici, avec la clé service, après vérification de qui parle et à qui.
  */
-export type ChatLite = { id: string; username: string | null; display_name: string | null; avatar_url: string | null; verified?: boolean | null };
+export type ChatLite = { id: string; username: string | null; display_name: string | null; avatar_url: string | null; verified?: boolean | null; last_seen_at?: string | null };
 export type ChatMember = ChatLite & { role: string; last_read_at: string };
 export type ChatInfo = { id: string; kind: "dm" | "group"; title: string | null; members: ChatMember[] };
 export type ChatMessage = { id: number; chat_id: string; sender_id: string | null; body: string; created_at: string };
 
 export const MAX_GROUP = 30;
-const PROFILE = "id,username,display_name,avatar_url,verified";
+const PROFILE = "id,username,display_name,avatar_url,verified,last_seen_at";
 
 export async function currentUserId(): Promise<string | null> {
   const supabase = await createClient();

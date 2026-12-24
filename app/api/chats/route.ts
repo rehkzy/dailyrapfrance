@@ -25,7 +25,7 @@ export async function GET() {
     db.from("chat_members").select("chat_id,user_id,last_read_at").in("chat_id", ids).limit(5000),
   ]);
   const userIds = [...new Set((members ?? []).map((m) => m.user_id as string))];
-  const { data: profiles } = await db.from("profiles").select("id,username,display_name,avatar_url,verified").in("id", userIds);
+  const { data: profiles } = await db.from("profiles").select("id,username,display_name,avatar_url,verified,last_seen_at").in("id", userIds);
   const byId = new Map((profiles ?? []).map((p) => [p.id as string, p as ChatLite]));
 
   // Non-lus : seulement pour les conversations dont le dernier message est plus récent que ma lecture.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Users, UserPlus, LogOut, Pencil, Send, ChevronLeft, MessageCircle, Swords, Plus, Image as ImageIcon, Music2, Search, X, Check, CheckCheck, ShieldCheck, Camera, Mic, BarChart3, Play, Pause, Trash2, Clock } from "lucide-react";
+import { Pin, PinOff, Users, UserPlus, LogOut, Pencil, Send, ChevronLeft, MessageCircle, Swords, Plus, Image as ImageIcon, Music2, Search, X, Check, CheckCheck, ShieldCheck, Camera, Mic, BarChart3, Play, Pause, Trash2, Clock } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useUser } from "@/lib/useUser";
 import { useChat, fetchInbox, chatAction, type DM, type ChatInfo, type InboxItem, type Lite } from "@/lib/useChat";
@@ -23,6 +23,36 @@ function Avatar({ p, size = 40 }: { p: Lite | undefined; size?: number }) {
   ) : (
     <span className="rounded-full text-white grid place-items-center font-extrabold shrink-0" style={{ width: size, height: size, fontSize: size * 0.4, background: "linear-gradient(135deg,#ff3b4e,#780101)" }}>{(p?.display_name ?? "?").slice(0, 1).toUpperCase()}</span>
   );
+}
+
+/** En ligne = vu il y a moins de 3 minutes. */
+const isOnline = (p: Lite | undefined) => !!p?.last_seen_at && Date.now() - new Date(p.last_seen_at).getTime() < 3 * 60_000;
+
+/** Couleur stable du prénom dans un groupe (lisible sur fond sombre). */
+const NAME_COLORS = ["#ffb020", "#ff6b9a", "#d9b08c", "#7fd1ff", "#c79bff", "#6fe3a1", "#ff8a5c"];
+function colorOf(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return NAME_COLORS[h % NAME_COLORS.length];
+}
+
+/** Conversations épinglées en haut de la liste (réglage gardé sur l'appareil). */
+const PIN_KEY = "drf:chat-pins";
+function usePins(): [Set<string>, (id: string) => void] {
+  const read = () => { try { return new Set<string>(JSON.parse(localStorage.getItem(PIN_KEY) ?? "[]")); } catch { return new Set<string>(); } };
+  const [pins, setPins] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    setPins(read());
+    const on = () => setPins(read());
+    window.addEventListener("drf:pins", on); window.addEventListener("storage", on);
+    return () => { window.removeEventListener("drf:pins", on); window.removeEventListener("storage", on); };
+  }, []);
+  const toggle = useCallback((id: string) => {
+    const n = read(); if (n.has(id)) n.delete(id); else n.add(id);
+    try { localStorage.setItem(PIN_KEY, JSON.stringify([...n])); } catch { /* stockage indisponible */ }
+    window.dispatchEvent(new Event("drf:pins"));
+  }, []);
+  return [pins, toggle];
 }
 
 function fmtTime(iso: string) {
@@ -72,7 +102,12 @@ function PrivacyNote() {
 
 /** Avatar d'une conversation : la photo du pote, ou une pastille de groupe. */
 function ChatAvatar({ kind, others, size = 50 }: { kind: "dm" | "group"; others: Lite[]; size?: number }) {
-  if (kind === "dm") return <Avatar p={others[0]} size={size} />;
+  if (kind === "dm") return (
+    <span className="relative shrink-0" style={{ width: size, height: size }}>
+      <Avatar p={others[0]} size={size} />
+      {isOnline(others[0]) && <span className="dm-online" aria-label="En ligne" />}
+    </span>
+  );
   const two = others.slice(0, 2);
   return (
     <span className="relative shrink-0 grid place-items-center rounded-full" style={{ width: size, height: size, background: "rgba(255,255,255,.07)" }}>
@@ -140,12 +175,13 @@ function NewGroupSheet({ friends, onClose }: { friends: Lite[]; onClose: () => v
 }
 
 /* ── Boîte de réception ─────────────────────────────────────────────────── */
-export function Inbox() {
+export function Inbox({ activeId, shell = false }: { activeId?: string; shell?: boolean } = {}) {
   const { user, loading } = useUser();
   const friends = useFriends(user?.id);
   const [items, setItems] = useState<InboxItem[] | null>(null);
   const [q, setQ] = useState("");
   const [newGroup, setNewGroup] = useState(false);
+  const [pins] = usePins();
 
   useEffect(() => {
     if (!user) return;
@@ -175,17 +211,42 @@ export function Inbox() {
   const withDm = new Set((items ?? []).filter((c) => c.kind === "dm").flatMap((c) => othersOf(c).map((o) => o.id)));
   const fresh = (friends ?? []).filter((f) => !withDm.has(f.id) && (!q || norm(`${f.display_name ?? ""} ${f.username ?? ""}`).includes(norm(q))));
 
+  const row = (c: InboxItem) => {
+    const others = othersOf(c);
+    const pl = c.last ? parsePayload(c.last.body) : null;
+    const mine = c.last?.from === user.id;
+    const who = c.kind === "group" && c.last?.from && !mine && pl?.k !== "sys" ? `${(c.members.find((m) => m.id === c.last!.from)?.display_name ?? "Quelqu'un").split(" ")[0]} : ` : "";
+    return (
+      <a key={c.id} href={c.kind === "dm" && others[0] ? `/messages/${others[0].username ?? others[0].id}` : `/messages/c/${c.id}`} className="dm-row" data-unread={c.unread > 0} data-active={c.id === activeId} aria-current={c.id === activeId ? "page" : undefined}>
+        <ChatAvatar kind={c.kind} others={others} />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1 min-w-0"><span className="text-[15px] truncate font-bold">{chatName(c, others)}</span>{c.kind === "dm" && others[0]?.verified && <VerifiedBadge size={13} />}{c.kind === "group" && <span className="text-[11px] text-ink-faint shrink-0">· {c.members.length}</span>}</span>
+            <span className={`text-[11px] shrink-0 ${c.unread > 0 ? "text-gold font-bold" : "text-ink-faint"}`}>{fmtWhen(c.at)}</span>
+          </span>
+          <span className={`flex items-center gap-1 text-[13px] ${c.unread > 0 ? "text-ink font-semibold" : "text-ink-muted"}`}>
+            <span className="truncate flex-1">{!c.last ? "Nouveau groupe" : pl?.k === "react" ? `${pl.e} a réagi` : `${who}${previewOf(c.last.body)}`}</span>
+            {c.unread > 0 ? <span className="dm-badge">{c.unread > 99 ? "99+" : c.unread}</span> : mine && pl?.k !== "sys" ? (c.last!.seen ? <CheckCheck size={15} className="text-gold shrink-0" /> : <Check size={15} className="text-ink-faint shrink-0" />) : null}
+          </span>
+        </span>
+      </a>
+    );
+  };
+  const pinned = list.filter((c) => pins.has(c.id));
+  const rest = list.filter((c) => !pins.has(c.id));
+
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-2">
-        <label className="dm-search flex-1 min-w-0"><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chercher" aria-label="Chercher" /></label>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className={`font-display font-bold tracking-tight ${shell ? "text-3xl lg:text-2xl" : "text-2xl"}`}>Messages</h1>
         {(friends?.length ?? 0) >= 2 && (
-          <button type="button" onClick={() => setNewGroup(true)} className="h-[42px] px-3.5 rounded-full bg-white/8 border border-white/10 text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:bg-white/12" aria-label="Créer un groupe"><Users size={16} /> Groupe</button>
+          <button type="button" onClick={() => setNewGroup(true)} className="h-10 px-3.5 rounded-full bg-white/8 border border-white/10 text-sm font-bold inline-flex items-center gap-1.5 shrink-0 hover:bg-white/12" aria-label="Créer un groupe"><Users size={16} /> Nouveau groupe</button>
         )}
       </div>
+      <label className="dm-search"><Search size={16} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher" aria-label="Rechercher une conversation" /></label>
 
       {friends && friends.length > 0 && !q && (
-        <div className="dm-friends-row" aria-label="Écrire à">
+        <div className={`dm-friends-row ${shell ? "lg:hidden" : ""}`} aria-label="Écrire à">
           {friends.map((f) => (
             <a key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-friend-chip">
               <span className="dm-friend-ring"><Avatar p={f} size={52} /></span>
@@ -204,41 +265,63 @@ export function Inbox() {
           {!q && <><p className="text-sm text-ink-muted">Ajoute des amis : la messagerie est entre amis seulement.</p><a href="/amis" className="sticker sticker-sm mt-4">Voir mes amis</a></>}
         </div>
       ) : (
-        <div className="dm-list">
-          {list.map((c) => {
-            const others = othersOf(c);
-            const pl = c.last ? parsePayload(c.last.body) : null;
-            const mine = c.last?.from === user.id;
-            const who = c.kind === "group" && c.last?.from && !mine && pl?.k !== "sys" ? `${(c.members.find((m) => m.id === c.last!.from)?.display_name ?? "Quelqu'un").split(" ")[0]} : ` : "";
-            return (
-              <a key={c.id} href={c.kind === "dm" && others[0] ? `/messages/${others[0].username ?? others[0].id}` : `/messages/c/${c.id}`} className="dm-row" data-unread={c.unread > 0}>
-                <ChatAvatar kind={c.kind} others={others} />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1 min-w-0"><span className="text-[15px] truncate font-bold">{chatName(c, others)}</span>{c.kind === "dm" && others[0]?.verified && <VerifiedBadge size={13} />}{c.kind === "group" && <span className="text-[11px] text-ink-faint shrink-0">· {c.members.length}</span>}</span>
-                    <span className={`text-[11px] shrink-0 ${c.unread > 0 ? "text-gold font-bold" : "text-ink-faint"}`}>{fmtWhen(c.at)}</span>
-                  </span>
-                  <span className={`flex items-center gap-1 text-[13px] ${c.unread > 0 ? "text-ink font-semibold" : "text-ink-muted"}`}>
-                    {mine && pl?.k !== "sys" && (c.last!.seen ? <CheckCheck size={14} className="text-gold shrink-0" /> : <Check size={14} className="shrink-0" />)}
-                    <span className="truncate">{!c.last ? "Nouveau groupe" : pl?.k === "react" ? `${pl.e} a réagi` : `${who}${previewOf(c.last.body)}`}</span>
-                  </span>
-                </span>
-                {c.unread > 0 && <span className="dm-badge">{c.unread > 99 ? "99+" : c.unread}</span>}
-              </a>
-            );
-          })}
-          {fresh.map((f) => (
-            <a key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-row">
-              <Avatar p={f} size={50} />
-              <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold truncate">{f.display_name ?? "Joueur"}</span><span className="block text-[13px] text-ink-faint">Pas encore de conversation</span></span>
-              <Send size={15} className="text-ink-faint" />
-            </a>
-          ))}
-        </div>
+        <>
+          {pinned.length > 0 && (
+            <div>
+              <p className="dm-section"><Pin size={13} /> Épinglées</p>
+              <div className="dm-list">{pinned.map(row)}</div>
+            </div>
+          )}
+          {(rest.length > 0 || fresh.length > 0) && (
+            <div>
+              {pinned.length > 0 && <p className="dm-section"><MessageCircle size={13} /> Toutes les conversations</p>}
+              <div className="dm-list">
+                {rest.map(row)}
+                {fresh.map((f) => (
+                  <a key={f.id} href={`/messages/${f.username ?? f.id}`} className="dm-row">
+                    <ChatAvatar kind="dm" others={[f]} />
+                    <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold truncate">{f.display_name ?? "Joueur"}</span><span className="block text-[13px] text-ink-faint">Dis-lui bonjour</span></span>
+                    <Send size={15} className="text-ink-faint" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       <PrivacyNote />
       {newGroup && <NewGroupSheet friends={friends ?? []} onClose={() => setNewGroup(false)} />}
+    </div>
+  );
+}
+
+/* ── Coquille : liste à gauche, conversation au centre, infos à droite (grand écran) ── */
+export function ChatShell({ activeId, sideTop, children }: { activeId?: string; sideTop?: ReactNode; children?: ReactNode }) {
+  // Sur téléphone, la liste n'est pas montée derrière une conversation ouverte (pas de requêtes inutiles).
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(mq.matches);
+    on(); mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const hasThread = !!children;
+  return (
+    <div className="chat-shell" data-view={hasThread ? "thread" : "list"}>
+      <aside className="chat-side">
+        {sideTop}
+        {(!hasThread || wide) && <Inbox activeId={activeId} shell />}
+      </aside>
+      <div className="chat-main">
+        {children ?? (
+          <div className="chat-empty">
+            <span className="w-16 h-16 rounded-3xl bg-gold/15 text-gold grid place-items-center mb-4"><MessageCircle size={28} /></span>
+            <p className="font-display text-xl font-bold">Tes messages</p>
+            <p className="text-sm text-ink-muted mt-1 max-w-xs">Choisis une conversation à gauche, ou crée un groupe pour organiser la prochaine partie.</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -337,6 +420,8 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
   const [reactFor, setReactFor] = useState<string | null>(null);
   const [viewer, setViewer] = useState<string | null>(null);
   const [info, setInfo] = useState(false);
+  const [pins, togglePin] = usePins();
+  const pinned = pins.has(chat.id);
   const [myName, setMyName] = useState("Un pote");
   const listRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -531,20 +616,21 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
             <ChatAvatar kind="group" others={others} size={38} />
             <span className="min-w-0">
               <span className="block text-[15px] font-bold truncate">{peer.display_name}</span>
-              <span className="block text-[11px] leading-tight truncate">{typing ? <span className="text-gold font-semibold">{c.typing} écrit…</span> : <span className="text-ink-faint">{chat.members.length} membres · voir le groupe</span>}</span>
+              <span className="block text-[11px] leading-tight truncate">{typing ? <span className="text-gold font-semibold italic">{c.typing} écrit…</span> : <span className="text-ink-faint">{chat.members.length} membres{others.some(isOnline) ? ` · ${others.filter(isOnline).length} en ligne` : ""}</span>}</span>
             </span>
           </button>
         ) : (
           <a href={peer.username ? `/profil/${peer.username}` : "#"} className="flex items-center gap-2.5 min-w-0 flex-1">
-            <Avatar p={peer} size={38} />
+            <ChatAvatar kind="dm" others={[peer]} size={38} />
             <span className="min-w-0">
               <span className="flex items-center gap-1 text-[15px] font-bold truncate">{peer.display_name ?? "Joueur"}{peer.verified && <VerifiedBadge size={13} />}</span>
-              <span className="block text-[11px] leading-tight">{typing ? <span className="text-gold font-semibold">écrit…</span> : <span className="text-ink-faint">conversation privée</span>}</span>
+              <span className="block text-[11px] leading-tight">{typing ? <span className="text-gold font-semibold italic">écrit…</span> : isOnline(peer) ? <span className="text-[#6fe3a1]">en ligne</span> : <span className="text-ink-faint">conversation privée</span>}</span>
             </span>
           </a>
         )}
+        <button type="button" onClick={() => togglePin(chat.id)} className={`dm-icon-btn ${pinned ? "text-gold" : ""}`} aria-label={pinned ? "Désépingler la conversation" : "Épingler la conversation"} aria-pressed={pinned}>{pinned ? <PinOff size={18} /> : <Pin size={18} />}</button>
         {isGroup
-          ? <button type="button" onClick={() => setInfo(true)} className="dm-icon-btn" aria-label="Infos du groupe"><Users size={20} /></button>
+          ? <button type="button" onClick={() => setInfo(true)} className="dm-icon-btn xl:hidden" aria-label="Infos du groupe"><Users size={20} /></button>
           : <button type="button" onClick={() => { (document.activeElement as HTMLElement | null)?.blur?.(); setAttach("challenge"); }} className="dm-icon-btn text-gold" aria-label="Défier"><Swords size={20} /></button>}
       </header>
 
@@ -573,16 +659,21 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
               </div>
             );
             const seen = dm.mine ? c.seenBy(dm) : 0;
+            const next = visible[i + 1];
+            const lastOfRun = !next || next.from !== dm.from || new Date(next.at).toDateString() !== new Date(dm.at).toDateString() || parsePayload(next.text)?.k === "sys";
+            const theirs = isGroup && !dm.mine;
             return (
               <div key={dm.msgId} className="px-3">
                 {newDay && <div className="dm-day"><span>{dayLabel(dm.at)}</span></div>}
-                {isGroup && !dm.mine && !grouped && <p className="text-[11px] font-bold text-ink-muted ml-3 mt-2 mb-0.5">{nameOf(dm.from)}</p>}
+                {theirs && !grouped && isRich && <p className="text-[12px] font-bold ml-[46px] mt-2 mb-0.5" style={{ color: colorOf(dm.from) }}>{nameOf(dm.from)}</p>}
                 <div className={`dm-line ${dm.mine ? "mine" : ""} ${grouped ? "grouped" : ""}`}>
+                  {theirs && <span className="dm-ava">{lastOfRun && <Avatar p={memberById.get(dm.from)} size={30} />}</span>}
                   <div className="relative max-w-[82%]">
                     <div
                       className={`dm-bubble ${dm.mine ? "mine" : ""} ${isRich ? "rich" : ""}`}
                       onClick={(e) => { e.stopPropagation(); setReactFor((v) => (v === dm.msgId ? null : dm.msgId)); }}
                     >
+                      {theirs && !grouped && !isRich && <span className="dm-from" style={{ color: colorOf(dm.from) }}>{nameOf(dm.from)}</span>}
                       {!p ? (
                         <span className="whitespace-pre-wrap break-words">{dm.text}</span>
                       ) : p.k === "img" ? (
@@ -690,6 +781,24 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
       {info && isGroup && <GroupInfoSheet chat={chat} me={user.id} onClose={() => setInfo(false)} onChanged={() => void c.refresh()} />}
       {viewer && <div className="dm-viewer" onClick={() => setViewer(null)}><img src={viewer} alt="" /><button type="button" className="dm-icon-btn absolute top-4 right-4" aria-label="Fermer"><X size={22} /></button></div>}
     </div>
+    <aside className="chat-info" aria-label="Infos de la conversation">
+      {isGroup ? (
+        <GroupInfoSheet panel chat={chat} me={user.id} onClose={() => {}} onChanged={() => void c.refresh()} />
+      ) : (
+        <div className="text-center">
+          <span className="inline-block"><ChatAvatar kind="dm" others={[peer]} size={84} /></span>
+          <p className="font-display text-xl font-bold mt-3 flex items-center justify-center gap-1.5">{peer.display_name ?? "Joueur"}{peer.verified && <VerifiedBadge size={15} />}</p>
+          {peer.username && <p className="text-sm text-ink-faint">@{peer.username}</p>}
+          <p className="text-xs mt-1">{isOnline(peer) ? <span className="text-[#6fe3a1]">En ligne</span> : <span className="text-ink-faint">Hors ligne</span>}</p>
+          <div className="grid gap-2 mt-5">
+            {peer.username && <a href={`/profil/${peer.username}`} className="chat-info-btn">Voir le profil</a>}
+            <button type="button" onClick={() => setAttach("challenge")} className="chat-info-btn"><Swords size={16} /> Défier au blind test</button>
+            <button type="button" onClick={() => togglePin(chat.id)} className="chat-info-btn">{pinned ? <><PinOff size={16} /> Désépingler</> : <><Pin size={16} /> Épingler la conversation</>}</button>
+          </div>
+        </div>
+      )}
+      <div className="mt-6"><PrivacyNote /></div>
+    </aside>
     </>
   );
 }
@@ -920,7 +1029,17 @@ function PollComposer({ onSend, onClose }: { onSend: (q: string, options: string
   );
 }
 
-function GroupInfoSheet({ chat, me, onClose, onChanged }: { chat: ChatInfo; me: string; onClose: () => void; onChanged: () => void }) {
+function PanelWrap({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-3"><p className="font-display text-lg font-bold">{title}</p><button type="button" onClick={onClose} className="dm-icon-btn" aria-label="Retour"><X size={18} /></button></div>
+      {children}
+    </div>
+  );
+}
+
+function GroupInfoSheet({ chat, me, onClose, onChanged, panel = false }: { chat: ChatInfo; me: string; onClose: () => void; onChanged: () => void; panel?: boolean }) {
+  const W = panel ? PanelWrap : Sheet;
   const friends = useFriends(me);
   const amAdmin = chat.members.find((m) => m.id === me)?.role === "admin";
   const [mode, setMode] = useState<"view" | "add" | "rename">("view");
@@ -940,21 +1059,21 @@ function GroupInfoSheet({ chat, me, onClose, onChanged }: { chat: ChatInfo; me: 
   };
 
   if (mode === "add") return (
-    <Sheet title="Ajouter des amis" onClose={() => setMode("view")}>
+    <W title="Ajouter des amis" onClose={() => setMode("view")}>
       <FriendPicker friends={addable} picked={picked} onToggle={(id) => setPicked((prev) => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; })} />
       {err && <p className="text-xs text-riseNeg mt-3">{err}</p>}
       <button type="button" disabled={!picked.size || busy} onClick={() => void run("add", { userIds: [...picked] }, () => { setPicked(new Set()); setMode("view"); })} className="sticker w-full h-12 mt-4 disabled:opacity-40">{busy ? "Ajout…" : `Ajouter${picked.size ? ` (${picked.size})` : ""}`}</button>
-    </Sheet>
+    </W>
   );
   if (mode === "rename") return (
-    <Sheet title="Renommer le groupe" onClose={() => setMode("view")}>
+    <W title="Renommer le groupe" onClose={() => setMode("view")}>
       <input value={title} onChange={(e) => setTitle(e.target.value.slice(0, 40))} aria-label="Nom du groupe" style={{ background: "rgba(255,255,255,.06)", color: "var(--ink)" }} className="w-full h-12 rounded-2xl border border-white/10 px-4 text-[15px] outline-none focus:border-gold/60" autoComplete="off" />
       {err && <p className="text-xs text-riseNeg mt-3">{err}</p>}
       <button type="button" disabled={!title.trim() || busy} onClick={() => void run("rename", { title: title.trim() }, () => setMode("view"))} className="sticker w-full h-12 mt-4 disabled:opacity-40">{busy ? "Enregistrement…" : "Enregistrer"}</button>
-    </Sheet>
+    </W>
   );
-  return (
-    <Sheet title={chat.title ?? "Groupe"} onClose={onClose}>
+  const body = (
+    <>
       <div className="flex gap-2 mb-4">
         <button type="button" onClick={() => setMode("add")} className="flex-1 h-11 rounded-2xl bg-white/8 border border-white/10 text-sm font-bold inline-flex items-center justify-center gap-1.5"><UserPlus size={16} /> Ajouter</button>
         {amAdmin && <button type="button" onClick={() => setMode("rename")} className="flex-1 h-11 rounded-2xl bg-white/8 border border-white/10 text-sm font-bold inline-flex items-center justify-center gap-1.5"><Pencil size={15} /> Renommer</button>}
@@ -964,8 +1083,8 @@ function GroupInfoSheet({ chat, me, onClose, onChanged }: { chat: ChatInfo; me: 
         {chat.members.map((m) => (
           <li key={m.id} className="flex items-center gap-3 px-1 py-1.5">
             <a href={m.username ? `/profil/${m.username}` : "#"} className="flex items-center gap-3 min-w-0 flex-1">
-              <Avatar p={m} size={40} />
-              <span className="min-w-0"><span className="flex items-center gap-1 text-[15px] font-bold truncate">{m.id === me ? "Toi" : (m.display_name ?? "Joueur")}{m.verified && <VerifiedBadge size={13} />}</span>{m.role === "admin" && <span className="block text-[11px] text-gold">Admin du groupe</span>}</span>
+              <ChatAvatar kind="dm" others={[m]} size={40} />
+              <span className="min-w-0"><span className="flex items-center gap-1 text-[15px] font-bold truncate">{m.id === me ? "Toi" : (m.display_name ?? "Joueur")}{m.verified && <VerifiedBadge size={13} />}</span><span className="block text-[11px]">{m.role === "admin" ? <span className="text-gold">Admin du groupe</span> : isOnline(m) ? <span className="text-[#6fe3a1]">En ligne</span> : <span className="text-ink-faint">Hors ligne</span>}</span></span>
             </a>
             {amAdmin && m.id !== me && <button type="button" disabled={busy} onClick={() => void run("remove", { userId: m.id })} className="text-xs text-ink-faint hover:text-riseNeg px-2 py-1">Retirer</button>}
           </li>
@@ -983,8 +1102,18 @@ function GroupInfoSheet({ chat, me, onClose, onChanged }: { chat: ChatInfo; me: 
       ) : (
         <button type="button" onClick={() => setConfirmLeave(true)} className="mt-5 w-full h-11 rounded-2xl border border-white/10 text-sm font-bold text-riseNeg inline-flex items-center justify-center gap-1.5"><LogOut size={15} /> Quitter le groupe</button>
       )}
-    </Sheet>
+    </>
   );
+  return panel ? (
+    <div>
+      <div className="text-center mb-5">
+        <span className="inline-block"><ChatAvatar kind="group" others={chat.members.filter((m) => m.id !== me)} size={84} /></span>
+        <p className="font-display text-xl font-bold mt-3">{chat.title ?? "Groupe"}</p>
+        <p className="text-sm text-ink-faint">Groupe · {chat.members.length} membres</p>
+      </div>
+      {body}
+    </div>
+  ) : <Sheet title={chat.title ?? "Groupe"} onClose={onClose}>{body}</Sheet>;
 }
 
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {

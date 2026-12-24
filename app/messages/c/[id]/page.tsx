@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { adminClient } from "@/lib/adminAuth";
-import { Thread } from "@/components/Messenger";
+import { ChatShell, Thread } from "@/components/Messenger";
 import { chatInfo, chatsReady, currentUserId, membership } from "@/lib/chatServer";
 
 export const metadata: Metadata = { title: "Messages", robots: { index: false } };
@@ -17,5 +17,5 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
   if (!(await membership(db, id, me))) redirect("/messages");
   const chat = await chatInfo(db, id);
   if (!chat) notFound();
-  return <Thread chat={chat} />;
+  return <ChatShell activeId={chat.id}><Thread chat={chat} /></ChatShell>;
 }
