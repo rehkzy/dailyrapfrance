@@ -40,7 +40,7 @@ export default function ConfidentialitePage() {
           <h3>Si tu crées un compte</h3>
           <ul>
             <li><strong className="text-ink">Identité</strong> : adresse e-mail, pseudo, nom d&apos;affichage, photo de profil (facultative), bannière et biographie si tu les renseignes.</li>
-            <li><strong className="text-ink">Jeu</strong> : scores, thèmes joués, série de jours, classements, blind tests que tu crées (titres choisis, nom, visuel), amis, salons en ligne rejoints, messages envoyés dans le chat d&apos;un salon, parrainages (qui t&apos;a invité, qui tu as invité).</li>
+            <li><strong className="text-ink">Jeu</strong> : scores, thèmes joués, série de jours, classements, blind tests que tu crées (titres choisis, nom, visuel), amis, salons en ligne rejoints, messages envoyés dans le chat d&apos;un salon, messages privés échangés avec tes amis ou en groupe (texte, photos, vocaux : conservés sur nos serveurs pour que tu les retrouves sur tous tes appareils, et lisibles uniquement par les membres de la conversation), parrainages (qui t&apos;a invité, qui tu as invité).</li>
             <li><strong className="text-ink">Technique</strong> : date de création et de dernière connexion, et, si tu actives les notifications, un identifiant de notification propre à ton navigateur (abonnement push).</li>
           </ul>
           <h3>Si tu te connectes avec Google</h3>

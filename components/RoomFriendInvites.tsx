@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Send, Check, Users, Link2, MessageCircle, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useMessaging } from "@/lib/useMessaging";
+import { sendToFriend } from "@/lib/useChat";
 import type { DMPayload } from "@/lib/dm";
 
 type FriendLite = { id: string; name: string; avatar: string | null };
@@ -47,7 +48,8 @@ export default function RoomFriendInvites({ userId, roomCode, roomLabel, rounds,
     setChoice(null);
     setState((s) => ({ ...s, [friend.id]: "busy" }));
     const payload: DMPayload = { k: "invite", code: roomCode, label: roomLabel ?? "Blind test", rounds: rounds ?? null };
-    const r = await dm.send(friend.id, JSON.stringify(payload));
+    // Nouvelle messagerie d'abord ; l'ancienne seulement si elle n'est pas encore en place.
+    const r = (await sendToFriend(friend.id, JSON.stringify(payload))) ? { msgId: "ok", pending: false } : await dm.send(friend.id, JSON.stringify(payload));
     void fetch("/api/rooms/invite", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ friendId: friend.id, code: roomCode }) }).catch(() => {});
     setState((s) => ({ ...s, [friend.id]: r.msgId ? "sent" : r.pending ? "pending" : "sent" }));
   }

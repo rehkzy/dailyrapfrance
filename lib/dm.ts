@@ -15,7 +15,8 @@ export type DMPayload =
   | { k: "gimmick"; id: string }
   | { k: "poll"; q: string; options: string[] }
   | { k: "invite"; code: string; label: string; rounds?: number | null }
-  | { k: "vote"; to: string; i: number };
+  | { k: "vote"; to: string; i: number }
+  | { k: "sys"; t: string };
 
 export function parsePayload(text: string | null): DMPayload | null {
   if (!text || text[0] !== "{") return null;
@@ -29,7 +30,7 @@ export function parsePayload(text: string | null): DMPayload | null {
 
 export function previewOf(text: string | null): string {
   const p = parsePayload(text);
-  if (!p) return text ?? "🔒 Message sur un autre appareil";
+  if (!p) return text ?? "Message";
   switch (p.k) {
     case "img": return "📷 Photo";
     case "track": return `🎵 ${p.title}${p.artist ? ` · ${p.artist}` : ""}`;
@@ -39,6 +40,7 @@ export function previewOf(text: string | null): string {
     case "gimmick": return "🎤 Gimmick";
     case "poll": return `📊 ${p.q}`;
     case "vote": return "📊 A voté";
+    case "sys": return p.t;
     case "invite": return `🎮 Invitation : salon ${p.label}`;
   }
 }
