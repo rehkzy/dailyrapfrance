@@ -7,6 +7,8 @@ import BriefList from "@/components/BriefList";
 import { getBriefs } from "@/lib/briefs";
 import { ARTISTS } from "@/lib/artists";
 import { getWiki } from "@/lib/artistWiki";
+import InstagramWall from "@/components/InstagramWall";
+import { artistInTitle } from "@/lib/news";
 import { withPhotos } from "@/lib/news";
 import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
@@ -53,6 +55,11 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
     tab === "actu" ? getNews(30) : Promise.resolve([]),
     tab === "dailyrap" ? (async () => { try { const sb = await createClient(); const { data } = await sb.from("media_posts").select("id,title,url,image,kind,body,pinned,created_at").eq("published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(40); return (data ?? []) as Post[]; } catch { return [] as Post[]; } })() : Promise.resolve([] as Post[]),
   ]);
+  // Instagram dans le fil : les artistes cités dans l'actu du jour (dans l'ordre), complétés par les têtes d'affiche.
+  const igKey = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const igAll = ARTISTS.flatMap((a) => { const h = getWiki(a.slug)?.instagram; return h ? [{ slug: a.slug, name: a.name, handle: h }] : []; });
+  const cited = tab === "actu" ? [...briefs, ...news].map((n) => artistInTitle(n.title)).filter((x): x is string => !!x).map(igKey) : [];
+  const igNow = [...new Set(cited)].map((k) => igAll.find((a) => igKey(a.name) === k)).filter((a): a is (typeof igAll)[number] => !!a).concat(igAll).filter((a, i, arr) => arr.indexOf(a) === i).slice(0, 8);
 
   return (
     <section className="max-w-2xl lg:max-w-4xl mx-auto px-7 sm:px-8 pt-8 sm:pt-14 pb-32">
@@ -113,15 +120,19 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
             </div>
           )}
           <NewsList items={news} />
-          <section className="mt-10" aria-labelledby="ig-strip">
-            <h2 id="ig-strip" className="font-display text-xl font-bold mb-1">Les rappeurs sur Instagram</h2>
-            <p className="text-xs text-ink-faint mb-3">Leurs dernières publications, sur la fiche de chaque artiste.</p>
-            <div className="ig-strip">
-              {ARTISTS.filter((a) => getWiki(a.slug)?.instagram).map((a) => (
-                <a key={a.slug} href={`/artistes/${a.slug}#instagram`}>{a.name}</a>
-              ))}
+          {igNow.length > 0 && (
+            <section className="mt-10" aria-labelledby="ig-now">
+              <h2 id="ig-now" className="font-display text-xl font-bold mb-1">Sur Instagram en ce moment</h2>
+              <p className="text-xs text-ink-faint mb-3">Les dernières publications des artistes dont on parle aujourd&apos;hui.</p>
+              <InstagramWall artists={igNow} />
+            </section>
+          )}
+          <details className="wiki-chrono mt-8">
+            <summary>Les rappeurs sur Instagram ({igAll.length})</summary>
+            <div className="ig-strip p-4 pt-0">
+              {igAll.map((a) => <a key={a.slug} href={`/artistes/${a.slug}#instagram`}>{a.name}</a>)}
             </div>
-          </section>
+          </details>
         </>
       )}
     </section>

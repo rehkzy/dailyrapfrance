@@ -14,6 +14,9 @@ declare global { interface Window { instgrm?: { Embeds: { process: () => void } 
 export default function InstagramProfile({ handle, name }: { handle: string; name: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
+  // Une fois l'affichage accepté, on s'en souvient : les blocs suivants se chargent tout seuls.
+  useEffect(() => { try { if (localStorage.getItem("drf:ig-ok") === "1") setShow(true); } catch {} }, []);
+  const accept = () => { try { localStorage.setItem("drf:ig-ok", "1"); } catch {} setShow(true); };
   const url = `https://www.instagram.com/${handle}/`;
 
   useEffect(() => {
@@ -34,7 +37,7 @@ export default function InstagramProfile({ handle, name }: { handle: string; nam
           <a href={url} target="_blank" rel="noopener noreferrer nofollow">Voir @{handle} sur Instagram</a>
         </blockquote>
       ) : (
-        <button type="button" className="ig-load" onClick={() => setShow(true)}>
+        <button type="button" className="ig-load" onClick={accept}>
           <Icon icon="simple-icons:instagram" width={22} height={22} aria-hidden />
           <span><b>Afficher les dernières publications de {name}</b><small>@{handle} · chargé depuis Instagram</small></span>
         </button>

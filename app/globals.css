@@ -4398,3 +4398,8 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ig-strip { display: flex; flex-wrap: wrap; gap: 8px; }
 .ig-strip a { height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,.14); }
 .ig-strip a:hover { border-color: rgba(255,255,255,.4); }
+.ig-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px 14px; padding: 0 20px 4px; scrollbar-width: none; }
+.ig-tabs::-webkit-scrollbar { display: none; }
+.ig-tabs button { flex: none; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: rgba(247,239,230,.75); border: 1px solid rgba(255,255,255,.14); cursor: pointer; }
+.ig-tabs button[aria-selected="true"] { color: #0a0707; background: #f7efe6; border-color: #f7efe6; }
+.ig-tabs button:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 2px; }

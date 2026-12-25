@@ -35,6 +35,8 @@ function score(e, name) {
   return musical ? s : -1;
 }
 
+// Comptes Instagram de Wikidata contrôlés à la main le 25/12/2026 et écartés (faux compte, compte fermé ou non intégrable).
+const IG_SKIP = new Set(["tiakola", "booba", "nekfeu", "djadja-dinaz", "lefa", "rohff", "supreme-ntm", "hatik", "kalash-criminel"]);
 const names = JSON.parse(fs.readFileSync(process.argv[2] ?? "/tmp/artists.json", "utf8")); // [{slug,name}]
 const out = {}; const need = new Set(); const misses = [];
 for (const a of names) {
@@ -58,6 +60,7 @@ for (const a of names) {
   };
   for (const k of ["birthPlace", "formedAt"]) if (rec[k]) need.add(rec[k]);
   for (const k of ["countries", "labels", "genres", "members", "memberOf"]) rec[k].forEach((q) => need.add(q));
+  if (IG_SKIP.has(a.slug)) rec.instagram = null;
   out[a.slug] = rec;
   process.stderr.write(`${a.name} → ${e.id} (${rec.desc ?? "?"}) [${best.s}]\n`);
   await sleep(150);
