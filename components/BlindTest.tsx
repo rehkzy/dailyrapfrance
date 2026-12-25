@@ -1344,7 +1344,7 @@ export default function BlindTest() {
                     </button>
                     <button type="button" onClick={() => { sfx.click(); setBranch("match"); }} className="way" data-tone="match">
                       <span className="way-scene"><SwordsIcon /></span>
-                      <span className="way-body"><span className="way-title">Contre des inconnus</span><span className="way-sub">En ligne, tout de suite</span></span>
+                      <span className="way-body"><span className="way-title">Matchmaking</span><span className="way-sub">Contre des inconnus, en ligne</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
                   </div>
