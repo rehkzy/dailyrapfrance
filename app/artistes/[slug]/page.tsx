@@ -1,7 +1,7 @@
 import HelpTip from "@/components/HelpTip";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Play, ArrowRight, Disc3, Users, Music2 } from "lucide-react";
+import { Play, ArrowRight, Disc3, Users, Music2, ChevronLeft } from "lucide-react";
 import { SITE } from "@/lib/seo";
 import { ARTISTS, findArtist, findArtistByName, formatDuration, formatFans } from "@/lib/artists";
 import { resolveArtist, artistTopTracksFull, artistAlbums, artistRelated } from "@/lib/deezerArtist";
@@ -181,13 +181,9 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       <header className="artist-hero">
         {heroImg && <img src={heroImg} alt="" className="artist-hero-img" fetchPriority="high" />}
         <div className="artist-hero-fade" aria-hidden="true" />
+        {heroImg && <img src={heroImg} alt="" className="ap-cover" aria-hidden="true" />}
         <div className="artist-hero-body">
-          <nav aria-label="Fil d'Ariane" className="text-xs text-ink-faint mb-3 flex items-center gap-1.5 flex-wrap">
-            <a href="/" className="hover:text-ink">DailyRapFrance</a><span aria-hidden="true">›</span>
-            <a href="/artistes" className="hover:text-ink">Artistes</a><span aria-hidden="true">›</span>
-            <span className="text-ink-muted">{a.name}</span>
-          </nav>
-          <p className="ap-kicker"><BrandMark size={11} /> Fiche artiste</p>
+          <a href="/artistes" className="ap-back"><ChevronLeft size={18} aria-hidden /> Tous les artistes</a>
           <h1 className="artist-hero-name">{a.name}</h1>
           <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}

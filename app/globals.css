@@ -4564,3 +4564,20 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .igw-card .igf { max-width: none; }
 .igf iframe { display: block; width: 100%; height: 520px; height: calc(70cqw + 152px); border: 0; background: #fff; }
 .ap .igf { border-radius: 18px; overflow: hidden; }
+/* Retour bien visible en haut de la photo, à la place du fil d'Ariane en petit */
+.ap .artist-hero-body { position: relative; }
+.ap-back { position: absolute; top: 20px; left: 20px; display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 16px 0 10px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(10,7,7,.55); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .2s; }
+@media (min-width: 640px) { .ap-back { left: 24px; top: 24px; } }
+.ap-back:hover { background: rgba(10,7,7,.8); }
+/* Ordinateur : la photo n'est plus étirée sur toute la largeur — elle devient un fond flou, et le portrait net est posé à droite comme une cover */
+.ap-cover { display: none; }
+@media (min-width: 960px) {
+  .ap .artist-hero { min-height: 440px; }
+  .ap .artist-hero-img { filter: blur(36px) saturate(1.1) brightness(.55); transform: scale(1.25); }
+  .ap .artist-hero-fade { background: linear-gradient(180deg, rgba(10,7,7,.35) 0%, rgba(10,7,7,.1) 40%, rgba(10,7,7,.8) 85%, #0a0707 100%), radial-gradient(60% 70% at 78% 60%, rgba(240,0,28,.3), transparent 70%); }
+  .ap-cover { display: block; position: absolute; z-index: 1; top: 50%; left: calc(50% + 150px); width: 300px; height: 300px; object-fit: cover; object-position: 50% 20%; border-radius: 24px; transform: translateY(-46%) rotate(5deg); box-shadow: 0 0 0 1px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2), 0 40px 70px -24px rgba(0,0,0,.9); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .ap .artist-hero:hover .ap-cover { transform: translateY(-48%) rotate(2deg) scale(1.03); }
+  .ap .artist-hero-name { max-width: 620px; }
+}
+@media (min-width: 1200px) { .ap-cover { left: calc(50% + 190px); width: 320px; height: 320px; } }
+@media (prefers-reduced-motion: reduce) { .ap-cover { transition: none; } }
