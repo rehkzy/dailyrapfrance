@@ -39,7 +39,7 @@ export default function ConfidentialitePage() {
           </ul>
           <h3>Si tu crées un compte</h3>
           <ul>
-            <li><strong className="text-ink">Identité</strong> : adresse e-mail, pseudo, nom d&apos;affichage, photo de profil (facultative), bannière et biographie si tu les renseignes.</li>
+            <li><strong className="text-ink">Identité</strong> : adresse e-mail, pseudo, nom d&apos;affichage, photo de profil (facultative), bannière, biographie, ville, artistes préférés et pseudos de tes réseaux sociaux si tu les renseignes.</li>
             <li><strong className="text-ink">Jeu</strong> : scores, thèmes joués, série de jours, classements, blind tests que tu crées (titres choisis, nom, visuel), amis, salons en ligne rejoints, messages envoyés dans le chat d&apos;un salon, messages privés échangés avec tes amis ou en groupe (texte, photos, vocaux : conservés sur nos serveurs pour que tu les retrouves sur tous tes appareils, et lisibles uniquement par les membres de la conversation), parrainages (qui t&apos;a invité, qui tu as invité).</li>
             <li><strong className="text-ink">Technique</strong> : date de création et de dernière connexion, et, si tu actives les notifications, un identifiant de notification propre à ton navigateur (abonnement push).</li>
           </ul>
@@ -88,7 +88,7 @@ export default function ConfidentialitePage() {
             <li><strong className="text-ink">Resend</strong> (envoi des e-mails liés au compte).</li>
           </ul>
           <p className="mt-2">Certains de ces prestataires peuvent traiter des données hors de l&apos;Union européenne ; ils s&apos;appuient alors sur les clauses contractuelles types de la Commission européenne. Nous pouvons aussi communiquer des données si la loi nous y oblige.</p>
-          <p className="mt-2">Ce qui est public sur le site : ton pseudo, ta photo, ta bannière, ta bio, tes scores dans les classements, tes blind tests rendus publics, et ton profil (/profil/ton-pseudo). Ton adresse e-mail n&apos;est jamais affichée.</p>
+          <p className="mt-2">Ce qui est public sur le site : ton pseudo, ta photo, ta bannière, ta bio, ta ville, ton son du moment, tes artistes préférés, les liens vers tes réseaux si tu les ajoutes, tes scores dans les classements, tes blind tests rendus publics, et ton profil (/profil/ton-pseudo). Ton adresse e-mail n&apos;est jamais affichée.</p>
         </div>
 
         <div>

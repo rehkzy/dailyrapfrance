@@ -12,6 +12,8 @@ import ProfileViewsToggle from "@/components/ProfileViewsToggle";
 import GlassSetting from "@/components/GlassSetting";
 import SignInCta from "@/components/SignInCta";
 import ShareProfileCard from "@/components/ShareProfileCard";
+import ProfileSocialForm from "@/components/ProfileSocialForm";
+import { cleanArtists } from "@/lib/socials";
 import { loadProfileBundle } from "@/lib/profileData";
 
 export const metadata = { title: "Mon compte — DailyRapFrance" };
@@ -46,6 +48,9 @@ export default async function ParametresPage() {
   const profile = profRes.error
     ? ((await supabase.from("profiles").select("id,username,display_name,avatar_url,banner,bio,showcase,verified,verification_requested_at").eq("id", user.id).maybeSingle()).data as (typeof profRes.data & { profile_views_on?: boolean }) | null)
     : profRes.data;
+  // Carte de visite (réseaux, ville…) : absente tant que la migration « profil social » n'est pas passée.
+  const socialRes = await supabase.from("profiles").select("socials,city,now_playing,top_artists").eq("id", user.id).maybeSingle();
+  const social = socialRes.error ? null : socialRes.data;
   const displayName = profile?.display_name ?? user.user_metadata?.full_name ?? user.user_metadata?.name ?? "Joueur";
   const allBadges = [...bundle.badges.game, ...bundle.badges.fans];
 
@@ -76,6 +81,19 @@ export default async function ParametresPage() {
         initialShowcase={profile?.showcase ?? []}
         badges={allBadges}
       />
+      {social && (
+        <div className="mt-4">
+          <ProfileSocialForm
+            userId={user.id}
+            initial={{
+              socials: (social.socials && typeof social.socials === "object" ? social.socials : {}) as Record<string, string>,
+              city: social.city ?? null,
+              now_playing: social.now_playing ?? null,
+              top_artists: cleanArtists(social.top_artists),
+            }}
+          />
+        </div>
+      )}
       {profile?.username && <div className="mt-4"><ShareProfileCard username={profile.username} /></div>}
       <div className="mt-4">
         <VerificationRequest userId={user.id} verified={!!profile?.verified} requestedAt={profile?.verification_requested_at ?? null} />

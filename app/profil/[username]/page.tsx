@@ -4,19 +4,16 @@ import { SPACE_LINKS } from "@/lib/sitemapNav";
 import { friendsLeaderboard } from "@/lib/friends";
 import { adminClient } from "@/lib/adminAuth";
 import { notFound } from "next/navigation";
-import { Calendar, Play, Flame, Sparkles, Settings, ChevronRight, Swords, Trophy } from "lucide-react";
+import { Play, Flame, Sparkles, ChevronRight, Swords, Trophy } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { createClient } from "@/lib/supabase/server";
-import AddFriendButton from "@/components/AddFriendButton";
-import FriendPlayButtons from "@/components/FriendPlayButtons";
+import ProfileIdentity, { type IdentityProfile } from "@/components/ProfileIdentity";
 import ReferralCard from "@/components/ReferralCard";
 import GameTabBar from "@/components/GameTabBar";
 import { THEME_OPTIONS, getDailyTheme } from "@/lib/themes";
 import { weekKey, weeklyNumber, weeklyNumberFor } from "@/lib/dailyStreak";
 import { computeStats } from "@/lib/gameStats";
 import { loadProfileBundle } from "@/lib/profileData";
-import { bannerStyle } from "@/lib/badges";
-import VerifiedBadge from "@/components/VerifiedBadge";
 import HelpTip from "@/components/HelpTip";
 import ShareProfileCard from "@/components/ShareProfileCard";
 import { configToSearch, DEFAULT_CONFIG } from "@/lib/presets";
@@ -49,10 +46,15 @@ function themeLabel(raw: string): string {
 export default async function ProfilePage({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
   const supabase = await createClient();
-  const [{ data: profile }, { data: { user: viewer } }] = await Promise.all([
-    supabase.from("profiles").select("id,username,display_name,avatar_url,created_at,banner,bio,showcase,verified").eq("username", username).maybeSingle(),
+  const BASE = "id,username,display_name,avatar_url,created_at,banner,bio,showcase,verified";
+  const [first, { data: { user: viewer } }] = await Promise.all([
+    supabase.from("profiles").select(`${BASE},socials,city,now_playing,top_artists`).eq("username", username).maybeSingle(),
     supabase.auth.getUser(),
   ]);
+  // Migration « profil social » pas encore passée : on relit sans les nouvelles colonnes.
+  const profile = (first.error
+    ? (await supabase.from("profiles").select(BASE).eq("username", username).maybeSingle()).data
+    : first.data) as (IdentityProfile & { showcase: string[] | null }) | null;
   if (!profile) notFound();
   const isMe = viewer?.id === profile.id;
   const board = isMe ? await friendsLeaderboard(adminClient(), profile.id).catch(() => null) : null;
@@ -81,7 +83,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
   const weekScores = scores.filter((s) => s.theme === `defi:${week}`);
   const weekBest = weekScores.reduce((m, s) => Math.max(m, s.points), 0);
   const dailyHref = `/jouer?${configToSearch({ ...DEFAULT_CONFIG, theme: daily.id }, { daily: "1", autostart: "1" })}`;
-  const memberSince = new Date(profile.created_at).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
   const name = profile.display_name ?? "Joueur";
   const visibleCustoms = (customs ?? []).filter((c) => c.is_public || isMe);
 
@@ -90,66 +91,19 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
       {viewer && !isMe && <ProfileViewPing profileId={profile.id} />}
       <section className="max-w-2xl mx-auto px-5 sm:px-6 pt-10 sm:pt-16 pb-32">
 
-        {/* 1. Identité : bannière, avatar, bio, badges mis en avant */}
-        <div className="ticket overflow-hidden mb-4">
-          <div className="h-28 sm:h-40 relative" style={bannerStyle(profile.banner)}>
-            {badges.bestFanOf.length > 0 && (
-              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur px-3 py-1.5 text-xs font-bold text-white">👑 Meilleur fan de {badges.bestFanOf.slice(0, 2).join(" et ")}</span>
-            )}
-            {isMe && (
-              <a href="/parametres" aria-label="Réglages du profil" className="absolute right-3 top-3 w-10 h-10 rounded-full bg-black/55 border border-white/15 backdrop-blur grid place-items-center text-white hover:bg-black/70">
-                <Settings size={18} />
-              </a>
-            )}
-          </div>
-          <div className="relative z-10 px-5 sm:px-6 pb-5 sm:pb-6">
-          {/* Ligne avatar + chiffres (le schéma Instagram : la photo déborde sur la bannière, les
-              compteurs à sa droite, le nom en dessous — rien ne se superpose au texte) */}
-          <div className="flex items-end gap-4 -mt-10 sm:-mt-12">
-            {profile.avatar_url ? (
-              <img src={profile.avatar_url} alt="" className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-4 border-[#0f0809] shrink-0" />
-            ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full text-white flex items-center justify-center text-2xl font-extrabold shrink-0 border-4 border-[#0f0809]" style={{ background: "linear-gradient(135deg,#ff3b4e,#780101)" }}>{name.slice(0, 1).toUpperCase()}</div>
-            )}
-            <div className={`flex-1 grid ${views !== null ? "grid-cols-4" : "grid-cols-3"} gap-1 pb-1 pt-12 sm:pt-14`}>
-              {[
-                { v: gamesPlayed, l: "Parties", href: undefined as string | undefined },
-                { v: bestScore, l: "Record", href: undefined as string | undefined },
-                { v: friendsCount ?? 0, l: (friendsCount ?? 0) > 1 ? "Amis" : "Ami", href: isMe ? "/amis" : undefined },
-                ...(views !== null ? [{ v: views, l: views > 1 ? "Vues" : "Vue", href: "/profil/vues" as string | undefined }] : []),
-              ].map((c) => {
-                const inner = <><span className="block font-display text-xl sm:text-2xl font-extrabold leading-none">{c.v}</span><span className="block text-[11px] text-ink-faint mt-1">{c.l}</span></>;
-                return c.href ? <a key={c.l} href={c.href} className="text-center rounded-xl hover:bg-white/5 py-1">{inner}</a> : <span key={c.l} className="text-center py-1">{inner}</span>;
-              })}
-            </div>
-          </div>
-          <div className="mt-3 min-w-0">
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight flex items-center gap-1.5 min-w-0">
-              <span className="truncate">{name}</span>
-              {profile.verified && <VerifiedBadge size={20} />}
-            </h1>
-            <p className="text-ink-faint text-sm truncate">{profile.username && <>@{profile.username} · </>}<span className="inline-flex items-center gap-1"><Calendar size={11} /> depuis {memberSince}</span></p>
-          </div>
-          {profile.bio && <p className="text-sm text-ink-muted mt-3">{profile.bio}</p>}
-          {showcase.length > 0 && (
-            <div className="flex gap-1.5 mt-3 flex-wrap">
-              {showcase.map((b) => <span key={b.id} className="inline-flex items-center gap-1 rounded-full bg-gold/15 border border-gold/40 px-2.5 py-1 text-xs font-semibold">{b.emoji} {b.label}</span>)}
-            </div>
-          )}
-          {isMe && (
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <a href="/parametres" className="sticker sticker-ghost h-11 text-[13px] whitespace-nowrap !px-3">Modifier le profil</a>
-              <a href="#partager" className="sticker sticker-ghost h-11 text-[13px] whitespace-nowrap !px-3">Partager le profil</a>
-            </div>
-          )}
-          {!isMe && (
-            <div className="mt-4 grid grid-cols-2 gap-2.5">
-              <AddFriendButton targetId={profile.id} messageHref={`/messages/${profile.username ?? profile.id}`} />
-              <FriendPlayButtons friendName={name} />
-            </div>
-          )}
-          </div>
-        </div>
+        {/* 1. Identité, façon réseau social */}
+        <ProfileIdentity
+          profile={profile}
+          isMe={isMe}
+          crown={badges.bestFanOf}
+          showcase={showcase.map((b) => ({ id: b.id, emoji: b.emoji, label: b.label }))}
+          counters={[
+            { v: gamesPlayed, l: "Parties" },
+            { v: bestScore, l: "Record" },
+            { v: friendsCount ?? 0, l: (friendsCount ?? 0) > 1 ? "Amis" : "Ami", href: isMe ? "/amis" : undefined },
+            ...(views !== null ? [{ v: views, l: views > 1 ? "Vues" : "Vue", href: "/profil/vues" }] : []),
+          ]}
+        />
 
         {/* 2. L'action principale : le défi de la semaine */}
         <a href={dailyHref} className="action-row mb-4" data-primary="true">

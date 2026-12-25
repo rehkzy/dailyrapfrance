@@ -644,3 +644,9 @@ alter table public.profile_views enable row level security;
 drop policy if exists "Chacun voit qui l'a visité" on public.profile_views;
 create policy "Chacun voit qui l'a visité" on public.profile_views for select using (auth.uid() = profile_id);
 -- Insert/update : serveur uniquement (service role), après vérification des deux réglages.
+
+-- ───────── Profil « réseau social » (migration-profil-social.sql) ─────────
+alter table public.profiles add column if not exists socials jsonb not null default '{}'::jsonb;
+alter table public.profiles add column if not exists city text;
+alter table public.profiles add column if not exists now_playing text;
+alter table public.profiles add column if not exists top_artists text[] not null default '{}';
