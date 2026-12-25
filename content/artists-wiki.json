@@ -1,0 +1,3196 @@
+{
+ "generatedAt": "2026-12-25",
+ "artists": {
+  "jul": {
+   "qid": "Q16730480",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Jul (rappeur)",
+   "birthName": "Julien François Alain Mari",
+   "born": {
+    "t": "1990-01-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "5e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "hip house"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "juldetp",
+   "x": "jul",
+   "tiktok": "juldetp",
+   "youtube": "UC-GI5LST5T3Gw93yZxjdFaw",
+   "spotify": "3IW7ScrzXmPvZhB27hmfgy"
+  },
+  "ninho": {
+   "qid": "Q41789930",
+   "kind": "person",
+   "desc": "rappeur, chanteur, auteur, compositeur franco-congolais",
+   "wikipedia": "Ninho",
+   "birthName": "William Nzobazola",
+   "born": {
+    "t": "1996-04-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Longjumeau",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "trap",
+    "pop urbaine"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "ninhosdt",
+   "x": "ninhosdt",
+   "tiktok": "ninhosdt",
+   "youtube": "UCXdHJabqwLJ3NvPfx6XmS5Q",
+   "spotify": "6Te49r3A6f5BiIgBRxH7FH"
+  },
+  "gims": {
+   "qid": "Q3303251",
+   "kind": "person",
+   "desc": "chanteur, rappeur et auteur-compositeur-interprète congolais né en 1986",
+   "wikipedia": "Gims",
+   "birthName": "Gandhi Alimasi Djuna",
+   "born": {
+    "t": "1986-05-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo"
+   ],
+   "labels": [
+    "Wati B",
+    "TF1 Musique",
+    "Play Two"
+   ],
+   "genres": [
+    "hip-hop",
+    "pop rap",
+    "pop",
+    "pop urbaine"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sexion d'Assaut"
+   ],
+   "website": "https://www.gimstour.com/",
+   "instagram": "gims",
+   "x": "GIMS",
+   "tiktok": "gimsofficiel",
+   "youtube": "UCCB1Byx5yTbLpQaV-rlfmtA",
+   "spotify": "0GOx72r5AAEKRGQFn3xqXK"
+  },
+  "werenoi": {
+   "qid": "Q120111974",
+   "kind": "person",
+   "desc": "rappeur français (1994-2025)",
+   "wikipedia": "Werenoi",
+   "birthName": "Jérémy Bana Owona",
+   "born": {
+    "t": "1994-01-30",
+    "precision": 11
+   },
+   "died": {
+    "t": "2025-05-17",
+    "precision": 11
+   },
+   "birthPlace": "Melun",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2021-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "we_renoi",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCIA9xFRtkDVBGH_BHvmDK6g",
+   "spotify": "3YBJLs7RqR0aPGBgU27nDh"
+  },
+  "plk": {
+   "qid": "Q65153697",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "PLK (rappeur)",
+   "birthName": "Mathieu Claude Daniel Pruski",
+   "born": {
+    "t": "1997-04-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Panama Bende"
+   ],
+   "website": null,
+   "instagram": "plkpb",
+   "x": "plk75",
+   "tiktok": null,
+   "youtube": "UCL6gZm742-Xhxp4Cwa6kqpw",
+   "spotify": "3DCWeG2J1fZeu0Oe6i5Q6m"
+  },
+  "sdm": {
+   "qid": "Q106686959",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "SDM (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1995-11-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Meudon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "gangsta rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "sdm__92",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UC3nGUU-1Vmx17Oh7vVhC4Lg",
+   "spotify": "0LKAV3zJ8a8AIGnyc5OvfB"
+  },
+  "rvfleuze": {
+   "qid": "Q139551208",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": "Seny Bengaly",
+   "born": {
+    "t": "2001-07-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": "https://www.larvfleuze.fr",
+   "instagram": "la_rafleuze",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCtjvAqI4o-aWtGDYFzkGvRw",
+   "spotify": "6k9F0oaxCXxbdTFDTdZihN"
+  },
+  "damso": {
+   "qid": "Q26255308",
+   "kind": "person",
+   "desc": "rappeur et chanteur congolais naturalisé belge",
+   "wikipedia": "Damso",
+   "birthName": "William Kalubi Mwamba",
+   "born": {
+    "t": "1991-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo"
+   ],
+   "labels": [
+    "Capitol Music France"
+   ],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "thedamso",
+   "x": "THEDAMSO",
+   "tiktok": null,
+   "youtube": "UCxsYR3_7CKZeRfdJpqGxmdw",
+   "spotify": "2UwqpfQtNuhBwviIC0f2ie"
+  },
+  "tiakola": {
+   "qid": "Q110409381",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Tiakola",
+   "birthName": "William Mundala",
+   "born": {
+    "t": "1999-12-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bondy",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop français",
+    "drill",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [
+    "4Keus"
+   ],
+   "website": null,
+   "instagram": "tiakola_meloo",
+   "x": "Tiakola_Meloo",
+   "tiktok": "tiakola_meloo_",
+   "youtube": "UC5M-zwNtSM_M2-J-wyRgl4g",
+   "spotify": "3vUMXQ9kPnZAQkMkZZ7Hfh"
+  },
+  "hamza": {
+   "qid": "Q44746097",
+   "kind": "person",
+   "desc": "rappeur, chanteur et producteur musical belge",
+   "wikipedia": "Hamza (rappeur)",
+   "birthName": "Hamza Al-Farissi",
+   "born": {
+    "t": "1994-08-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Laeken",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "hip-hop",
+    "trap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "https://hamza.net/",
+   "instagram": "hamzasaucegod",
+   "x": "hamzathugmusic",
+   "tiktok": null,
+   "youtube": "UCGdSAF50uDAxghTy_3MpKng",
+   "spotify": "5gs4Sm2WQUkcGeikMcVHbh"
+  },
+  "gazo": {
+   "qid": "Q107427536",
+   "kind": "person",
+   "desc": "rappeur français d'origine guinéenne",
+   "wikipedia": "Gazo",
+   "birthName": "Ibrahima Diakité",
+   "born": {
+    "t": "1994-08-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Châteauroux",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Guinée",
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "UK drill",
+    "hip-hop",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "https://www.gazostore.fr/",
+   "instagram": "gazo_officiel",
+   "x": null,
+   "tiktok": "gazo.officiel",
+   "youtube": "UCn2DAE87nJp01zbFmUI8V5A",
+   "spotify": "5gqmbbfjcikQBzPB5Hv13I"
+  },
+  "booba": {
+   "qid": "Q642477",
+   "kind": "person",
+   "desc": "rappeur français d'origine franco-sénégalaise",
+   "wikipedia": "Booba",
+   "birthName": "Élie Thitia Yaffa",
+   "born": {
+    "t": "1976-12-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Sèvres",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Tallac Records"
+   ],
+   "genres": [
+    "hip-hop français",
+    "gangsta rap",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Lunatic"
+   ],
+   "website": "http://www.oklm.com",
+   "instagram": "boobaofficial",
+   "x": "booba",
+   "tiktok": null,
+   "youtube": "UCNtD7oDVld6YeaYV7tCXo1A",
+   "spotify": "58wXmynHaAWI5hwlPZP3qL"
+  },
+  "pnl": {
+   "qid": "Q21403486",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "PNL (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "cloud rap"
+   ],
+   "members": [
+    "N.O.S",
+    "Ademo"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": "pnlmusic",
+   "x": "Naaka_30",
+   "tiktok": null,
+   "youtube": "UCtBjt766LG9EDVKZx4Q4IHw",
+   "spotify": "3NH8t45zOTqzlZgBvZRjvB"
+  },
+  "sch": {
+   "qid": "Q24286772",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "SCH (rappeur)",
+   "birthName": "Julien Justin Fritz Schwarzer",
+   "born": {
+    "t": "1993-04-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "12e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2007-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings France",
+    "Rec. 118"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "sch",
+   "x": "Sch_Mathafack",
+   "tiktok": "sch",
+   "youtube": "UCeBu6AFsaPVElhFzlj5hetg",
+   "spotify": "2kXKa3aAFngGz2P4GjG5w2"
+  },
+  "nekfeu": {
+   "qid": "Q19897862",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Nekfeu",
+   "birthName": "Ken Samaras",
+   "born": {
+    "t": "1990-04-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "La Trinité",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2001-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Polydor Records",
+    "Seine Zoo",
+    "Universal Music Group"
+   ],
+   "genres": [
+    "hip-hop français",
+    "rap politique",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "S-Crew",
+    "1995",
+    "L'Entourage"
+   ],
+   "website": null,
+   "instagram": "neklefeu",
+   "x": "nekfeu",
+   "tiktok": null,
+   "youtube": "UCvuoyvO5ae3EpxQoLErgR2Q",
+   "spotify": "4LXBc13z5EWsc5N32bLxfH"
+  },
+  "aya": {
+   "qid": "Q37793136",
+   "kind": "person",
+   "desc": "chanteuse malienne naturalisée française",
+   "wikipedia": "Aya Nakamura",
+   "birthName": "Aya Danioko",
+   "born": {
+    "t": "1995-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bamako",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Mali"
+   ],
+   "labels": [
+    "Warner Music France",
+    "Rec. 118",
+    "Parlophone"
+   ],
+   "genres": [
+    "afrobeat",
+    "RnB contemporain français",
+    "pop urbaine",
+    "zouk"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "ayanakamura_officiel",
+   "x": "ayanakamuraa",
+   "tiktok": "ayanakamura",
+   "youtube": "UC-69vhXlCa3XHbF8JHCQHfg",
+   "spotify": "7IlRNXHjoOCgEAWN5qYksg"
+  },
+  "mauvais-djo": {
+   "qid": "Q140118234",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-congolais",
+   "wikipedia": "Mauvais Djo",
+   "birthName": "Joel Raul Marcolino Kadima",
+   "born": {
+    "t": "1997-10-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Rouen",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "Triangle des bermudes"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCJ2deOSM_0syVxf_HO4HR7g",
+   "spotify": "51OKuyM4BiiYxFm8Mi6fa9"
+  },
+  "jolagreen23": {
+   "qid": "Q131706373",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Jolagreen23",
+   "birthName": null,
+   "born": {
+    "t": "2001-03-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bois-Colombes",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2020-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "https://www.jolagreen23.com/",
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": "2jZ78PLlC1PuYKQ2bVwRvz"
+  },
+  "l2b": {
+   "qid": "Q124683466",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "L2B",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [
+    "KLN",
+    "D2",
+    "IDS"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": "4hYxvgmTzS29XAXlo5adgM"
+  },
+  "orelsan": {
+   "qid": "Q2813374",
+   "kind": "person",
+   "desc": "rappeur, compositeur, scénariste, réalisateur et acteur français",
+   "wikipedia": "Orelsan",
+   "birthName": null,
+   "born": {
+    "t": "1982-08-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Alençon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wagram Music"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Casseurs Flowters"
+   ],
+   "website": "https://orelsan7th.com/",
+   "instagram": "orelsan",
+   "x": "Orel_san",
+   "tiktok": null,
+   "youtube": "UCEnFzIYw3BrndPCddyQ6c5A",
+   "spotify": "4FpJcNgOvIpSBeJgRg3OfN"
+  },
+  "bigflo-oli": {
+   "qid": "Q20666368",
+   "kind": "group",
+   "desc": "duo de rappeurs français",
+   "wikipedia": "Bigflo et Oli",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2005-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Polydor Records"
+   ],
+   "genres": [
+    "rap"
+   ],
+   "members": [
+    "Bigflo",
+    "Oli"
+   ],
+   "memberOf": [],
+   "website": "https://bigfloetoli.com/",
+   "instagram": "bigfloetoli",
+   "x": "bigfloetoli",
+   "tiktok": null,
+   "youtube": "UCp6bpinXPzdx7d7-gekWzZQ",
+   "spotify": "5mmEMfYChd6MImBagU7zCs"
+  },
+  "alonzo": {
+   "qid": "Q4734521",
+   "kind": "person",
+   "desc": "rappeur franco-comorien",
+   "wikipedia": "Alonzo (rappeur)",
+   "birthName": "Kassim Djae",
+   "born": {
+    "t": "1982-07-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop",
+    "gangsta rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Psy 4 de la rime"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": "Alonzopsy4",
+   "tiktok": null,
+   "youtube": "UCKurmIrG5nSFMdpCAvN5FqA",
+   "spotify": "2z2TRvloJt4EfUNQp9rHAi"
+  },
+  "la-fouine": {
+   "qid": "Q284995",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine marocaine",
+   "wikipedia": "La Fouine",
+   "birthName": "Laouni Mouhid",
+   "born": {
+    "t": "1981-12-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Hôpital privé de l'Ouest Parisien",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2001-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Team BS"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": "lafouine78",
+   "tiktok": null,
+   "youtube": "UCl-CguxAi1rnAuld0vIQexw",
+   "spotify": "6QS84S3i4gwdEKqWoTtDLd"
+  },
+  "gradur": {
+   "qid": "Q19410234",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-congolais",
+   "wikipedia": "Gradur",
+   "birthName": "Wanani Gradi Mariadi",
+   "born": {
+    "t": "1990-11-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Roubaix",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo",
+    "France"
+   ],
+   "labels": [
+    "Barclay"
+   ],
+   "genres": [
+    "hip-hop français",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": "GRADIDUR",
+   "tiktok": null,
+   "youtube": "UCGT27y25O1pIVRmdhxliSNQ",
+   "spotify": "2tcoLkA9Hexz70Kuc1NTUl"
+  },
+  "kaaris": {
+   "qid": "Q15635447",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Kaaris",
+   "birthName": "Armand Olivier Gnakouri Okou",
+   "born": {
+    "t": "1980-01-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Abidjan",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2000-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop français",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.kaaris-officiel.fr",
+   "instagram": "kaarisofficiel1",
+   "x": "KaarisOfficiel1",
+   "tiktok": "kaarisofficiel1",
+   "youtube": "UCHquEmezdyvHcX2AYuiQn5w",
+   "spotify": "1ntQKIMIgESKpKoNXVBvQg"
+  },
+  "josman": {
+   "qid": "Q86675858",
+   "kind": "person",
+   "desc": "rappeur et producteur français",
+   "wikipedia": "Josman",
+   "birthName": "José Nzengo",
+   "born": {
+    "t": "1992-10-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Vierzon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "conscious hip-hop",
+    "rap hardcore"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCZz-I0tsMCqEirxCAjAiI0A",
+   "spotify": "6dbdXbyAWk2qx8Qttw0knR"
+  },
+  "freeze": {
+   "qid": "Q56312402",
+   "kind": "person",
+   "desc": "rappeur et producteur franco-sénégalais",
+   "wikipedia": "Freeze Corleone",
+   "birthName": "Lorenzo Issa Diakhaté",
+   "born": {
+    "t": "1992-06-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Les Lilas",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "drill",
+    "trap",
+    "cloud rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "bigfreezecorleone667",
+   "x": "freezecorleone",
+   "tiktok": null,
+   "youtube": "UCKU0CiLJ075xJ7Pgq1N5L5g",
+   "spotify": "76Pl0epAMXVXJspaSuz8im"
+  },
+  "ziak": {
+   "qid": "Q120703743",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Ziak",
+   "birthName": null,
+   "born": {
+    "t": "1997-07-00",
+    "precision": 10
+   },
+   "died": null,
+   "birthPlace": "Évry-Courcouronnes",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "drill"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "https://ziakimbo.com",
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCBAkHJepWR2HTPE65iruihw",
+   "spotify": "2ubn2zwyYaLdHOCKnTouU2"
+  },
+  "laylow": {
+   "qid": "Q96386530",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Laylow",
+   "birthName": "Jérémy Larroux",
+   "born": {
+    "t": "1993-03-12",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Toulouse",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "jey.laylow",
+   "x": "JeyLaylow",
+   "tiktok": null,
+   "youtube": "UCdurFHA7O22wzSKpQCcW4eg",
+   "spotify": "0LnhY2fzptb0QEs5Q5gM7S"
+  },
+  "lomepal": {
+   "qid": "Q33017850",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Lomepal",
+   "birthName": "Antoine Valentinelli",
+   "born": {
+    "t": "1991-12-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Grand Musique Management"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "antoinelomepal",
+   "x": "levrailomepal",
+   "tiktok": null,
+   "youtube": "UCqswLq9y07OU_NNQKaSyoBQ",
+   "spotify": "1Yfe3ONJlioHys7jwHdfVm"
+  },
+  "vald": {
+   "qid": "Q21091667",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Vald",
+   "birthName": "Valentin Le Du",
+   "born": {
+    "t": "1992-07-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Aulnay-sous-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2010-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Capitol Records",
+    "Universal Music France"
+   ],
+   "genres": [
+    "cloud rap",
+    "comedy hip hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://vald.tv/",
+   "instagram": "valdsullyvan",
+   "x": "vald_ld",
+   "tiktok": null,
+   "youtube": "UCMrzRb3_Mf0lnspxUgBLdPA",
+   "spotify": "3CnCGFxXbOA8bAK54jR8js"
+  },
+  "niska": {
+   "qid": "Q24689203",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Niska",
+   "birthName": "Georges Stanislas Malif Dinga-Pinto",
+   "born": {
+    "t": "1994-04-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villeneuve-Saint-Georges",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Universal Music Group",
+    "Capitol Music France"
+   ],
+   "genres": [
+    "gangsta rap",
+    "hip-hop",
+    "pop rap",
+    "Afro Trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "niska_officiel",
+   "x": "Niska_Officiel",
+   "tiktok": "niska_officiel",
+   "youtube": "UCtHtVptJ7tDRvbZrTFDrf7A",
+   "spotify": "7CUFPNi1TU8RowpnFRSsZV"
+  },
+  "zkr": {
+   "qid": "Q105816411",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "ZKR",
+   "birthName": null,
+   "born": {
+    "t": "1996-10-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Roubaix",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCTpxrS4qosAlPGcKWiEfr-Q",
+   "spotify": "2yJ6lsLqG06r9bckSTQRt4"
+  },
+  "soprano": {
+   "qid": "Q1372291",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-comorien",
+   "wikipedia": "Soprano (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1978-01-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "pop",
+    "pop rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Psy 4 de la rime"
+   ],
+   "website": "http://www.soprano-lesite.fr/",
+   "instagram": "sopranopsy4",
+   "x": "Sopranopsy4",
+   "tiktok": "sopranopsy4",
+   "youtube": "UCYne4N06sHVhRBXS0Lq5D8g",
+   "spotify": "2RJBv9wXbW6m539q9NOfW1"
+  },
+  "dadju": {
+   "qid": "Q43251682",
+   "kind": "person",
+   "desc": "chanteur et rappeur franco-congolais",
+   "wikipedia": "Dadju",
+   "birthName": "Dadju Djuna Nsungula",
+   "born": {
+    "t": "1991-05-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bobigny",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2010-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "République démocratique du Congo"
+   ],
+   "labels": [
+    "Wati B",
+    "Polydor Records",
+    "Capitol Music France"
+   ],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain français",
+    "pop urbaine"
+   ],
+   "members": [],
+   "memberOf": [
+    "The Shin Sekaï"
+   ],
+   "website": "http://dadjuofficiel.com/",
+   "instagram": "dadju",
+   "x": "dadju",
+   "tiktok": "dadju",
+   "youtube": "UC8HMvOLE0etpO_eVjJ98bHA",
+   "spotify": "4sbXXFzEWJY2zsZjelerjX"
+  },
+  "djadja-dinaz": {
+   "qid": "Q24286848",
+   "kind": "group",
+   "desc": "duo français de rap",
+   "wikipedia": "Djadja et Dinaz",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "djadja_dinaz_team_officiel",
+   "x": "DjadjaDinaz",
+   "tiktok": null,
+   "youtube": "UChAG8UcTzWs00oWAh0tMguw",
+   "spotify": "5hREZP0zTQbTLkZ2M8RS4v"
+  },
+  "maes": {
+   "qid": "Q60835535",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Maes (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1995-01-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villepinte",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "conscious hip-hop",
+    "dance hall",
+    "hip-hop underground"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "maes_packm",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UC8pflMI7DubRMqdqP768p4w",
+   "spotify": "6L34dW6SKMSDaGIfYDU19j"
+  },
+  "algerino": {
+   "qid": "Q3201706",
+   "kind": "person",
+   "desc": "musicien, rappeur et chanteur franco-algérien",
+   "wikipedia": "L'Algérino",
+   "birthName": null,
+   "born": {
+    "t": "1981-05-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1992-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [
+    "Universal Music France"
+   ],
+   "genres": [
+    "hip-hop français",
+    "raï",
+    "reggae",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCp8Lmjx1i93YVokA4fNAs1g",
+   "spotify": "7kyIBL1EYouLqC8vw7IOui"
+  },
+  "niro": {
+   "qid": "Q17393966",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-marocain",
+   "wikipedia": "Niro (rappeur)",
+   "birthName": "Nouredin Bahri",
+   "born": {
+    "t": "1987-07-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Orléans",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": "OfficielNiro",
+   "tiktok": null,
+   "youtube": "UCPjT-mSb-P-cl1zgsQ35CQw",
+   "spotify": "1wAtSe79kItIb9nf5EhI2Q"
+  },
+  "elgrandetoto": {
+   "qid": "Q107453223",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": "ElGrandeToto",
+   "birthName": "طه فحصي",
+   "born": {
+    "t": "1996-08-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "elgrandetoto",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCVG705xosVltZb52R0hHr_g",
+   "spotify": "4BFLElxtBEdsdwGA1kHTsx"
+  },
+  "stormy": {
+   "qid": "Q118934344",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1997-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Rabat",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2010-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null
+  },
+  "balti": {
+   "qid": "Q12199085",
+   "kind": "person",
+   "desc": "rappeur et chanteur tunisien",
+   "wikipedia": "Balti (rappeur)",
+   "birthName": "محمد صالح بلطي",
+   "born": {
+    "t": "1980-04-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Tunis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Tunisie"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": "Baltiroshima",
+   "tiktok": null,
+   "youtube": "UCV9x1Bo83ByXbqJga1ZxaJg",
+   "spotify": "1ARJNCZXJdkEXKSrXBKE2Q"
+  },
+  "soolking": {
+   "qid": "Q48964824",
+   "kind": "person",
+   "desc": "chanteur algérien naturalisé français",
+   "wikipedia": "Soolking",
+   "birthName": "Abderraouf Derradji",
+   "born": {
+    "t": "1989-12-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "El Hammamet",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2008-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "pop",
+    "reggae"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "soolkingofficiel",
+   "x": "soolking",
+   "tiktok": "soolkinglevrais",
+   "youtube": "UCz6JjQtnK9XjMwKuqlEkRxw",
+   "spotify": "0GgY7hjMoGDsX8ZDe2mwds"
+  },
+  "koba-lad": {
+   "qid": "Q60373974",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Koba LaD",
+   "birthName": null,
+   "born": {
+    "t": "2000-04-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Denis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "UK drill"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "koba_lad",
+   "x": null,
+   "tiktok": "kobalabmf",
+   "youtube": "UCCSFseZ6DfCtVO8giGp7GfA",
+   "spotify": "1q7T9rFQ2a2ukA1PU51fo3"
+  },
+  "zola": {
+   "qid": "Q65029566",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Zola (rappeur)",
+   "birthName": "Aurélien N'Zuzi Zola",
+   "born": {
+    "t": "1999-11-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Évry",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "binkszola",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCz_lud52KfAbVTanpedusUw",
+   "spotify": "54kCbQZaZWHnwwj9VP2hn4"
+  },
+  "leto": {
+   "qid": "Q104671539",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Leto (rappeur)",
+   "birthName": "Pierrick Bofenda",
+   "born": {
+    "t": "1997-11-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "drill"
+   ],
+   "members": [],
+   "memberOf": [
+    "PSO Thug"
+   ],
+   "website": null,
+   "instagram": "letopsothug",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCP9zhgBhlIwgF5UEf3Pmj8Q",
+   "spotify": "6HCBnyTBSLdb3TFn2ayulY"
+  },
+  "dinos": {
+   "qid": "Q55596640",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Dinos (rappeur)",
+   "birthName": "Jules Jomby",
+   "born": {
+    "t": "1993-11-00",
+    "precision": 10
+   },
+   "died": null,
+   "birthPlace": "Douala",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Because Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "dinospichichi",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCjxmwiojC51I3AxgM1h7ROQ",
+   "spotify": "1QPdp5duV6lV4XINCzjwQ2"
+  },
+  "rim-k": {
+   "qid": "Q2061856",
+   "kind": "person",
+   "desc": "rappeur franco-algérien",
+   "wikipedia": "Rim'K",
+   "birthName": null,
+   "born": {
+    "t": "1978-06-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "rap politique"
+   ],
+   "members": [],
+   "memberOf": [
+    "113",
+    "Mafia K'1 Fry"
+   ],
+   "website": null,
+   "instagram": "rimkofficiel",
+   "x": "rimkofficiel",
+   "tiktok": null,
+   "youtube": "UCxdVRT5-dLcp4junZpcdLQg",
+   "spotify": "2eh8cEKZk4VeruUrGq748D"
+  },
+  "lacrim": {
+   "qid": "Q14917975",
+   "kind": "person",
+   "desc": "rappeur et acteur franco-algérien",
+   "wikipedia": "Lacrim",
+   "birthName": "Karim Zenoud",
+   "born": {
+    "t": "1985-04-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Ménilmontant",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.lacrim.fr/",
+   "instagram": null,
+   "x": "Lacrim_Officiel",
+   "tiktok": null,
+   "youtube": "UCylPPp7MGoNmK6Gx9WBpjdA",
+   "spotify": "7DUTsWY3RBd64vh8UtgtYA"
+  },
+  "guy2bezbar": {
+   "qid": "Q111522310",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Guy2Bezbar",
+   "birthName": "Guy-Fernand Kapata",
+   "born": {
+    "t": "1997-12-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "18e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "drill"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "guy2bezbarofficial",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCWy0VFXt-zTNB6u1lYQMfZQ",
+   "spotify": "07h4CCFmlXkwx0g4PL5Uuh"
+  },
+  "fave": {
+   "qid": "Q124625594",
+   "kind": "person",
+   "desc": "rappeur franco-colombien",
+   "wikipedia": "Favé (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "2004-10-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Clichy",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Colombie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": "https://www.fave-shop.com/",
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UC6yKbnMj2JpyaigY16AYQ9Q",
+   "spotify": "20JMfmzDb5cjHxEoMXXMyY"
+  },
+  "youssoupha": {
+   "qid": "Q138856",
+   "kind": "person",
+   "desc": "rappeur congolais",
+   "wikipedia": "Youssoupha",
+   "birthName": "Youssoupha Olito Mabiki",
+   "born": {
+    "t": "1979-08-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2003-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo",
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "hip-hop alternatif"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.youssoupha.com/",
+   "instagram": "youssouphamusik",
+   "x": "youssouphamusik",
+   "tiktok": null,
+   "youtube": "UCcVrym0F4OFhLkrc-f4h2sg",
+   "spotify": "5DW7NxqQ2875JtjuV7KMn4"
+  },
+  "kery-james": {
+   "qid": "Q1274944",
+   "kind": "person",
+   "desc": "rappeur franco-haïtien",
+   "wikipedia": "Kery James",
+   "birthName": null,
+   "born": {
+    "t": "1977-12-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Les Abymes",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1992-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Haïti"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "rap hardcore",
+    "conscious hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Idéal J"
+   ],
+   "website": "https://keryjames.fr/",
+   "instagram": "keryjamesofficial",
+   "x": "keryjames",
+   "tiktok": null,
+   "youtube": "UCjfIMz-a7tpPZCYQoD8pMEQ",
+   "spotify": "5ydAcIK2KdpBIbL0yGFJle"
+  },
+  "sexion-d-assaut": {
+   "qid": "Q762966",
+   "kind": "group",
+   "desc": "groupe de musique français",
+   "wikipedia": "Sexion d'assaut",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "formedAt": "Paris",
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Gims",
+    "Black M",
+    "Maska",
+    "JR O Chrome",
+    "Doomams",
+    "Lefa",
+    "Barack Adama",
+    "Pétrodollars"
+   ],
+   "memberOf": [],
+   "website": "http://www.sexiondassaut.com",
+   "instagram": null,
+   "x": "sexiondasso",
+   "tiktok": null,
+   "youtube": "UCsOmgZNGdaKkU1-TlPYoVeQ",
+   "spotify": "4vnmifnGOeRXfNTRtgd4Tj"
+  },
+  "lefa": {
+   "qid": "Q3229000",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine franco-sénégalaise",
+   "wikipedia": "Lefa",
+   "birthName": "Karim Fall",
+   "born": {
+    "t": "1985-11-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B",
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sexion d'Assaut"
+   ],
+   "website": null,
+   "instagram": "lefaauthentique",
+   "x": "lefaauthentique",
+   "tiktok": "lefaauthentique",
+   "youtube": "UCnKCBjL2VJipAhyz6n2AeOg",
+   "spotify": "25yJrwrn5I0EUdQEiTtNSO"
+  },
+  "rohff": {
+   "qid": "Q1347550",
+   "kind": "person",
+   "desc": "rappeur franco-comorien",
+   "wikipedia": "Rohff",
+   "birthName": null,
+   "born": {
+    "t": "1977-12-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Antananarivo",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1990-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.roh2f.com/",
+   "instagram": "surnaturelbyrohff",
+   "x": "rohff",
+   "tiktok": "realrohff",
+   "youtube": "UCDIdCb7LL0cA8EBbY_6njaw",
+   "spotify": "32UhRcgdXO6LdLhOpfIdxp"
+  },
+  "sniper": {
+   "qid": "Q2295917",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Sniper (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": "Paris",
+   "ended": null,
+   "activeFrom": {
+    "t": "1997-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "EMI"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Tunisiano",
+    "Aketo",
+    "Blacko"
+   ],
+   "memberOf": [],
+   "website": "http://www.officielsniper.com/",
+   "instagram": null,
+   "x": "officielsniper",
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null
+  },
+  "iam": {
+   "qid": "Q1653033",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "IAM",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "1988-00-00",
+    "precision": 9
+   },
+   "formedAt": "Marseille",
+   "ended": null,
+   "activeFrom": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Hostile Records"
+   ],
+   "genres": [
+    "hip-hop",
+    "leftist music",
+    "musique anti-raciste"
+   ],
+   "members": [
+    "Akhenaton",
+    "Shurik'n",
+    "Kheops",
+    "Imhotep",
+    "Kephren",
+    "Freeman"
+   ],
+   "memberOf": [],
+   "website": "http://www.iam.tm.fr",
+   "instagram": null,
+   "x": "IAM",
+   "tiktok": null,
+   "youtube": "UCMj8dSzU_W-QfZR-T-Ur00Q",
+   "spotify": "56Q6weEROZ1RsVrTak8Bm7"
+  },
+  "supreme-ntm": {
+   "qid": "Q1479960",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Suprême NTM",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "formedAt": "Saint-Denis",
+   "ended": null,
+   "activeFrom": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Epic Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Joeystarr",
+    "Kool Shen"
+   ],
+   "memberOf": [],
+   "website": "http://www.supreme-ntm.com",
+   "instagram": "joeystar_r_dah_punkfunkhero",
+   "x": "suprementm",
+   "tiktok": null,
+   "youtube": "UCPNcfToc5LbsFDOjOyHNEWg",
+   "spotify": "4ko6Ysxtvx9EY9GEFslrIz"
+  },
+  "oxmo-puccino": {
+   "qid": "Q165789",
+   "kind": "person",
+   "desc": "rappeur et acteur malien naturalisé français",
+   "wikipedia": "Oxmo Puccino",
+   "birthName": "Abdoulaye Plea Diarra",
+   "born": {
+    "t": "1974-08-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Ségou",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.oxmo.net",
+   "instagram": null,
+   "x": "oxmopuccino",
+   "tiktok": null,
+   "youtube": "UCXMsmrUmeJBdtKEDREREv-w",
+   "spotify": "44bvfFf9VeGwVjK0QDqQ7O"
+  },
+  "disiz": {
+   "qid": "Q1228700",
+   "kind": "person",
+   "desc": "rappeur, chanteur et acteur français",
+   "wikipedia": "Disiz",
+   "birthName": "Sérigne M'Baye Gueye",
+   "born": {
+    "t": "1978-03-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Amiens",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1999-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Universal Music France"
+   ],
+   "genres": [
+    "hip-hop",
+    "hip-hop français",
+    "pop rock",
+    "électro"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "disizfr",
+   "x": "Disizfr",
+   "tiktok": null,
+   "youtube": "UCylVomQnFRQl_gOlXFNPf8g",
+   "spotify": "7rz6ZZErn5YFDteXKhyf3g"
+  },
+  "hatik": {
+   "qid": "Q92435080",
+   "kind": "person",
+   "desc": "rappeur, chanteur et acteur français",
+   "wikipedia": "Hatik",
+   "birthName": null,
+   "born": {
+    "t": "1992-11-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Chevreuse",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "https://www.hatik.store/",
+   "instagram": "hatikyo",
+   "x": "hatikmusic",
+   "tiktok": "hatikyo_off",
+   "youtube": "UC2qYnTW-cuVAqghnekPU6Jg",
+   "spotify": "05hirnMeVIzCrcUxbrysZU"
+  },
+  "bosh": {
+   "qid": "Q96373827",
+   "kind": "person",
+   "desc": "rappeur et acteur français",
+   "wikipedia": "Bosh",
+   "birthName": null,
+   "born": {
+    "t": "1992-05-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Plaisir",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": "6Mm2g25BTeJ6BICPFWGkPg"
+  },
+  "timal": {
+   "qid": "Q56310938",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Timal (rappeur)",
+   "birthName": "Ruben Louis",
+   "born": {
+    "t": "1997-07-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Denis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2016-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Elektra Records"
+   ],
+   "genres": [
+    "hip-hop français",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "timalofficial",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UC92iUJujo2Z1gSzs8aJ7cnA",
+   "spotify": "2ptKt4yP4mYRZmvi09JYyi"
+  },
+  "kalash-criminel": {
+   "qid": "Q48308125",
+   "kind": "person",
+   "desc": "rappeur et parolier congolais actif en France",
+   "wikipedia": "Kalash Criminel",
+   "birthName": null,
+   "born": {
+    "t": "1995-02-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "République démocratique du Congo"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "kalashcriminel_officiel",
+   "x": "kalashcriminel",
+   "tiktok": null,
+   "youtube": "UCau23dDC0VAVS5lVgE5fU8g",
+   "spotify": "6ytOHdKh4xt4YvF7tz8Zcv"
+  },
+  "gambi": {
+   "qid": "Q71708523",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine algéro-camerounaise",
+   "wikipedia": "Gambi",
+   "birthName": null,
+   "born": {
+    "t": "1998-01-12",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Fontenay-sous-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2018-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Warner Music France"
+   ],
+   "genres": [
+    "hip-hop français",
+    "hip-hop",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "gambi",
+   "x": "gambinojetski",
+   "tiktok": "gambi",
+   "youtube": "UCicqCO-7o9d6D2888BJWZ8Q",
+   "spotify": "1lB3I3SI30v2ZOpR4XQqzJ"
+  },
+  "naza": {
+   "qid": "Q50364849",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Naza (rappeur)",
+   "birthName": "Jean-Désiré Dimitri Sosso Dzabatou",
+   "born": {
+    "t": "1991-11-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Amiens",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "Afro Trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "nazaofficiel",
+   "x": null,
+   "tiktok": "nazaofficiel",
+   "youtube": "UC-omFoT0Qf48y7IpEZo-OYQ",
+   "spotify": "7xNYY1Zkb1vks5m9ATlJok"
+  },
+  "dosseh": {
+   "qid": "Q3037333",
+   "kind": "person",
+   "desc": "rappeur franco-camerounais",
+   "wikipedia": "Dosseh",
+   "birthName": null,
+   "born": {
+    "t": "1986-01-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Orléans",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2004-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Cameroun"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "dossehofficiel",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UC8_g13iYdxf4X3erU5IjxkA",
+   "spotify": "3b5bg1k6N9u31OtzSfK2dP"
+  },
+  "kekra": {
+   "qid": "Q85853676",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Kekra",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Courbevoie",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": "20pbz4TbpkBUr5JwYfGgPS"
+  },
+  "alpha-wann": {
+   "qid": "Q65147968",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Alpha Wann",
+   "birthName": null,
+   "born": {
+    "t": "1989-07-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "14e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "1995"
+   ],
+   "website": null,
+   "instagram": "alphawann",
+   "x": "alphonsothedon",
+   "tiktok": null,
+   "youtube": "UCczJMmccv1lIhMVkZ1FBCSQ",
+   "spotify": "7yeFMUrYTY5cAZx0GKXnti"
+  },
+  "nemir": {
+   "qid": "Q16667367",
+   "kind": "person",
+   "desc": "chanteur et rappeur français",
+   "wikipedia": "Némir (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1984-06-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Perpignan",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "RnB contemporain",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "nemirnems",
+   "x": "NEMIRNEMS",
+   "tiktok": null,
+   "youtube": "UC9MTywsulUCs-HtzNm72OMQ",
+   "spotify": "5f6nz3iqzrfiUfKOIKvLvd"
+  },
+  "yvnnis": {
+   "qid": "Q131390221",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Yvnnis",
+   "birthName": "Yannis Oladélé Arthur Odjo",
+   "born": {
+    "t": "2002-03-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Nogent-sur-Marne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null
+  },
+  "zamdane": {
+   "qid": "Q111541337",
+   "kind": "person",
+   "desc": "rappeur marocain d'expression française",
+   "wikipedia": "Zamdane",
+   "birthName": null,
+   "born": {
+    "t": "1997-01-01",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Marrakech",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCgfzWWgS4b4h9I_EBHcvcvQ",
+   "spotify": "5CtPAGoxpJ4yLJLx6CSrO8"
+  },
+  "sadek": {
+   "qid": "Q20745261",
+   "kind": "person",
+   "desc": "trader et ancien rappeur français d'origine russo-tunisienne",
+   "wikipedia": "Sadek (rappeur)",
+   "birthName": "Sadek Bourghuiba",
+   "born": {
+    "t": "1991-05-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Neuilly-Plaisance",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.sadek-lesite.com/",
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCI0fO--ObkF3KuRj7vvXazw",
+   "spotify": "63MCBZRiUdnqRsAOJwijiB"
+  },
+  "keblack": {
+   "qid": "Q50918288",
+   "kind": "person",
+   "desc": "chanteur franco-congolais",
+   "wikipedia": "KeBlack",
+   "birthName": "Cédric Mateta-Nkomi",
+   "born": {
+    "t": "1992-01-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Creil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo",
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "keblackofficiel",
+   "x": null,
+   "tiktok": "keblackofficiel",
+   "youtube": "UCmgShzHBNV_7cwiccdTCzig",
+   "spotify": "7x3eTVPlBiPjXHn3qotY86"
+  },
+  "franglish": {
+   "qid": "Q60833361",
+   "kind": "person",
+   "desc": "chanteur de RnB, danseur et rappeur français",
+   "wikipedia": "Franglish",
+   "birthName": "Gedeon El-ross Mundele Ngolo Nzinga Nzala",
+   "born": {
+    "t": "1994-08-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "19e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "franglish",
+   "x": null,
+   "tiktok": "franglishoff",
+   "youtube": "UCnwfc0O-LGEg8y9bEQTaSgQ",
+   "spotify": "4uJNQGa3L2frXDxwgouTIw"
+  },
+  "jok-air": {
+   "qid": "Q63148061",
+   "kind": "person",
+   "desc": "chanteur rappeur français d'origine ivoirienne",
+   "wikipedia": "Jok'Air",
+   "birthName": "Melvin Félix Aka",
+   "born": {
+    "t": "1991-09-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "18e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "rap emo",
+    "dirty rap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [
+    "MZ"
+   ],
+   "website": null,
+   "instagram": "bigdaddyjok",
+   "x": "JokMzMusic",
+   "tiktok": null,
+   "youtube": "UCEnTjQO2S-Vpc_OBH8hRw-Q",
+   "spotify": "2kIs76sEGiulKeqetZq6ua"
+  },
+  "vegedream": {
+   "qid": "Q58959472",
+   "kind": "person",
+   "desc": "chanteur, auteur-compositeur et interprète français d'origine ivoirienne",
+   "wikipedia": "Vegedream",
+   "birthName": "Satchela Evrard Djedje",
+   "born": {
+    "t": "1992-08-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Orléans",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "RnB contemporain",
+    "urban"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://vegedream.fr/",
+   "instagram": "vegedream",
+   "x": "vegedreamgagnoa",
+   "tiktok": null,
+   "youtube": "UC83XkjzdJ6Wvcx1g10atdQQ",
+   "spotify": "4eYnorQRhVHT2KBl2UyHHd"
+  },
+  "seth-gueko": {
+   "qid": "Q284520",
+   "kind": "person",
+   "desc": "rappeur et acteur français d'origine italo-russe",
+   "wikipedia": "Seth Gueko",
+   "birthName": "Nicolas Salvadori",
+   "born": {
+    "t": "1980-10-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Ouen-l'Aumône",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1998-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "rap hardcore",
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": "http://www.sethgueko.net/",
+   "instagram": null,
+   "x": "sethgueko",
+   "tiktok": null,
+   "youtube": "UCi8NwgKNP8qpp8n4DUTJvpg",
+   "spotify": "5SZayIKDZvxXaJrxLfnIRN"
+  },
+  "jazzy-bazz": {
+   "qid": "Q24578985",
+   "kind": "person",
+   "desc": "chanteur français",
+   "wikipedia": "Jazzy Bazz",
+   "birthName": null,
+   "born": {
+    "t": "1989-04-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "jazzy_bazz",
+   "x": "JazzyBazz",
+   "tiktok": null,
+   "youtube": "UCSnGU_RsjZkKRldUmxNugvw",
+   "spotify": "0cMsSWXCY2Wag16luxN6fL"
+  },
+  "luv-resval": {
+   "qid": "Q111747448",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Luv Resval",
+   "birthName": null,
+   "born": {
+    "t": "1997-01-06",
+    "precision": 11
+   },
+   "died": {
+    "t": "2022-10-21",
+    "precision": 11
+   },
+   "birthPlace": "Cambrai",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "rap",
+    "trap",
+    "drill"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "luvresval",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCPj63YTEirrOXgCp5xiBYJQ",
+   "spotify": "5l8WyvJ50fdSghK2ySNq1y"
+  },
+  "tayc": {
+   "qid": "Q97178211",
+   "kind": "person",
+   "desc": "auteur-compositeur-interprète français",
+   "wikipedia": "Tayc",
+   "birthName": "Julien Bouadjie",
+   "born": {
+    "t": "1996-05-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "4e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Play Two"
+   ],
+   "genres": [
+    "afrobeats",
+    "RnB contemporain français",
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "tayc",
+   "x": "TaycOfficiel",
+   "tiktok": "tayctok",
+   "youtube": "UCsIri75NOR8eQs8DhmAmyUw",
+   "spotify": "7gU9VyFRN3JWPJ5oHOil60"
+  },
+  "mmz": {
+   "qid": "Q30518444",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "MMZ (groupe de rap)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": "Les Tarterêts",
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "cloud rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "mmzmusic",
+   "x": "MmzMusic",
+   "tiktok": null,
+   "youtube": "UCoFO4lM-QEUlMoyDcgz6fnA",
+   "spotify": "20amiDsCI5EwB6xy37h44k"
+  },
+  "sofiane": {
+   "qid": "Q28837265",
+   "kind": "person",
+   "desc": "rappeur, acteur et producteur musical français",
+   "wikipedia": "Sofiane Zermani",
+   "birthName": null,
+   "born": {
+    "t": "1986-07-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Denis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2004-00-00",
+    "precision": 8
+   },
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "fiansolevrai",
+   "x": "Fianso",
+   "tiktok": "fiansolevrai_",
+   "youtube": "UCqZsLxSCpQ2g-0CAT-cxuqg",
+   "spotify": "6qFt3TjvxMt77YGsktWG8Z"
+  },
+  "heuss-lenfoire": {
+   "qid": "Q57240437",
+   "kind": "person",
+   "desc": "rappeur et acteur français",
+   "wikipedia": "Heuss l'Enfoiré",
+   "birthName": "Karim Djeriou",
+   "born": {
+    "t": "1992-08-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villeneuve-la-Garenne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "trap",
+    "musique de danse",
+    "house"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": "heuss_lenfoire",
+   "x": null,
+   "tiktok": null,
+   "youtube": "UCt9esifQXWLjtEDZpTpOUcg",
+   "spotify": "3YwqjMyrRfuixi2pbgTGCE"
+  },
+  "didine": {
+   "qid": "Q120970868",
+   "kind": "person",
+   "desc": "chanteur algérien",
+   "wikipedia": "Didine Canon 16",
+   "birthName": "Khireddine Yousf",
+   "born": {
+    "t": "1993-01-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Staoueli",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null
+  },
+  "dizzy-dros": {
+   "qid": "Q16146620",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1989-07-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": "dizzydros",
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null
+  }
+ }
+}

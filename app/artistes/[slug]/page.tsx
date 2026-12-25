@@ -12,6 +12,9 @@ import GimmickChips from "@/components/GimmickChips";
 import BrandMark from "@/components/BrandMark";
 import { artworkAt } from "@/lib/artworkSize";
 import { gimmicksOf } from "@/lib/gimmicks";
+import { getWiki, bioSentences, frDate, yearOf, cleanGenres, sameAs, WIKI_DATE } from "@/lib/artistWiki";
+import { artistNews } from "@/lib/news";
+import { getBriefs } from "@/lib/briefs";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -19,7 +22,7 @@ import { gimmicksOf } from "@/lib/gimmicks";
  * appel à l'action : jouer au blind test de cet artiste. Contenu unique par page, pensé pour
  * les requêtes « meilleurs sons de X », « top X », « X discographie ».
  */
-export const revalidate = 86400;
+export const revalidate = 21600; // 6 h : l'actu de l'artiste reste fraîche
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -33,8 +36,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = findArtist(slug);
   if (!a) return {};
   const url = `${SITE}/artistes/${a.slug}`;
-  const title = `Top 10 des meilleurs sons de ${a.name} (${YEAR}) — classement, discographie et blind test`;
-  const description = `Les 10 titres les plus écoutés de ${a.name}, sa discographie complète et les artistes proches. Puis teste-toi : le blind test ${a.name}, gratuit, sur DailyRapFrance.`;
+  const w = getWiki(a.slug);
+  const title = `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`;
+  const description = `${a.name}${w?.desc ? `, ${w.desc.replace(/\s*\([^)]*\)/g, "")}` : ""} : sa fiche (âge, origine, vrai nom), son actu récente, ses 10 titres les plus écoutés et tous ses albums. Et le blind test ${a.name}, gratuit.`;
   return {
     title,
     description,
@@ -60,6 +64,46 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const relatedLinked = related.map((r) => ({ ...r, entry: findArtistByName(r.name) }));
   const heroImg = artist?.picture_xl ?? (artist?.picture_medium ? artworkAt(artist.picture_medium, 1000) : artist?.picture_big ?? null);
   const gimmicks = gimmicksOf(a.theme.id);
+
+  // Fiche façon encyclopédie : faits (Wikidata), biographie rédigée ici, actu récente.
+  const wiki = getWiki(a.slug);
+  const news = await artistNews(a.name, 6);
+  const nameKey = a.name.toLowerCase();
+  const briefs = getBriefs(40).filter((b) => `${b.title} ${b.text}`.toLowerCase().includes(nameKey)).slice(0, 3);
+  // Chronologie : les rééditions (« Deluxe », « Réédition »…) ne comptent pas comme un album de plus.
+  const baseTitle = (t: string) => t.replace(/\s*[([].*$/, "").replace(/\s+-\s+(deluxe|r[ée][ée]dition|edition|version).*$/i, "").trim().toLowerCase();
+  const seenAlbums = new Set<string>();
+  const chrono = [...fullAlbums].filter((al) => al.releaseDate).sort((x, y) => x.releaseDate.localeCompare(y.releaseDate))
+    .filter((al) => { const k = baseTitle(al.title); if (seenAlbums.has(k)) return false; seenAlbums.add(k); return true; });
+  const bio = wiki ? bioSentences(a.name, wiki, {
+    fans: artist?.nb_fan, topTrack: tracks[0]?.title ?? null, albums: chrono.length,
+    firstAlbum: chrono[0] ? { title: chrono[0].title, year: chrono[0].releaseDate.slice(0, 4) } : null,
+    lastAlbum: chrono.length ? { title: chrono[chrono.length - 1].title, year: chrono[chrono.length - 1].releaseDate.slice(0, 4) } : null,
+  }) : [];
+  const genres = wiki ? cleanGenres(wiki) : [];
+  const facts: [string, string][] = wiki ? ([
+    ["Nom de naissance", wiki.kind === "person" ? wiki.birthName : null],
+    ["Naissance", wiki.kind === "person" ? [frDate(wiki.born), wiki.birthPlace].filter(Boolean).join(", ") : null],
+    ["Décès", frDate(wiki.died)],
+    ["Formation", wiki.kind === "group" ? [yearOf(wiki.formed), wiki.formedAt].filter(Boolean).join(", ") : null],
+    ["Membres", wiki.members.join(", ")],
+    ["Groupe", wiki.memberOf.join(", ")],
+    ["Pays", wiki.countries.join(", ")],
+    ["Actif depuis", yearOf(wiki.activeFrom) ? String(yearOf(wiki.activeFrom)) : firstYear],
+    ["Genres", genres.join(", ")],
+    ["Labels", wiki.labels.slice(0, 4).join(", ")],
+    ["Albums", chrono.length ? String(chrono.length) : null],
+    ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
+  ] as [string, string | null][]).filter((f): f is [string, string] => !!f[1]) : [];
+  const links = wiki ? ([
+    ["Instagram", wiki.instagram && `https://www.instagram.com/${wiki.instagram}`],
+    ["TikTok", wiki.tiktok && `https://www.tiktok.com/@${wiki.tiktok}`],
+    ["X", wiki.x && `https://x.com/${wiki.x}`],
+    ["YouTube", wiki.youtube && `https://www.youtube.com/channel/${wiki.youtube}`],
+    ["Spotify", wiki.spotify && `https://open.spotify.com/artist/${wiki.spotify}`],
+    ["Site officiel", wiki.website && /^https?:\/\//.test(wiki.website) ? wiki.website : null],
+  ] as [string, string | null][]).filter((l): l is [string, string] => !!l[1]) : [];
+  const ago = (iso: string | null) => { if (!iso) return ""; const d = Math.round((Date.now() - Date.parse(iso)) / 86_400_000); return d <= 0 ? "aujourd'hui" : d === 1 ? "hier" : `il y a ${d} j`; };
   const others = ARTISTS.filter((x) => x.slug !== a.slug);
   const fallbackRelated = others.sort(() => 0.5 - Math.random()).slice(0, 8);
 
@@ -67,11 +111,18 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "MusicGroup",
+        "@type": wiki?.kind === "person" ? ["Person", "MusicGroup"] : "MusicGroup",
         "@id": `${url}#artist`,
         name: a.name,
         url,
-        genre: "Rap français",
+        genre: genres.length ? genres : "Rap français",
+        ...(wiki?.desc ? { description: wiki.desc } : {}),
+        ...(wiki?.kind === "person" && wiki.birthName ? { alternateName: wiki.birthName } : {}),
+        ...(wiki?.kind === "person" && wiki.born && wiki.born.precision >= 11 ? { birthDate: wiki.born.t } : {}),
+        ...(wiki?.kind === "person" && wiki.birthPlace ? { birthPlace: { "@type": "Place", name: wiki.birthPlace } } : {}),
+        ...(wiki?.kind === "person" && wiki.died && wiki.died.precision >= 11 ? { deathDate: wiki.died.t } : {}),
+        ...(wiki?.kind === "group" && yearOf(wiki.formed) ? { foundingDate: String(yearOf(wiki.formed)) } : {}),
+        ...(wiki ? { sameAs: sameAs(wiki) } : {}),
         ...(artist?.picture_big ? { image: artist.picture_big } : {}),
         ...(fullAlbums.length ? { album: fullAlbums.slice(0, 20).map((al) => ({ "@type": "MusicAlbum", name: al.title, ...(al.releaseDate ? { datePublished: al.releaseDate } : {}), ...(al.cover ? { image: al.cover } : {}) })) } : {}),
       },
@@ -90,7 +141,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       {
         "@type": "Article",
         "@id": `${url}#article`,
-        headline: `Top 10 des meilleurs sons de ${a.name} (${YEAR})`,
+        headline: `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`,
         inLanguage: "fr-FR",
         dateModified: new Date().toISOString().slice(0, 10),
         author: { "@id": `${SITE}/#florian` },
@@ -157,6 +208,70 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <a href={`/jouer?mode=solo&theme=classics-${a.slug}`} className="artist-mode">Classiques</a>
         </div>
 
+
+        {/* Sommaire */}
+        <nav aria-label="Sommaire" className="wiki-toc">
+          {bio.length > 0 && <a href="#bio">Biographie</a>}
+          {(news.length > 0 || briefs.length > 0) && <a href="#actu">Actu</a>}
+          <a href="#top-title">Titres</a>
+          {fullAlbums.length > 0 && <a href="#disco-title">Albums</a>}
+          <a href="#rel-title">Artistes proches</a>
+        </nav>
+
+        {/* Biographie + fiche d'identité */}
+        {wiki && bio.length > 0 && (
+          <section id="bio" aria-labelledby="bio-title" className="wiki scroll-mt-24">
+            <h2 id="bio-title" className="wiki-h">Biographie de {a.name}</h2>
+            <div className="wiki-cols">
+              <div className="wiki-text">
+                <p>{bio.slice(0, 3).join(" ")}</p>
+                {bio.length > 3 && <p>{bio.slice(3).join(" ")}</p>}
+                {links.length > 0 && (
+                  <p className="wiki-links">
+                    <span>Suivre {a.name} :</span>
+                    {links.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer nofollow">{l}</a>)}
+                  </p>
+                )}
+              </div>
+              <aside className="wiki-box" aria-label={`Fiche de ${a.name}`}>
+                {heroImg && <img src={heroImg} alt={`Portrait de ${a.name}`} width={320} height={320} loading="lazy" />}
+                <p className="wiki-box-name">{a.name}</p>
+                <dl>
+                  {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              </aside>
+            </div>
+            <p className="wiki-src">
+              Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
+              {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
+              {" "}Une erreur ? <a href="/contact">Écris-nous</a>.
+            </p>
+          </section>
+        )}
+
+        {/* Actu récente */}
+        {(news.length > 0 || briefs.length > 0) && (
+          <section id="actu" aria-labelledby="actu-title" className="wiki scroll-mt-24">
+            <h2 id="actu-title" className="wiki-h">Actu récente de {a.name}</h2>
+            <ul className="wiki-news">
+              {briefs.map((b) => (
+                <li key={b.id}>
+                  <a href={b.url} target="_blank" rel="noopener noreferrer nofollow"><b>{b.title}</b></a>
+                  <p>{b.text}</p>
+                  <small>Source : {b.source} · {ago(b.date)}</small>
+                </li>
+              ))}
+              {news.map((n) => (
+                <li key={n.link}>
+                  <a href={n.link} target="_blank" rel="noopener noreferrer nofollow"><b>{n.title}</b></a>
+                  <small>{n.source} · {ago(n.date)}</small>
+                </li>
+              ))}
+            </ul>
+            <a href="/actu?onglet=actu" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-3">Toute l&apos;actu rap <ArrowRight size={14} /></a>
+          </section>
+        )}
+
         <div className="mt-5"><ArtistTop themeId={a.theme.id} artistName={a.name} /></div>
 
         {gimmicks.length > 0 && (
@@ -194,6 +309,14 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                 </li>
               ))}
             </ul>
+            {chrono.length > 1 && (
+              <details className="wiki-chrono">
+                <summary>Chronologie des albums ({chrono.length})</summary>
+                <ol>
+                  {chrono.map((al) => <li key={al.id}><time dateTime={al.releaseDate}>{al.releaseDate.slice(0, 4)}</time> <span>{al.title}</span></li>)}
+                </ol>
+              </details>
+            )}
             {albums.length > fullAlbums.length && <p className="text-xs text-ink-faint mt-3">+ {albums.length - fullAlbums.length} EP et singles.</p>}
           </section>
         )}

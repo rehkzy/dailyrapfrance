@@ -4350,3 +4350,37 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .pe-cancel { height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: rgba(247,239,230,.8); }
 .pe-cancel:hover { background: rgba(255,255,255,.07); }
 @media (max-width: 959px) { .pe-bar { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+
+/* ───────── Fiche artiste façon encyclopédie ───────── */
+.wiki-toc { display: flex; gap: 8px; overflow-x: auto; margin: 22px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+.wiki-toc::-webkit-scrollbar { display: none; }
+.wiki-toc a { flex: none; height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: rgba(247,239,230,.8); border: 1px solid rgba(255,255,255,.14); }
+.wiki-toc a:hover { color: #fff; border-color: rgba(255,255,255,.35); }
+.wiki { margin-top: 36px; }
+.wiki-h { font-family: var(--font-display, inherit); font-size: 24px; font-weight: 700; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.wiki-cols { display: grid; gap: 20px; }
+@media (min-width: 720px) { .wiki-cols { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; } }
+.wiki-text p { font-size: 16px; line-height: 1.7; color: rgba(247,239,230,.88); max-width: 62ch; }
+.wiki-text p + p { margin-top: 12px; }
+.wiki-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px !important; }
+.wiki-links span { color: rgba(247,239,230,.55); }
+.wiki-links a, .wiki-src a, .wiki-news a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.wiki-box { border: 1px solid rgba(255,255,255,.14); border-radius: 16px; overflow: hidden; background: #0f0809; }
+.wiki-box img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 719px) { .wiki-box img { display: none; } }
+.wiki-box-name { padding: 12px 14px 4px; font-weight: 800; font-size: 16px; text-align: center; }
+.wiki-box dl { padding: 4px 14px 12px; }
+.wiki-box dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 13px; line-height: 1.4; }
+.wiki-box dt { color: rgba(247,239,230,.55); }
+.wiki-box dd { font-weight: 600; overflow-wrap: anywhere; }
+.wiki-src { margin-top: 14px; font-size: 12px; line-height: 1.6; color: rgba(247,239,230,.5); }
+.wiki-news { display: grid; }
+.wiki-news li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.wiki-news b { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.wiki-news p { font-size: 14px; color: rgba(247,239,230,.75); margin-top: 4px; }
+.wiki-news small { display: block; margin-top: 4px; font-size: 12px; color: rgba(247,239,230,.5); }
+.wiki-chrono { margin-top: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; }
+.wiki-chrono summary { cursor: pointer; padding: 14px 16px; font-size: 14px; font-weight: 700; }
+.wiki-chrono ol { padding: 0 16px 12px; }
+.wiki-chrono li { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 7px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 14px; }
+.wiki-chrono time { color: rgba(247,239,230,.55); font-variant-numeric: tabular-nums; }

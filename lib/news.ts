@@ -163,3 +163,22 @@ export async function getNews(limit = 30): Promise<NewsItem[]> {
   }
   return withPhotos(out);
 }
+
+/** Les derniers titres de presse qui citent un artiste (30 jours), pour sa fiche. */
+export async function artistNews(name: string, limit = 6): Promise<NewsItem[]> {
+  const key = plain(name);
+  if (!key) return [];
+  const items = await readFeed({ name: "Presse", url: `https://news.google.com/rss/search?q=${encodeURIComponent(`"${name}" (rap OR rappeur OR album OR concert OR clip) when:30d`)}&hl=fr&gl=FR&ceid=FR:fr` });
+  const kept: Set<string>[] = [];
+  const out: NewsItem[] = [];
+  for (const i of items.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))) {
+    const t = ` ${plain(i.title)} `;
+    if (!t.includes(` ${key} `) || /billet|billetterie|reservation|places? disponibles|horoscope/.test(t)) continue;
+    const words = new Set(t.trim().split(" ").filter((w) => w.length > 3 && !key.split(" ").includes(w)));
+    if (kept.some((k) => { let n = 0; for (const w of words) if (k.has(w)) n++; return n >= Math.max(2, Math.ceil(Math.min(words.size, k.size) * 0.5)); })) continue;
+    kept.push(words);
+    out.push({ ...i, source: i.source.replace(/\s*[_|]\s.*$/, "").trim() || "Presse" });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
