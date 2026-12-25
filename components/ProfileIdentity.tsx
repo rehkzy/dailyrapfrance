@@ -89,9 +89,8 @@ export default function ProfileIdentity({ profile, isMe, counters, crown, showca
           <ul className="pf-socials" aria-label={`Réseaux de ${name}`}>
             {links.map((l) => (
               <li key={l.id}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer nofollow ugc" data-net={l.id} aria-label={`${l.label} : ${l.handle}`}>
-                  <Icon icon={l.icon} width={16} height={16} aria-hidden />
-                  <span>{l.handle}</span>
+                <a href={l.href} target="_blank" rel="noopener noreferrer nofollow ugc" data-net={l.id} aria-label={`${l.label} : ${l.handle}`} title={`${l.label} · ${l.handle}`}>
+                  <Icon icon={l.icon} width={18} height={18} aria-hidden />
                 </a>
               </li>
             ))}
@@ -111,8 +110,8 @@ export default function ProfileIdentity({ profile, isMe, counters, crown, showca
           </div>
         ) : (
           <div className="pf-actions pf-actions-other">
-            <a href={`/messages/${profile.username ?? profile.id}`} className="sticker h-11 text-[13px] whitespace-nowrap !px-4"><MessageCircle size={15} /> Message</a>
-            <AddFriendButton targetId={profile.id} />
+            <a href={`/messages/${profile.username ?? profile.id}`} className="tap-press inline-flex items-center gap-1.5 h-9 text-sm px-4 rounded-full bg-gold hover:bg-glow text-white font-semibold"><MessageCircle size={14} /> Message</a>
+            <span className="pf-friend"><AddFriendButton targetId={profile.id} /></span>
             <FriendPlayButtons friendName={name} />
           </div>
         )}

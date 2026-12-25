@@ -7,6 +7,8 @@ import { notFound } from "next/navigation";
 import { Play, Flame, Sparkles, ChevronRight, Swords, Trophy } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { createClient } from "@/lib/supabase/server";
+import Fold from "@/components/Fold";
+import OpenOnHash from "@/components/OpenOnHash";
 import ProfileIdentity, { type IdentityProfile } from "@/components/ProfileIdentity";
 import ReferralCard from "@/components/ReferralCard";
 import GameTabBar from "@/components/GameTabBar";
@@ -118,12 +120,28 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
           </span>
           <Play size={18} className="shrink-0" fill="currentColor" />
         </a>
-        {isMe && board && board.rows.length > 1 && (
+        <a href={isMe ? "/blindtest/classement" : "/blindtest/defi"} className="action-row mb-4">
+          <span className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-gold/15 text-gold"><Trophy size={20} /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">{isMe ? "Classement général" : "Classement du défi"}</span>
+            <span className="block text-xs text-ink-faint">{isMe ? `Ton record : ${bestScore} pts — où tu te places.` : `Compare-toi à ${name} cette semaine.`}</span>
+          </span>
+          <ChevronRight size={16} className="text-ink-faint shrink-0" />
+        </a>
+        {gamesPlayed === 0 && (
+          <div className="ticket p-6 text-center mb-4">
+            <p className="font-display text-xl font-bold mb-1">{isMe ? "Aucune partie enregistrée." : `${name} n'a pas encore de score.`}</p>
+            <p className="text-sm text-ink-muted mb-4">{isMe ? "Une partie solo connectée suffit pour apparaître ici et dans le classement." : "Défie-le sur le défi de la semaine pour lancer les hostilités."}</p>
+            <a href={isMe ? "/jouer?mode=solo" : dailyHref} className="sticker h-12 px-6"><Play size={16} fill="currentColor" /> {isMe ? "Jouer une partie" : "Jouer le défi"}</a>
+          </div>
+        )}
+
+        {/* Le détail, replié : on déplie ce qu'on veut voir */}
+        <div className="ticket pf-folds mb-4">
+          <OpenOnHash />
+          {isMe && board && board.rows.length > 1 && (
+          <Fold title="Chez tes potes" hint={board.myRank ? `Tu es ${board.myRank}${board.myRank === 1 ? "er" : "e"}` : "Défi de la semaine"}>
           <section className="ticket mb-4" aria-label="Classement entre amis">
-            <div className="px-5 pt-4 pb-2 flex items-baseline justify-between">
-              <p className="font-display text-base font-bold inline-flex items-center gap-1.5"><Swords size={15} className="text-gold" /> Chez tes potes</p>
-              <span className="text-[11px] text-ink-faint">Défi de la semaine</span>
-            </div>
             <ol className="divide-y divide-white/6">
               {board.rows.slice(0, 5).map((r, i) => (
                 <li key={r.id} className={`flex items-center gap-3 px-5 py-2.5 ${r.me ? "bg-gold/8" : ""}`}>
@@ -138,23 +156,17 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               {board.myRank === 1 ? "Tu es devant. Ils vont vouloir leur revanche." : board.above ? `${board.above.name} est devant toi de ${board.above.best - (board.rows.find((r) => r.me)?.best ?? 0)} pts.` : "Joue le défi pour entrer dans le classement."}
             </p>
           </section>
-        )}
-        {isMe && <div className="mb-5"><HubLinks title="Mon espace" links={SPACE_LINKS} /></div>}
-        <a href={isMe ? "/blindtest/classement" : "/blindtest/defi"} className="action-row mb-4">
-          <span className="w-11 h-11 rounded-xl grid place-items-center shrink-0 bg-gold/15 text-gold"><Trophy size={20} /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold">{isMe ? "Classement général" : "Classement du défi"}</span>
-            <span className="block text-xs text-ink-faint">{isMe ? `Ton record : ${bestScore} pts — où tu te places.` : `Compare-toi à ${name} cette semaine.`}</span>
-          </span>
-          <ChevronRight size={16} className="text-ink-faint shrink-0" />
-        </a>
+          </Fold>
+          )}
+          {isMe && <Fold title="Mon espace" hint="Raccourcis"><div className="p-5 pt-1"><HubLinks links={SPACE_LINKS} /></div></Fold>}
 
 
         {/* Fan de… : les badges d'artiste, le vrai sujet de fierté */}
-        {fanBadges.length > 0 && (
+          {fanBadges.length > 0 && (
+          <Fold title={isMe ? "Tes artistes" : "Ses artistes"} hint={`${fanBadges.filter((b) => b.unlocked).length} badge${fanBadges.filter((b) => b.unlocked).length > 1 ? "s" : ""}`}>
           <div className="ticket p-5 mb-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="stage-kicker">{isMe ? "Tes artistes" : "Ses artistes"}</p>
+              <span className="text-xs text-ink-faint">Badges de fan</span>
               <HelpTip title="Comment on devient fan d'un artiste ?" label="Comment on devient fan ?">
                 <ul>
                   <li><span>🎤</span><span><b>Fan</b> — 3 parties sur son blind test</span></li>
@@ -175,15 +187,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               ))}
             </div>
           </div>
-        )}
+          </Fold>
+          )}
 
         {/* Succès débloqués + les 2 prochains (à portée) */}
-        {(unlockedGame.length > 0 || isMe) && (
+          {(unlockedGame.length > 0 || isMe) && (
+          <Fold title="Succès" hint={`${unlockedGame.length} / ${badges.game.length}`}>
           <div className="ticket p-5 mb-4">
-            <div className="flex items-baseline justify-between mb-3">
-              <p className="stage-kicker">Succès</p>
-              <span className="text-[11px] text-ink-faint">{unlockedGame.length} / {badges.game.length}</span>
-            </div>
             <div className="flex flex-wrap gap-2">
               {unlockedGame.map((b) => <span key={b.id} title={b.desc} className="inline-flex items-center gap-1.5 rounded-full bg-white/8 border border-white/10 px-3 py-1.5 text-xs font-semibold">{b.emoji} {b.label}</span>)}
               {unlockedGame.length === 0 && <span className="text-sm text-ink-faint">Aucun pour l&apos;instant.</span>}
@@ -203,20 +213,14 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               </div>
             )}
           </div>
-        )}
+          </Fold>
+          )}
 
-        {gamesPlayed === 0 && (
-          <div className="ticket p-6 text-center mb-4">
-            <p className="font-display text-xl font-bold mb-1">{isMe ? "Aucune partie enregistrée." : `${name} n'a pas encore de score.`}</p>
-            <p className="text-sm text-ink-muted mb-4">{isMe ? "Une partie solo connectée suffit pour apparaître ici et dans le classement." : "Défie-le sur le défi de la semaine pour lancer les hostilités."}</p>
-            <a href={isMe ? "/jouer?mode=solo" : dailyHref} className="sticker h-12 px-6"><Play size={16} fill="currentColor" /> {isMe ? "Jouer une partie" : "Jouer le défi"}</a>
-          </div>
-        )}
 
         {/* Points forts */}
-        {skills.length > 0 && (
+          {skills.length > 0 && (
+          <Fold title={isMe ? "Tes points forts" : "Ses points forts"} hint={themeLabel(skills[0].theme)}>
           <div className="ticket p-5 mb-4">
-            <p className="stage-kicker mb-3">{isMe ? "Tes points forts" : "Ses points forts"}</p>
             <div className="space-y-3">
               {skills.slice(0, 4).map((s) => (
                 <a key={s.theme} href={`/jouer?mode=solo&theme=${encodeURIComponent(s.theme.includes(":") ? s.theme.split(":")[1] : s.theme)}`} className="block">
@@ -229,13 +233,15 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               ))}
             </div>
           </div>
-        )}
+          </Fold>
+          )}
 
         {/* 4. Ses blind tests */}
-        {(visibleCustoms.length > 0 || isMe) && (
+          {(visibleCustoms.length > 0 || isMe) && (
+          <Fold title={isMe ? "Mes blind tests" : "Ses blind tests"} hint={String(visibleCustoms.length)}>
           <div className="ticket mb-4">
             <div className="p-5 flex items-center justify-between gap-3">
-              <p className="stage-kicker">{isMe ? "Mes blind tests" : "Ses blind tests"}</p>
+              <span className="text-xs text-ink-faint">{visibleCustoms.length > 0 ? "Créés par " + (isMe ? "toi" : name) : ""}</span>
               {isMe && <a href="/creer" className="text-xs font-semibold text-glow inline-flex items-center gap-1"><Sparkles size={12} /> Créer <ChevronRight size={12} /></a>}
             </div>
             {visibleCustoms.length === 0 ? (
@@ -257,12 +263,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               </ul>
             )}
           </div>
-        )}
+          </Fold>
+          )}
 
         {/* Dernières parties */}
-        {scores.length > 0 && (
+          {scores.length > 0 && (
+          <Fold title="Dernières parties" hint={`${Math.min(8, scores.length)} dernière${scores.length > 1 ? "s" : ""}`}>
           <div className="ticket mb-4">
-            <p className="stage-kicker p-5 pb-3">Dernières parties</p>
             <ul className="divide-y divide-white/6">
               {scores.slice(0, 8).map((s, i) => (
                 <li key={i} className="flex items-center gap-3 px-5 py-2.5">
@@ -275,11 +282,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               ))}
             </ul>
           </div>
-        )}
+          </Fold>
+          )}
 
         {/* 5. Pour soi : parrainage */}
-        {isMe && profile.username && <div id="partager" className="mt-2 scroll-mt-24"><ShareProfileCard username={profile.username} /></div>}
-        {isMe && <div className="mt-4"><ReferralCard compact /></div>}
+          {isMe && profile.username && <Fold id="partager" title="Partager mon profil" hint="Lien et carte"><div className="p-5 pt-1"><ShareProfileCard username={profile.username} /></div></Fold>}
+          {isMe && <Fold title="Parrainage" hint="Invite tes potes"><div className="p-5 pt-1"><ReferralCard compact /></div></Fold>}
+        </div>
         {!isMe && viewer && (
           <a href={dailyHref} className="sticker w-full h-14 mt-2"><Swords size={18} /> Défier {name} sur le défi</a>
         )}

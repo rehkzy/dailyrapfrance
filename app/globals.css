@@ -4218,3 +4218,28 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ps-net svg { flex: none; opacity: .8; }
 .ps-net input { flex: 1; min-width: 0; height: 46px; background: transparent; border: 0; outline: 0; color: #f7efe6; font-size: 15px; }
 .ps-net input::placeholder { color: rgba(247,239,230,.38); }
+
+/* Profil sobre : réseaux en pastilles, son du moment sur une ligne, rubriques repliées */
+.pf-socials a { width: 40px; min-height: 40px; padding: 0; justify-content: center; }
+.pf-track { padding: 0; border: 0; background: none; font-weight: 500; color: rgba(247,239,230,.86); }
+.pf-artists > a, .pf-artists > span:not(.pf-artists-k) { background: none; }
+.pf-friend:empty { display: none; }
+.pf-folds { overflow: hidden; }
+.pf-folds:empty { display: none; }
+.pf-fold + .pf-fold { border-top: 1px solid rgba(255,255,255,.08); }
+.pf-fold > summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.pf-fold > summary::-webkit-details-marker { display: none; }
+.pf-fold > summary:hover { background: rgba(255,255,255,.03); }
+.pf-fold > summary:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: -2px; }
+.pf-fold-title { font-size: 15px; font-weight: 700; }
+.pf-fold-hint { margin-left: auto; min-width: 0; font-size: 13px; color: rgba(247,239,230,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-fold-chev { flex: none; color: rgba(247,239,230,.5); transition: transform .2s ease; }
+.pf-fold-title + .pf-fold-chev { margin-left: auto; }
+.pf-fold[open] > summary .pf-fold-chev { transform: rotate(180deg); }
+.pf-fold[open] > summary .pf-fold-hint { visibility: hidden; }
+.pf-fold-body { animation: pf-fold-in .18s ease; }
+.pf-fold-body .ticket { border: 0; background: none; border-radius: 0; margin: 0; }
+.pf-fold-body > .p-5 { padding-top: 4px; }
+@keyframes pf-fold-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pf-fold-body { animation: none; } .pf-fold-chev { transition: none; } }
+.pf-fold-title { white-space: nowrap; flex: none; }
