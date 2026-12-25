@@ -84,3 +84,19 @@
 .h3-joinlink { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-3); transition: color .2s; }
 .h3-joinlink b { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(240, 0, 28, .7); text-underline-offset: 3px; }
 .h3-joinlink:hover, .h3-joinlink:hover b { color: var(--ink); }
+
+/* Défi de la semaine et partie libre : des bandes éditoriales, sans cadre (même écriture que le haut de page) */
+.h3-band { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-top: 56px; padding-top: 56px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.h3-band-rev { grid-template-columns: 0.9fr 1.1fr; }
+.h3-band-k { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink-2); margin-bottom: 18px; }
+.h3-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px rgba(240, 0, 28, 0.8); }
+.h3-dot-off { background: rgba(255, 255, 255, 0.5); box-shadow: none; }
+.h3-band-state { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink-2); background: rgba(255, 255, 255, 0.07); }
+.h3-band-title { font-size: clamp(2.2rem, 9vw, 3rem); text-wrap: balance; }
+.h3-d .h3-band-title { font-size: clamp(2.8rem, 3.8vw, 3.8rem); }
+.h3-band-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.h3-band-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.h3-band-link:hover { color: var(--ink); }
+.h3-fan-s { --w: 230px; --step: 100px; height: 340px; }
+.h3-m .h3-band-txt { padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.h3-m .h3-band-cta .sticker { width: 100%; }

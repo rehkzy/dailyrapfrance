@@ -14,7 +14,7 @@ import StreakStrip from "@/components/StreakStrip";
  * jouer. Le thème est imposé et identique pour tout le monde, il change chaque lundi à minuit
  * (Paris) ; le classement du défi est la raison de rejouer dans la semaine.
  */
-export default function DailyCard({ variant = "hero" }: { variant?: "hero" | "compact" }) {
+export default function DailyCard({ variant = "hero" }: { variant?: "hero" | "compact" | "band" }) {
   const theme = useMemo(() => getDailyTheme(), []);
   const [left, setLeft] = useState<number | null>(null);
   const [done, setDone] = useState(false);
@@ -69,6 +69,28 @@ export default function DailyCard({ variant = "hero" }: { variant?: "hero" | "co
   }
 
   const subject = theme.label.replace(/^Blind Test /i, "");
+
+  // « band » : la version de l'accueil — pas de carte, juste la typo de la marque, comme le haut de page.
+  if (variant === "band") {
+    const m = subject.match(/^(.*?\s(?:de|du|des|d'))\s*(.+)$/i);
+    return (
+      <section className="h3-band-txt" aria-labelledby="daily-title">
+        <p className="h3-band-k"><span className="h3-dot" aria-hidden="true" /> Défi de la semaine #{number}<span className="h3-band-state">{done ? <><Check size={12} strokeWidth={3} /> Joué</> : "Jusqu'à dimanche"}</span></p>
+        <h2 id="daily-title" className="h3-title h3-band-title">{m ? <>{m[1]} <em>{m[2]}</em></> : subject}</h2>
+        <p className="h3-sub max-w-md">
+          {theme.id.startsWith("artist-") ? `Que des sons ${/^[aeiouyéèêhAEIOUYÉ]/.test(subject) ? "d'" : "de "}${subject}.` : `${theme.text}.`} 10 extraits, le même thème pour tout le monde. Ton meilleur score compte au classement.
+        </p>
+        <div className="h3-band-cta">
+          <a href={href} className="sticker h-14 px-8 text-base"><Play size={18} fill="currentColor" /> {done ? "Rejouer le défi" : "Jouer le défi"}</a>
+          <button type="button" onClick={invite} className="sticker sticker-ghost h-14 px-6 text-sm"><Share2 size={16} /> Défier un pote</button>
+          <a href="/blindtest/defi" className="h3-band-link"><Trophy size={15} /> Classement</a>
+        </div>
+        {streak > 0 && <div className="mt-6"><StreakStrip /></div>}
+        {toast && <div className="toast" role="status">{toast}</div>}
+      </section>
+    );
+  }
+
   return (
     <section className="daily-card p-6 sm:p-8" aria-labelledby="daily-title">
       <BrandMark className="mark-watermark text-white" size="58%" />

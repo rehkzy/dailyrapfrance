@@ -54,10 +54,10 @@ function ModeGrid({ className = "" }: { className?: string }) {
   );
 }
 
-function CoverFan({ className = "", limit = COVERS.length }: { className?: string; limit?: number }) {
+function CoverFan({ className = "", limit = COVERS.length, from = 0 }: { className?: string; limit?: number; from?: number }) {
   return (
     <div className={`h3-fan ${className}`} aria-label="Blind tests des playlists DailyRapFrance">
-      {COVERS.slice(0, limit).map((c, i) => (
+      {COVERS.slice(from, from + limit).map((c, i) => (
         <a key={c.id} href={playHref(c.id)} title={`Blind test ${c.alt}`} aria-label={`Lancer le blind test ${c.alt}`} style={{ "--i": i } as React.CSSProperties}>
           <img src={c.src} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
         </a>
@@ -87,7 +87,7 @@ export default function HomeHero() {
         <div className="px-5 pt-1">
           <p className="h3-kicker">Comment tu joues ?</p>
           <ModeGrid />
-          <div className="mt-5"><DailyCard /></div>
+          <div className="mt-8 pb-2"><DailyCard variant="band" /></div>
         </div>
       </section>
 
@@ -120,20 +120,22 @@ export default function HomeHero() {
 
           <ModeGrid className="h3-modes-d mt-14" />
 
-          <div className="grid gap-4 grid-cols-[1.15fr_1fr] items-stretch mt-10">
-            <DailyCard />
-            <div className="free-card p-8 flex flex-col">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-ink-muted mb-5">
-                <span className="w-2 h-2 rounded-full bg-white/60" aria-hidden="true" />
-                Partie libre
-              </span>
-              <h2 className="poster-title text-4xl xl:text-5xl max-w-md">Je choisis mon mode et mon thème.</h2>
-              <p className="mt-3 text-base text-ink-muted max-w-md">Artistes, époques, styles, régions, tes playlists : tu règles, tu lances.</p>
-              <div className="mt-auto pt-6 flex items-center gap-3">
-                <a href="/jouer" className="sticker h-14 px-7 text-base"><Play size={18} fill="currentColor" /> Lancer une partie</a>
-                <a href="/blindtest" className="inline-flex items-center gap-1 text-sm font-semibold text-ink-muted hover:text-ink">Tous les thèmes <ChevronRight size={16} /></a>
+          {/* Le défi et la partie libre : même écriture que le haut de page — la typo, les covers, pas de cadre */}
+          <div className="h3-band">
+            <DailyCard variant="band" />
+            <div className="h3-stage"><CoverFan className="h3-fan-d h3-fan-s" from={3} limit={3} /></div>
+          </div>
+          <div className="h3-band h3-band-rev">
+            <div className="h3-stage"><CoverFan className="h3-fan-d h3-fan-s" from={6} limit={3} /></div>
+            <section className="h3-band-txt" aria-labelledby="free-title">
+              <p className="h3-band-k"><span className="h3-dot h3-dot-off" aria-hidden="true" /> Partie libre</p>
+              <h2 id="free-title" className="h3-title h3-band-title">Ton mode,<br /><em>ton thème.</em></h2>
+              <p className="h3-sub max-w-md">Artistes, époques, styles, régions, tes playlists : tu règles, tu lances.</p>
+              <div className="h3-band-cta">
+                <a href="/jouer" className="sticker h-14 px-8 text-base"><Play size={18} fill="currentColor" /> Lancer une partie</a>
+                <a href="/blindtest" className="h3-band-link">Tous les thèmes <ChevronRight size={16} /></a>
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </section>
