@@ -4538,3 +4538,29 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ap a:focus-visible, .ap button:focus-visible { outline-color: var(--red, #f0001c); }
 .ap .artist-hero-body > p.ap-kicker { color: var(--red, #f0001c); font-size: 11px; margin-top: 0; }
 .ap .artist-hero-body > p.ap-kicker svg { display: inline-block; }
+
+/* ───────── Instagram : rangée de têtes + mur de cartes ───────── */
+.igs { display: flex; gap: 16px; overflow-x: auto; margin: 0 -28px; padding: 4px 28px 6px; scrollbar-width: none; list-style: none; }
+.igs::-webkit-scrollbar { display: none; }
+.igs a { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 76px; font-size: 12px; font-weight: 600; color: rgba(247,239,230,.85); }
+.igs a span:last-child { max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.igs a:hover .ig-ring, .igs a:focus-visible .ig-ring { transform: scale(1.05); }
+.igs a:focus-visible { outline: none; }
+.igs a:focus-visible .ig-ring { box-shadow: 0 0 0 2px #fff; }
+.ig-ring { flex: none; display: block; border-radius: 50%; padding: 2.5px; background: conic-gradient(from 210deg, #f0001c, #ff7a1a, #ffd23f, #f0001c); transition: transform .18s ease; }
+.ig-ring img, .ig-ring i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 2.5px solid #0a0707; background: #1a1113; font-style: normal; font-weight: 800; color: #fff; }
+.igw { display: grid; gap: 20px; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.igw-card { border-radius: 22px; overflow: hidden; background: #150d0f; border: 1px solid rgba(247,239,230,.1); scroll-margin-top: 110px; transition: border-color .2s; }
+.igw-card:target { border-color: var(--red, #f0001c); box-shadow: 0 0 0 1px var(--red, #f0001c); }
+.igw-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; }
+.igw-name { display: block; font-family: var(--font-display, inherit); font-size: 17px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.igw-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.igw-handle { display: block; font-size: 12px; color: rgba(247,239,230,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.igw-follow { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #0a0707; background: #f7efe6; transition: transform .12s ease; }
+.igw-follow:active { transform: scale(.96); }
+.igw-follow:focus-visible, .igw-name:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 2px; }
+/* Le cadre d'Instagram : hauteur calée sur sa largeur (en-tête + deux rangées de trois photos) */
+.igf { container-type: inline-size; width: 100%; max-width: 540px; background: #fff; }
+.igw-card .igf { max-width: none; }
+.igf iframe { display: block; width: 100%; height: 520px; height: calc(70cqw + 152px); border: 0; background: #fff; }
+.ap .igf { border-radius: 18px; overflow: hidden; }

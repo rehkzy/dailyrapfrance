@@ -62,7 +62,7 @@ export function artistInTitle(title: string): string | null {
 }
 
 const photoCache = new Map<string, Promise<string | null>>();
-function artistPhoto(name: string): Promise<string | null> {
+export function artistPhoto(name: string): Promise<string | null> {
   let p = photoCache.get(name);
   if (!p) {
     p = resolveArtist(name).then((a) => {
