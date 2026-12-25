@@ -64,6 +64,9 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const latest = albums[0];
   const relatedLinked = related.map((r) => ({ ...r, entry: findArtistByName(r.name) }));
   const heroImg = artist?.picture_xl ?? (artist?.picture_medium ? artworkAt(artist.picture_medium, 1000) : artist?.picture_big ?? null);
+  // Deezer n'a pas répondu (quota dépassé pendant la mise en ligne) : on demande à la page de se
+  // régénérer dans la minute au lieu de rester vide pendant des heures.
+  if (!artist || tracks.length === 0) await fetch("https://api.deezer.com/infos", { next: { revalidate: 60 } }).catch(() => null);
   const gimmicks = gimmicksOf(a.theme.id);
 
   // Fiche façon encyclopédie : faits (Wikidata), biographie rédigée ici, actu récente.

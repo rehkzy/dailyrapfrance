@@ -4403,3 +4403,5 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ig-tabs button { flex: none; height: 38px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: rgba(247,239,230,.75); border: 1px solid rgba(255,255,255,.14); cursor: pointer; }
 .ig-tabs button[aria-selected="true"] { color: #0a0707; background: #f7efe6; border-color: #f7efe6; }
 .ig-tabs button:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 2px; }
+.ig-frame { width: 100%; max-width: 540px; min-height: 420px; border-radius: 14px; background: rgba(255,255,255,.04); }
+.ig-frame blockquote a { display: block; padding: 24px; color: #333; font-size: 14px; }
