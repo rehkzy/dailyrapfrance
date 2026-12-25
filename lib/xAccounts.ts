@@ -9,7 +9,7 @@ export type XAccount = { name: string; handle: string; about: string; own?: bool
 
 export const X_ACCOUNTS: XAccount[] = [
   { name: "DailyRapFrance", handle: "DailyRapFrance", about: "Notre fil : sorties, annonces, extraits et sondages, tous les jours.", own: true },
-  { name: "Raplume", handle: "raplume", about: "L'actu rap français en continu : annonces, chiffres, exclus." },
+  { name: "Raplume", handle: "shadesfrance", about: "L'actu rap français en continu : annonces, chiffres, exclus." },
   { name: "Booska-P", handle: "booska_p", about: "Clips, freestyles, interviews et infos rap français et US." },
   { name: "Ventes Rap", handle: "VentesRap", about: "Les chiffres : ventes de la semaine, certifications, records." },
   { name: "RapMinerz", handle: "RapMinerz", about: "Le rap en statistiques : streams, classements, comparatifs." },
