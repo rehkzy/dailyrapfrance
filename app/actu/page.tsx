@@ -5,6 +5,7 @@ import { getTrending, getNewReleases } from "@/lib/trending";
 import NewsList from "@/components/NewsList";
 import BriefList from "@/components/BriefList";
 import { getBriefs } from "@/lib/briefs";
+import { withPhotos } from "@/lib/news";
 import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
 
@@ -43,7 +44,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
   const tab: Tab = (TABS.find((t) => t.id === sp.onglet)?.id ?? "tendances") as Tab;
   const genre = sp.genre === "tout" ? "tout" : "rap";
 
-  const briefs = tab === "actu" ? getBriefs(12) : [];
+  const briefs = tab === "actu" ? await withPhotos(getBriefs(12)) : [];
   const [tracks, releases, news, posts] = await Promise.all([
     tab === "tendances" ? getTrending(genre, 30) : Promise.resolve([]),
     tab === "sorties" ? getNewReleases(18) : Promise.resolve([]),

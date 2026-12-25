@@ -17,6 +17,7 @@ import TrendingStrip from "@/components/TrendingStrip";
 import NewsList from "@/components/NewsList";
 import BriefList from "@/components/BriefList";
 import { getBriefs } from "@/lib/briefs";
+import { withPhotos } from "@/lib/news";
 import { getNews } from "@/lib/news";
 import { ChevronRight, Newspaper, Gift, Info } from "lucide-react";
 import { AppStoreCallout } from "@/components/AppComingSoon";
@@ -84,7 +85,7 @@ const POPULAR_THEME_LINKS = THEME_OPTIONS.filter((t) => t.id !== "mix")
 export const revalidate = 1800;
 
 export default async function Home() {
-  const briefs = getBriefs(4);
+  const briefs = await withPhotos(getBriefs(4));
   const news = briefs.length ? [] : await getNews(4);
   return (
     <>

@@ -30,36 +30,50 @@ export default function NewsList({ items, compact = false }: { items: NewsItem[]
       </div>
     );
   }
-  if (!items.some((n) => n.image)) {
-    return (
-      <div className="grid sm:grid-cols-2 gap-3">
-        {items.map((n, i) => (
-          <a key={n.link} href={n.link} target="_blank" rel="noopener noreferrer" className={`news-line ticket ${i === 0 ? "sm:col-span-2 lead" : ""}`}>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold text-gold mb-1">{n.source} · {ago(n.date)}</span>
-              <span className={`block font-semibold leading-snug ${i === 0 ? "font-display text-xl sm:text-2xl" : "text-[15px]"}`}>{n.title}</span>
-            </span>
-            <ExternalLink size={15} className="text-ink-faint shrink-0" />
-          </a>
-        ))}
-      </div>
-    );
-  }
+  // Mise en page magazine : une une en grand, deux sujets en vignettes, puis la suite en liste illustrée.
+  // À la une et en vignettes : les trois titres les plus récents qui ont une photo ; le reste garde l'ordre.
+  const top = items.filter((n) => n.image).slice(0, 3);
+  const ordered = [...top, ...items.filter((n) => !top.includes(n))];
+  const [lead, ...rest] = ordered;
+  const duo = rest.slice(0, 2);
+  const more = rest.slice(2);
+  const cap = (s: string) => s.replace(/(^|[\s-])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
+  const meta = (n: NewsItem) => <span className="mag-meta">{n.source} · {ago(n.date)}</span>;
+  const pic = (n: NewsItem, eager = false) =>
+    n.image
+      ? <img src={n.image} alt={n.artist ? `Photo de ${cap(n.artist)}` : ""} loading={eager ? "eager" : "lazy"} decoding="async" />
+      : <span className="mag-nopic" aria-hidden>{n.source.slice(0, 1).toUpperCase()}</span>;
   return (
-    <div className="grid sm:grid-cols-2 gap-3">
-      {items.map((n, i) => (
-        <a key={n.link} href={n.link} target="_blank" rel="noopener noreferrer" className={`ticket overflow-hidden flex ${i === 0 ? "sm:col-span-2 flex-col" : "flex-row items-stretch"}`}>
-          {n.image ? (
-            <img src={n.image} alt="" className={i === 0 ? "w-full h-48 sm:h-64 object-cover" : "w-28 shrink-0 object-cover"} loading={i < 2 ? "eager" : "lazy"} />
-          ) : (
-            <span className={i === 0 ? "block w-full h-28 bg-white/6" : "block w-28 shrink-0 bg-white/6"} />
-          )}
-          <span className="p-4 min-w-0 flex-1">
-            <span className="block text-[11px] font-semibold text-gold mb-1">{n.source} · {ago(n.date)}</span>
-            <span className={`block font-semibold leading-snug ${i === 0 ? "font-display text-xl sm:text-2xl" : "text-sm line-clamp-3"}`}>{n.title}</span>
-          </span>
-        </a>
-      ))}
+    <div className="mag">
+      <a href={lead.link} target="_blank" rel="noopener noreferrer" className="mag-lead" data-pic={lead.image ? "1" : undefined}>
+        <span className="mag-fig">{pic(lead, true)}</span>
+        <span className="mag-lead-txt">
+          {meta(lead)}
+          <span className="mag-lead-title">{lead.title}</span>
+          <span className="mag-read">Lire l&apos;article <ExternalLink size={13} /></span>
+        </span>
+      </a>
+      {duo.length > 0 && (
+        <div className="mag-duo">
+          {duo.map((n) => (
+            <a key={n.link} href={n.link} target="_blank" rel="noopener noreferrer" className="mag-card">
+              <span className="mag-fig">{pic(n)}</span>
+              <span className="mag-card-txt">{meta(n)}<span className="mag-card-title">{n.title}</span></span>
+            </a>
+          ))}
+        </div>
+      )}
+      {more.length > 0 && (
+        <div className="mag-list">
+          {more.map((n) => (
+            <a key={n.link} href={n.link} target="_blank" rel="noopener noreferrer" className="mag-row">
+              <span className="mag-fig">{pic(n)}</span>
+              <span className="min-w-0 flex-1">{meta(n)}<span className="mag-row-title">{n.title}</span></span>
+            </a>
+          ))}
+        </div>
+      )}
+      {items.some((n) => n.image) && <p className="mag-credit">Photos d&apos;artistes : Deezer. Chaque titre ouvre l&apos;article chez le média cité.</p>}
     </div>
   );
 }

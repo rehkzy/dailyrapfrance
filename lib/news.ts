@@ -6,8 +6,9 @@
  * garder que le rap francophone, dédoublonnés, chaque titre ouvre l'article d'origine.
  */
 import { THEME_ARTISTS } from "@/lib/themeSources";
+import { resolveArtist } from "@/lib/deezerArtist";
 
-export type NewsItem = { title: string; link: string; source: string; date: string | null; image: string | null };
+export type NewsItem = { title: string; link: string; source: string; date: string | null; image: string | null; artist?: string | null };
 
 const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:7d`)}&hl=fr&gl=FR&ceid=FR:fr`;
 const STARS = ["Jul", "Ninho", "Gims", "Booba", "Damso", "Orelsan", "PNL", "Nekfeu", "SCH", "Tiakola", "Gazo", "Werenoi", "PLK", "SDM", "Theodora", "Laylow", "Hamza", "Niska", "Soprano", "Aya Nakamura", "Kaaris", "Vald", "Lomepal", "Josman", "Zamdane", "Alpha Wann"];
@@ -39,6 +40,47 @@ function isFrenchRap(title: string): boolean {
   const t = plain(title);
   if (US_RE.test(`${t} `)) return TOPIC_RE.test(`${t} `);
   return TOPIC_RE.test(`${t} `) || ARTIST_RE.test(t);
+}
+
+/* Photo d'illustration : celle de l'artiste cité dans le titre (photo officielle Deezer, déjà
+   utilisée partout sur le site). Google Actualités ne fournit pas d'image, et reprendre la photo
+   d'un journal sans accord n'est pas une option. Pas d'artiste reconnu → pas de photo. */
+const SHORT_OK = ["jul", "sch", "pnl", "plk", "sdm", "iam", "ntm", "soprano", "dinos", "disiz", "zola", "leto", "bigflo"];
+const NAME_BY_PLAIN = new Map<string, string>();
+for (const n of Object.values(THEME_ARTISTS).flat()) if (!NAME_BY_PLAIN.has(plain(n))) NAME_BY_PLAIN.set(plain(n), n);
+const PHOTO_NAMES = [...new Set([...ARTIST_NAMES, ...SHORT_OK])].sort((a, b) => b.length - a.length);
+
+/** Le premier artiste du catalogue cité dans un titre (nom tel qu'on le cherche sur Deezer). */
+export function artistInTitle(title: string): string | null {
+  const t = ` ${plain(title)} `;
+  let best: { at: number; name: string } | null = null;
+  for (const n of PHOTO_NAMES) {
+    const at = t.indexOf(` ${n} `);
+    if (at >= 0 && (!best || at < best.at)) best = { at, name: n };
+  }
+  return best ? NAME_BY_PLAIN.get(best.name) ?? best.name : null;
+}
+
+const photoCache = new Map<string, Promise<string | null>>();
+function artistPhoto(name: string): Promise<string | null> {
+  let p = photoCache.get(name);
+  if (!p) {
+    p = resolveArtist(name).then((a) => {
+      const url = a?.picture_xl ?? a?.picture_big ?? null;
+      return url && !/\/artist\/\//.test(url) ? url : null; // « /artist// » = silhouette par défaut
+    }).catch(() => null);
+    photoCache.set(name, p);
+  }
+  return p;
+}
+
+/** Ajoute `image` (photo de l'artiste cité) à des titres d'actu ou des brèves. */
+export async function withPhotos<T extends { title: string }>(items: T[]): Promise<(T & { image: string | null; artist: string | null })[]> {
+  return Promise.all(items.map(async (i) => {
+    const artist = artistInTitle(i.title);
+    const existing = (i as { image?: string | null }).image ?? null;
+    return { ...i, artist, image: existing ?? (artist ? await artistPhoto(artist) : null) };
+  }));
 }
 
 function clean(s: string) {
@@ -119,5 +161,5 @@ export async function getNews(limit = 30): Promise<NewsItem[]> {
     out.push({ ...i, source });
     if (out.length >= limit) break;
   }
-  return out;
+  return withPhotos(out);
 }
