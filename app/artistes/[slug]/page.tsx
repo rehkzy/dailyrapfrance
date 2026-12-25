@@ -187,6 +187,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             <a href="/artistes" className="hover:text-ink">Artistes</a><span aria-hidden="true">›</span>
             <span className="text-ink-muted">{a.name}</span>
           </nav>
+          <p className="ap-kicker"><BrandMark size={11} /> Fiche artiste</p>
           <h1 className="artist-hero-name">{a.name}</h1>
           <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}
@@ -199,7 +200,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       <article className="max-w-5xl mx-auto px-5 sm:px-6 pb-20">
         {/* Actions : un bouton principal, les autres façons de jouer en discret */}
         <div className="ap-actions">
-          <a href={`/jouer?mode=solo&theme=${a.theme.id}&autostart=1`} className="ap-play"><Play size={17} fill="currentColor" /> Jouer au blind test</a>
+          <a href={`/jouer?mode=solo&theme=${a.theme.id}&autostart=1`} className="ap-play"><BrandMark size={18} className="text-white" /> Jouer au blind test</a>
           <nav className="ap-modes" aria-label="Autres façons de jouer">
             <a href={`/jouer?mode=solo&theme=${a.theme.id}`}>Seul</a>
             <a href={`/jouer?mode=local&theme=${a.theme.id}`}>Même téléphone</a>

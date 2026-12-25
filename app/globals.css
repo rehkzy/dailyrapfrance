@@ -4514,3 +4514,27 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 }
 .ap .artist-hero-body > p span + span::before { content: none; }
 .ap .artist-hero-body > p { column-gap: 18px; }
+
+/* Fiche artiste : la sobriété, mais aux couleurs DailyRap (noir chaud, ivoire, rouge, typo de titre) */
+.ap { background: #0a0707; --ap-surface: #1a1113; --ap-surface-2: #2a1b1e; --ap-line: rgba(247,239,230,.1); --ap-2: rgba(247,239,230,.62); --ap-3: rgba(247,239,230,.4); color: #f7efe6; }
+.ap .artist-hero { background: #0a0707; }
+.ap .artist-hero-fade { background: linear-gradient(180deg, rgba(10,7,7,.4) 0%, rgba(10,7,7,0) 28%, rgba(10,7,7,.3) 55%, rgba(10,7,7,.88) 86%, #0a0707 100%), radial-gradient(70% 60% at 0% 100%, rgba(240,0,28,.28), transparent 70%); }
+.ap-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red, #f0001c); margin-bottom: 8px; }
+.ap .artist-hero-name { font-family: var(--font-display), system-ui; font-weight: 900; letter-spacing: -0.03em; line-height: .95; color: #f7efe6; }
+.ap-play { box-shadow: 0 14px 30px -12px rgba(240,0,28,.75); font-weight: 700; }
+.ap-modes a { color: #f7efe6; border: 1px solid rgba(247,239,230,.1); }
+.ap .fiche-main .wiki-text p { color: rgba(247,239,230,.86); }
+.ap .tabs-bar { border-radius: 999px; padding: 4px; border: 1px solid rgba(247,239,230,.1); }
+.ap .tabs-bar button { border-radius: 999px; height: 38px; }
+.ap .tabs-bar button[aria-selected="true"] { background: #f7efe6; color: #0a0707; box-shadow: none; }
+.ap .tabs-panel h2, .ap .fiche-side .wiki-box-name { font-family: var(--font-display), system-ui; font-weight: 800; }
+.ap ol.divide-y > li > span:first-child { font-family: var(--font-display), system-ui; font-weight: 800; font-size: 16px; }
+.ap .text-gold { color: var(--red, #f0001c); }
+.ap .wiki-box { border: 1px solid rgba(247,239,230,.08); }
+.ap .wiki-box dt { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 600; }
+.ap .wiki-box dd { font-weight: 500; }
+.ap .fiche-side .wiki-links a:hover { background: var(--red, #f0001c); color: #fff; }
+.ap .artist-top-ic { background: rgba(240,0,28,.16); color: #ff5a6a; }
+.ap a:focus-visible, .ap button:focus-visible { outline-color: var(--red, #f0001c); }
+.ap .artist-hero-body > p.ap-kicker { color: var(--red, #f0001c); font-size: 11px; margin-top: 0; }
+.ap .artist-hero-body > p.ap-kicker svg { display: inline-block; }
