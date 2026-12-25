@@ -1290,7 +1290,7 @@ export default function BlindTest() {
                   {/* Écran volontairement dépouillé : une question, cinq réponses rangées par situation
                       (seul / dans la même pièce / à distance). Les raccourcis passent en bas, en petit. */}
                   <div className="ways ways-2">
-                    <button type="button" onClick={() => { sfx.click(); if (customSet) { setBranch("solo"); return; } setMode("solo"); setSetupError(null); setWizardStep(1); }} className="way ways-full" data-tone="solo">
+                    <button type="button" onClick={() => { sfx.click(); if (customSet) { setBranch("solo"); return; } setMode("solo"); setSetupError(null); setWizardStep(1); }} className="way" data-tone="solo">
                       <span className="way-scene"><SoloIcon /></span>
                       <span className="way-body"><span className="way-title">Seul</span><span className="way-sub">{customSet ? "Extraits audio ou clips" : "Bats ton score"}</span></span>
                       <ChevronRight size={18} className="way-go" />
@@ -1339,7 +1339,7 @@ export default function BlindTest() {
 
                     <button type="button" onClick={() => { sfx.click(); setMode("online"); }} className="way" data-tone="online">
                       <span className="way-scene"><FriendsIcon /></span>
-                      <span className="way-body"><span className="way-title">Inviter mes amis en ligne</span><span className="way-sub">Chacun sur son téléphone · mode soirée possible</span></span>
+                      <span className="way-body"><span className="way-title">Inviter mes amis en ligne</span><span className="way-sub">À distance ou en soirée</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
                     <button type="button" onClick={() => { sfx.click(); setBranch("match"); }} className="way" data-tone="match">
