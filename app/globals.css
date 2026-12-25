@@ -4092,7 +4092,7 @@ body { overflow-x: clip; }
 .game-pick-cta { display: flex; align-items: center; justify-content: center; gap: 4px; height: 48px; margin-top: 16px; border-radius: 15px; font-size: 15px; font-weight: 800; }
 .game-pick[data-game="audio"] .game-pick-cta { background: var(--red); color: #fff; }
 .game-pick[data-game="clip"] .game-pick-cta { background: #f7efe6; color: #0a0707; }
-@media (min-width: 720px) { .game-picks { grid-template-columns: 1fr 1fr; } .game-pick-sub { min-height: 4.4em; } }
+@media (min-width: 720px) { .game-picks { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 719px) {
   .game-pick { padding: 14px; border-radius: 22px; }
   .game-pick-ic { width: 46px; height: 46px; border-radius: 15px; }

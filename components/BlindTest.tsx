@@ -1229,23 +1229,19 @@ export default function BlindTest() {
               {/* ÉTAPE 0 — deux portes, pas plus : seul ou à plusieurs. Puis 3 choix max. */}
               {branch === null && game === null && !customSet ? (
                 <>
-                  <p className="stage-kicker mt-4 mb-2">Deux jeux, un choix</p>
-                  <h2 className="stage-title mb-1">Tu joues<br />à quoi ?</h2>
-                  <p className="text-sm text-ink-muted mb-5">Choisis ton jeu pour commencer. Gratuit, sans application.</p>
+                  <h2 className="stage-title mt-4 mb-5">À quoi tu joues ?</h2>
                   <div className="game-picks">
                     <button type="button" onClick={() => { sfx.click(); setGame("audio"); }} className="game-pick" data-game="audio">
-                      <span className="game-pick-top"><span className="game-pick-ic"><Icon icon="game-icons:headphones" width={30} /></span><span className="game-pick-tag">Tu écoutes</span></span>
+                      <span className="game-pick-top"><span className="game-pick-ic"><Icon icon="game-icons:headphones" width={30} /></span><span className="game-pick-tag">Audio</span></span>
                       <span className="game-pick-title">Blind test</span>
-                      <span className="game-pick-sub">Un extrait de 30 secondes : retrouve le titre, l&apos;artiste et le featuring avant les autres.</span>
-                      <span className="game-pick-facts"><span>Seul ou à plusieurs</span><span>En ligne · sur la TV</span><span>80+ thèmes</span></span>
-                      <span className="game-pick-cta">Jouer au blind test <ChevronRight size={18} /></span>
+                      <span className="game-pick-sub">Un extrait audio : trouve le titre et l&apos;artiste. Seul ou à plusieurs.</span>
+                      <span className="game-pick-cta">Choisir <ChevronRight size={18} /></span>
                     </button>
                     <a href="/jouer?mode=clips" onClick={() => sfx.click()} className="game-pick" data-game="clip">
-                      <span className="game-pick-top"><span className="game-pick-ic"><Clapperboard size={28} /></span><span className="game-pick-tag">Tu regardes</span></span>
+                      <span className="game-pick-top"><span className="game-pick-ic"><Clapperboard size={28} /></span><span className="game-pick-tag">Vidéo</span></span>
                       <span className="game-pick-title">Devine le clip</span>
-                      <span className="game-pick-sub">Le clip officiel en plein écran, lancé après l&apos;intro : dis qui est à l&apos;écran, puis swipe au suivant.</span>
-                      <span className="game-pick-facts"><span>En solo</span><span>Vidéo plein écran</span><span>3 propositions</span></span>
-                      <span className="game-pick-cta">Jouer avec les clips <ChevronRight size={18} /></span>
+                      <span className="game-pick-sub">Un clip vidéo : dis qui est à l&apos;écran. En solo.</span>
+                      <span className="game-pick-cta">Choisir <ChevronRight size={18} /></span>
                     </a>
                   </div>
                   <a href="/rejoindre" className="way-join mt-4">
@@ -1271,9 +1267,8 @@ export default function BlindTest() {
                     </>
                   ) : (
                     <>
-                      <button type="button" onClick={() => { setGame(null); setMode(null); }} className="back-link mt-3"><ChevronLeft size={16} /> Changer de jeu</button>
-                      <p className="stage-kicker mt-2 mb-2">Blind test · tu écoutes</p>
-                      <h2 className="stage-title mb-4">Tu joues comment ?</h2>
+                      <button type="button" onClick={() => { setGame(null); setMode(null); }} className="back-link mt-3"><ChevronLeft size={16} /> Blind test</button>
+                      <h2 className="stage-title mt-3 mb-5">Avec qui ?</h2>
                     </>
                   )}
                   {deepLink.from && (
@@ -1294,25 +1289,20 @@ export default function BlindTest() {
                   {/* Écran volontairement dépouillé : une question, cinq réponses rangées par situation
                       (seul / dans la même pièce / à distance). Les raccourcis passent en bas, en petit. */}
                   <div className="ways ways-2">
-                    <p className="ways-group ways-full">Seul</p>
                     <button type="button" onClick={() => { sfx.click(); if (customSet) { setBranch("solo"); return; } setMode("solo"); setSetupError(null); setWizardStep(1); }} className="way ways-full" data-tone="solo">
                       <span className="way-scene"><SoloIcon /></span>
-                      <span className="way-body"><span className="way-title">Solo</span><span className="way-sub">{customSet ? "Extraits audio ou clips" : "Choisis un thème, bats ton score"}</span></span>
-                      <span className="way-meta">1</span>
+                      <span className="way-body"><span className="way-title">Seul</span><span className="way-sub">{customSet ? "Extraits audio ou clips" : "Bats ton score"}</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
 
-                    <p className="ways-group ways-full">Ensemble, dans la même pièce</p>
                     <button type="button" onClick={() => { sfx.click(); if (guest) { setShowAuth(true); return; } setMode("local"); setSetupError(null); setTimeout(() => document.getElementById("players-panel")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80); }} className="way" data-tone="local" aria-pressed={mode === "local"}>
                       <span className="way-scene"><SamePhoneIcon /></span>
-                      <span className="way-body"><span className="way-title">Un seul téléphone</span><span className="way-sub">On se le passe, buzzer à l&apos;écran</span></span>
-                      <span className="way-meta">2 à 8</span>
+                      <span className="way-body"><span className="way-title">Sur un seul téléphone</span><span className="way-sub">Dans la même pièce, de 2 à 8</span></span>
                       {mode === "local" ? <Check size={18} strokeWidth={3} className="way-go text-gold" /> : <ChevronRight size={18} className="way-go" />}
                     </button>
                     <button type="button" onClick={() => { sfx.click(); setMode("party"); }} className="way" data-tone="tv">
                       <span className="way-scene"><PartyIcon /></span>
-                      <span className="way-body"><span className="way-title">Sur la TV</span><span className="way-sub">Chacun répond sur son téléphone</span></span>
-                      <span className="way-meta">6 et +</span>
+                      <span className="way-body"><span className="way-title">Sur la TV</span><span className="way-sub">En soirée, à 6 ou plus</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
               {mode === "local" && (
@@ -1351,24 +1341,20 @@ export default function BlindTest() {
                 </div>
               )}
 
-                    <p className="ways-group ways-full">À distance</p>
                     <button type="button" onClick={() => { sfx.click(); setMode("online"); }} className="way" data-tone="online">
                       <span className="way-scene"><FriendsIcon /></span>
-                      <span className="way-body"><span className="way-title">Avec mes amis</span><span className="way-sub">{customSet ? "Un salon privé avec tes morceaux" : "Un salon privé, un lien à envoyer"}</span></span>
-                      <span className="way-meta">2 à 8</span>
+                      <span className="way-body"><span className="way-title">Avec mes amis, à distance</span><span className="way-sub">Tu leur envoies un lien</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
                     <button type="button" onClick={() => { sfx.click(); setBranch("match"); }} className="way" data-tone="match">
                       <span className="way-scene"><SwordsIcon /></span>
-                      <span className="way-body"><span className="way-title">Contre des inconnus</span><span className="way-sub">1 contre 1, 2 contre 2 ou tous contre tous</span></span>
-                      <span className="way-meta">2 à 8</span>
+                      <span className="way-body"><span className="way-title">Contre des inconnus</span><span className="way-sub">En ligne, tout de suite</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
                   </div>
 
                   {!customSet && mode !== "local" && (
                     <p className="ways-more">
-                      <a href="/rejoindre"><KeyRound size={14} /> J&apos;ai un code de salon</a>
                       <a href="/jouer?mode=solo&theme=pop&autostart=1"><Icon icon="game-icons:play-button" width={14} /> Partie rapide</a>
                     </p>
                   )}
