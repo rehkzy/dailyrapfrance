@@ -4124,3 +4124,13 @@ body { overflow-x: clip; }
   .ways-2 .way-go { display: none; }
   .ways-more { justify-content: flex-start; margin-top: 14px; }
 }
+
+/* ═══ Actu : comptes X à suivre ═══ */
+.x-card { display: flex; align-items: center; gap: 14px; padding: 16px; transition: border-color 0.2s, transform 0.15s; }
+.x-card:hover { border-color: rgba(255, 255, 255, 0.4); transform: translateY(-1px); }
+.x-card.own { background: radial-gradient(120% 140% at 0% 0%, rgba(240, 0, 28, 0.24), rgba(255, 255, 255, 0.02) 60%); border-color: rgba(240, 0, 28, 0.4); }
+span.x-ava { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; display: grid; place-items: center; background: #f7efe6 !important; color: #0a0707 !important; }
+span.x-ava.lg { width: 52px; height: 52px; flex-basis: 52px; }
+span.x-ava.own { background: var(--red) !important; color: #fff !important; }
+.x-open { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; font-size: 12.5px; font-weight: 800; padding: 8px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); white-space: nowrap; }
+@media (max-width: 480px) { .x-open { display: none; } }

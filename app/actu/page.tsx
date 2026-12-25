@@ -2,14 +2,13 @@ import { Flame, Newspaper, Disc3, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { BrandTile } from "@/components/BrandMark";
 import { getTrending, getNewReleases } from "@/lib/trending";
-import { getNews } from "@/lib/news";
+import XAccounts from "@/components/XAccounts";
 import TrendingList from "@/components/TrendingList";
-import NewsList from "@/components/NewsList";
 
 const META: Record<string, { title: string; description: string }> = {
   tendances: { title: "Tendances rap français : les sons du moment — DailyRapFrance", description: "Le top des écoutes rap français et tout genre, mis à jour toutes les 30 minutes. Écoute les extraits, puis lance un blind test sur l'artiste." },
   sorties: { title: "Nouveautés rap français : les dernières sorties — DailyRapFrance", description: "Les derniers titres rap FR sortis, du plus récent au plus ancien, avec extraits. Teste-toi dessus en blind test." },
-  actu: { title: "Actu rap français du jour — DailyRapFrance", description: "L'actualité du rap français et de la musique urbaine, en continu : sorties, clips, interviews, concerts, sélectionnés par DailyRapFrance." },
+  actu: { title: "Actu rap français du jour — DailyRapFrance", description: "Les comptes X (Twitter) à suivre pour l'actualité du rap français en continu : sorties, annonces, chiffres, interviews." },
   dailyrap: { title: "DailyRap : nos derniers posts — DailyRapFrance", description: "Les derniers posts de DailyRapFrance : interviews, freestyles, découvertes, coulisses — Instagram, TikTok, YouTube." },
 };
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
@@ -41,10 +40,10 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
   const tab: Tab = (TABS.find((t) => t.id === sp.onglet)?.id ?? "tendances") as Tab;
   const genre = sp.genre === "tout" ? "tout" : "rap";
 
-  const [tracks, releases, news, posts] = await Promise.all([
+  const [tracks, releases, , posts] = await Promise.all([
     tab === "tendances" ? getTrending(genre, 30) : Promise.resolve([]),
     tab === "sorties" ? getNewReleases(18) : Promise.resolve([]),
-    tab === "actu" ? getNews(24) : Promise.resolve([]),
+    Promise.resolve([]),
     tab === "dailyrap" ? (async () => { try { const sb = await createClient(); const { data } = await sb.from("media_posts").select("id,title,url,image,kind,body,pinned,created_at").eq("published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(40); return (data ?? []) as Post[]; } catch { return [] as Post[]; } })() : Promise.resolve([] as Post[]),
   ]);
 
@@ -98,7 +97,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
 
       {tab === "actu" && (
         <>
-          <NewsList items={news} />
+          <XAccounts />
         </>
       )}
     </section>
