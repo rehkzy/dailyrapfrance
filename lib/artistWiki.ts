@@ -44,7 +44,7 @@ export function bioSentences(name: string, w: ArtistWiki, deezer: { fans?: numbe
   const fem = /^(rappeuse|chanteuse|autrice|artiste féminine|musicienne)/i.test(desc);
   const il = w.kind === "group" ? "Le groupe" : fem ? "Elle" : "Il";
   const article = /^(groupe|duo|collectif|trio)/i.test(desc) ? "un" : fem ? "une" : "un";
-  if (desc) out.push(`${name}${w.birthName && w.kind === "person" ? `, ${fem ? "née" : "né"} ${w.birthName},` : ""} est ${article} ${desc}.`);
+  if (desc) out.push(`${name}${w.birthName && w.kind === "person" && w.birthName.trim().toLowerCase() !== name.trim().toLowerCase() ? `, de son vrai nom ${w.birthName},` : ""} est ${article} ${desc}.`);
   if (w.kind === "person") {
     const b = frDate(w.born);
     if (b) {
