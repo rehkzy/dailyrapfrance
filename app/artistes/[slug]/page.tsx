@@ -16,6 +16,7 @@ import { getWiki, bioSentences, frDate, yearOf, cleanGenres, sameAs, WIKI_DATE }
 import { artistNews } from "@/lib/news";
 import { getBriefs } from "@/lib/briefs";
 import InstagramProfile from "@/components/InstagramProfile";
+import Tabs from "@/components/Tabs";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -195,7 +196,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
         </div>
       </header>
 
-      <article className="max-w-3xl mx-auto px-5 sm:px-6 pb-20">
+      <article className="max-w-5xl mx-auto px-5 sm:px-6 pb-20">
         {/* Actions : jouer, et comment */}
         <div className="artist-actions">
           <a href={`/jouer?mode=solo&theme=${a.theme.id}&autostart=1`} className="artist-play" aria-label={`Jouer au blind test ${a.name}`}><Play size={26} fill="currentColor" className="ml-1" /></a>
@@ -212,52 +213,57 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <a href={`/jouer?mode=solo&theme=classics-${a.slug}`} className="artist-mode">Classiques</a>
         </div>
 
+        <div className="fiche">
+          {/* Colonne principale : la bio en quelques lignes, puis tout le reste rangé en onglets */}
+          <div className="fiche-main">
+            {wiki && bio.length > 0 && (
+              <section id="bio" aria-labelledby="bio-title" className="wiki-text">
+                <h2 id="bio-title" className="sr-only">Biographie de {a.name}</h2>
+                <p>{bio.join(" ")}</p>
+              </section>
+            )}
 
-        {/* Sommaire */}
-        <nav aria-label="Sommaire" className="wiki-toc">
-          {bio.length > 0 && <a href="#bio">Biographie</a>}
-          {(news.length > 0 || briefs.length > 0) && <a href="#actu">Actu</a>}
-          {wiki?.instagram && <a href="#instagram">Instagram</a>}
-          <a href="#top-title">Titres</a>
-          {fullAlbums.length > 0 && <a href="#disco-title">Albums</a>}
-          <a href="#rel-title">Artistes proches</a>
-        </nav>
+            <Tabs
+              label={`Tout sur ${a.name}`}
+              tabs={[
+                {
+                  id: "titres", label: "Titres",
+                  content: (
+                    <>
+          <div className="flex items-end justify-between gap-3 mb-1">
+            <h2 id="top-title" className="font-display text-xl font-bold">Titres les plus écoutés de {a.name}</h2>
+            <HelpTip title="D'où vient ce classement ?" label="D'où vient ce classement ?"><p className="text-sm">Classement par popularité Deezer, actualisé chaque jour. Les extraits de 30 secondes sont fournis par Deezer.</p></HelpTip>
+          </div>
+          <div className="mb-4" />
+          {tracks.length === 0 ? (
+            <p className="text-sm text-ink-faint">Le classement n'est pas disponible pour le moment.</p>
+          ) : (
+            <TrackPreviewList tracks={tracks.map((t) => ({ id: t.id, title: t.title, album: t.album, cover: t.cover, preview: t.preview, duration: formatDuration(t.duration), explicit: t.explicit, link: t.link }))} />
+          )}
 
-        {/* Biographie + fiche d'identité */}
-        {wiki && bio.length > 0 && (
-          <section id="bio" aria-labelledby="bio-title" className="wiki scroll-mt-24">
-            <h2 id="bio-title" className="wiki-h">Biographie de {a.name}</h2>
-            <div className="wiki-cols">
-              <div className="wiki-text">
-                <p>{bio.slice(0, 3).join(" ")}</p>
-                {bio.length > 3 && <p>{bio.slice(3).join(" ")}</p>}
-                {links.length > 0 && (
-                  <p className="wiki-links">
-                    <span>Suivre {a.name} :</span>
-                    {links.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer nofollow">{l}</a>)}
-                  </p>
-                )}
-              </div>
-              <aside className="wiki-box" aria-label={`Fiche de ${a.name}`}>
-                {heroImg && <img src={heroImg} alt={`Portrait de ${a.name}`} width={320} height={320} loading="lazy" />}
-                <p className="wiki-box-name">{a.name}</p>
-                <dl>
-                  {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-                </dl>
-              </aside>
-            </div>
-            <p className="wiki-src">
-              Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
-              {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
-              {" "}Une erreur ? <a href="/contact">Écris-nous</a>.
-            </p>
-          </section>
-        )}
+                      <div className="mt-6"><ArtistTop themeId={a.theme.id} artistName={a.name} /></div>
+                      {gimmicks.length > 0 && (
+                        <section className="mt-6" aria-labelledby="gim-title">
+                          <h2 id="gim-title" className="font-display text-lg font-bold mb-1">Ses gimmicks réagissent pendant la partie</h2>
+                          <GimmickChips items={gimmicks} />
+                        </section>
+                      )}
+                      <section className="mt-8">
+          <h2 className="font-display text-lg font-bold mb-2">Le blind test {a.name}</h2>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            {tracks[0] ? <>Le son le plus écouté de {a.name} aujourd&apos;hui est « {tracks[0].title} »{tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}{latest ? `, dernier projet : ${latest.title}${latest.releaseDate ? ` (${latest.releaseDate.slice(0, 4)})` : ""}` : ""}. </> : null}
+            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${a.slug}`} className="text-gold font-semibold">Tout savoir sur ce blind test <ArrowRight size={12} className="inline" /></a>
+          </p>
 
-        {/* Actu récente */}
-        {(news.length > 0 || briefs.length > 0) && (
-          <section id="actu" aria-labelledby="actu-title" className="wiki scroll-mt-24">
-            <h2 id="actu-title" className="wiki-h">Actu récente de {a.name}</h2>
+                      </section>
+                    </>
+                  ),
+                },
+                ...(news.length > 0 || briefs.length > 0 ? [{
+                  id: "actu", label: "Actu", count: news.length + briefs.length,
+                  content: (
+                    <>
+                      <h2 className="font-display text-xl font-bold mb-2">Actu récente de {a.name}</h2>
             <ul className="wiki-news">
               {briefs.map((b) => (
                 <li key={b.id}>
@@ -274,45 +280,14 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
             <a href="/actu?onglet=actu" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-3">Toute l&apos;actu rap <ArrowRight size={14} /></a>
-          </section>
-        )}
-
-        {/* Son Instagram, affiché par Instagram */}
-        {wiki?.instagram && (
-          <section id="instagram" aria-labelledby="ig-title" className="wiki scroll-mt-24">
-            <h2 id="ig-title" className="wiki-h">{a.name} sur Instagram</h2>
-            <InstagramProfile handle={wiki.instagram} name={a.name} />
-          </section>
-        )}
-
-        <div className="mt-5"><ArtistTop themeId={a.theme.id} artistName={a.name} /></div>
-
-        {gimmicks.length > 0 && (
-          <section className="mt-6" aria-labelledby="gim-title">
-            <h2 id="gim-title" className="font-display text-lg font-bold mb-1">Ses gimmicks réagissent pendant la partie</h2>
-
-            <GimmickChips items={gimmicks} />
-          </section>
-        )}
-
-        {/* Top 10 */}
-        <section aria-labelledby="top-title" className="mt-10 mb-12">
-          <div className="flex items-end justify-between gap-3 mb-1">
-            <h2 id="top-title" className="font-display text-2xl font-bold">Titres les plus écoutés</h2>
-            <HelpTip title="D'où vient ce classement ?" label="D'où vient ce classement ?"><p className="text-sm">Classement par popularité Deezer, actualisé chaque jour. Les extraits de 30 secondes sont fournis par Deezer.</p></HelpTip>
-          </div>
-          <div className="mb-4" />
-          {tracks.length === 0 ? (
-            <p className="text-sm text-ink-faint">Le classement n'est pas disponible pour le moment.</p>
-          ) : (
-            <TrackPreviewList tracks={tracks.map((t) => ({ id: t.id, title: t.title, album: t.album, cover: t.cover, preview: t.preview, duration: formatDuration(t.duration), explicit: t.explicit, link: t.link }))} />
-          )}
-        </section>
-
-        {/* Discographie */}
-        {fullAlbums.length > 0 && (
-          <section aria-labelledby="disco-title" className="mb-12">
-            <h2 id="disco-title" className="font-display text-2xl font-bold mb-4">Albums</h2>
+                    </>
+                  ),
+                }] : []),
+                ...(fullAlbums.length > 0 ? [{
+                  id: "albums", label: "Albums", count: chrono.length || fullAlbums.length,
+                  content: (
+                    <>
+                      <h2 id="disco-title" className="font-display text-xl font-bold mb-4">Albums de {a.name}</h2>
             <ul className="artist-albums">
               {fullAlbums.slice(0, 14).map((al) => (
                 <li key={al.id}>
@@ -331,21 +306,23 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               </details>
             )}
             {albums.length > fullAlbums.length && <p className="text-xs text-ink-faint mt-3">+ {albums.length - fullAlbums.length} EP et singles.</p>}
-          </section>
-        )}
-
-        {/* À propos (texte utile aux moteurs, discret pour les joueurs) */}
-        <section className="mb-12">
-          <h2 className="font-display text-lg font-bold mb-2">Le blind test {a.name}</h2>
-          <p className="text-sm text-ink-muted leading-relaxed">
-            {tracks[0] ? <>Le son le plus écouté de {a.name} aujourd&apos;hui est « {tracks[0].title} »{tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}{latest ? `, dernier projet : ${latest.title}${latest.releaseDate ? ` (${latest.releaseDate.slice(0, 4)})` : ""}` : ""}. </> : null}
-            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${a.slug}`} className="text-gold font-semibold">Tout savoir sur ce blind test <ArrowRight size={12} className="inline" /></a>
-          </p>
-        </section>
-
-        {/* Artistes proches */}
-        <section aria-labelledby="rel-title">
-          <h2 id="rel-title" className="font-display text-2xl font-bold mb-4">Les fans aiment aussi</h2>
+                    </>
+                  ),
+                }] : []),
+                ...(wiki?.instagram ? [{
+                  id: "instagram", label: "Instagram",
+                  content: (
+                    <>
+                      <h2 className="font-display text-xl font-bold mb-4">{a.name} sur Instagram</h2>
+                      <InstagramProfile handle={wiki.instagram} name={a.name} />
+                    </>
+                  ),
+                }] : []),
+                {
+                  id: "proches", label: "Artistes proches",
+                  content: (
+                    <>
+                      <h2 id="rel-title" className="font-display text-xl font-bold mb-4">Les fans de {a.name} aiment aussi</h2>
           <ul className="artist-related">
             {(relatedLinked.some((r) => r.entry) ? relatedLinked : fallbackRelated.map((e) => ({ id: 0, name: e.name, picture: "", entry: e }))).map((r) =>
               r.entry ? (
@@ -364,7 +341,35 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             )}
           </ul>
           <a href="/artistes" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-5">Tous les artistes <ArrowRight size={14} /></a>
-        </section>
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </div>
+
+          {/* Fiche d'identité : toujours visible à droite sur ordinateur, sous la bio sur téléphone */}
+          {wiki && facts.length > 0 && (
+            <aside className="fiche-side" aria-label={`Fiche de ${a.name}`}>
+              <div className="wiki-box">
+                <p className="wiki-box-name">Fiche d&apos;identité</p>
+                <dl>
+                  {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+                {links.length > 0 && (
+                  <p className="wiki-links">
+                    {links.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer nofollow">{l}</a>)}
+                  </p>
+                )}
+              </div>
+              <p className="wiki-src">
+              Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
+              {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
+              {" "}Une erreur ? <a href="/contact">Écris-nous</a>.
+              </p>
+            </aside>
+          )}
+        </div>
       </article>
     </>
   );
