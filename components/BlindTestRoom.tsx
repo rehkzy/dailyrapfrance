@@ -2052,7 +2052,7 @@ function RoomMenu({
     return (
       <div className="pb-24">
         {onExit && <button onClick={onExit} className="back-link mt-3"><ArrowLeft size={16} /> Retour</button>}
-        <p className="stage-kicker mt-4 mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Entre amis · mode soirée</> : <><Users size={13} /> Entre amis</>}</p>
+        <p className="stage-kicker mt-4 mb-2 flex items-center gap-1.5">{party ? <><Tv size={13} /> Inviter mes amis · mode soirée</> : <><Users size={13} /> Inviter mes amis en ligne</>}</p>
         <h2 className="stage-title mb-4">Choisis<br />ton thème.</h2>
         <div className="flex items-center gap-2 mb-4">
           <button type="button" onClick={pickRandomTheme} className="sticker sticker-ghost sticker-sm"><Icon icon="game-icons:perspective-dice-six-faces-random" width={16} /> Thème au hasard</button>
@@ -2070,7 +2070,7 @@ function RoomMenu({
     <div className="max-w-lg mx-auto space-y-4 pb-40">
       <button type="button" onClick={() => (custom && onExit ? onExit() : setStep("theme"))} className="back-link mt-3"><ArrowLeft size={16} /> {custom ? "Retour" : "Thèmes"}</button>
       <div className="px-0.5">
-        <p className="stage-kicker mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Entre amis · mode soirée</> : <><Users size={13} /> Entre amis</>}</p>
+        <p className="stage-kicker mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Inviter mes amis · mode soirée</> : <><Users size={13} /> Inviter mes amis en ligne</>}</p>
         <h2 className="stage-title mb-5">Dernier<br />réglage.</h2>
 
         <div className="ticket mb-5 p-4 flex items-center gap-3">

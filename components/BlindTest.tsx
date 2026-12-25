@@ -1178,8 +1178,9 @@ export default function BlindTest() {
       );
     }
     return (
-      <div className="stage blindtest-shell px-5 sm:px-6 pb-10 pt-4">
-        <div className="max-w-2xl mx-auto">
+      <div className="stage blindtest-shell px-5 sm:px-6 lg:px-10 pb-10 pt-4">
+        {/* Même largeur que le solo : le choix du thème profite du grand écran (les autres écrans du salon se limitent eux-mêmes). */}
+        <div className="max-w-2xl lg:max-w-6xl mx-auto">
           <BlindTestRoom
             user={user}
             onExit={() => setMode(null)}
