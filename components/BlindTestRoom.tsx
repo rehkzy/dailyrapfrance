@@ -95,7 +95,7 @@ function BlindTestRoom({
   user,
   onExit,
   initialCode,
-  party = false,
+  party: partyInitial = false,
   custom = null,
   autoQuickMatch = false,
   matchFormat = "royale",
@@ -110,6 +110,9 @@ function BlindTestRoom({
   matchFormat?: MatchFormat;
   initialTheme?: string | null;
 }) {
+  // Mode soirée (la TV affiche, les téléphones servent de manette) : une OPTION du salon entre
+  // amis, activable dans les réglages — plus un mode à part. Un lien ?mode=party l'active d'office.
+  const [party, setParty] = useState(partyInitial);
   const supabase = createClient();
   const [screen, setScreen] = useState<"menu" | "lobby" | "playing" | "final">("menu");
   const [joinCode, setJoinCode] = useState(initialCode ?? "");
@@ -1284,7 +1287,7 @@ function BlindTestRoom({
     return (
       <>
         {sharedAudio}
-        <RoomMenu busy={busy} error={error} joinCode={joinCode} setJoinCode={setJoinCode} onCreate={createRoom} onJoin={joinRoom} onQuickMatch={party ? undefined : quickMatch} onExit={onExit} party={party} custom={custom} initialTheme={initialTheme} />
+        <RoomMenu busy={busy} error={error} joinCode={joinCode} setJoinCode={setJoinCode} onCreate={createRoom} onJoin={joinRoom} onQuickMatch={party ? undefined : quickMatch} onExit={onExit} party={party} onPartyChange={setParty} custom={custom} initialTheme={initialTheme} />
       </>
     );
   }
@@ -1978,6 +1981,7 @@ function RoomMenu({
   onJoin,
   onExit,
   party = false,
+  onPartyChange,
   custom = null,
   initialTheme = null,
 }: {
@@ -1990,6 +1994,7 @@ function RoomMenu({
   onQuickMatch?: (format: MatchFormat) => void;
   onExit?: () => void;
   party?: boolean;
+  onPartyChange?: (on: boolean) => void;
   custom?: RoomCustom | null;
   initialTheme?: string | null;
 }) {
@@ -2047,7 +2052,7 @@ function RoomMenu({
     return (
       <div className="pb-24">
         {onExit && <button onClick={onExit} className="back-link mt-3"><ArrowLeft size={16} /> Retour</button>}
-        <p className="stage-kicker mt-4 mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Soirée TV</> : <><Users size={13} /> Entre amis · en ligne</>}</p>
+        <p className="stage-kicker mt-4 mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Entre amis · mode soirée</> : <><Users size={13} /> Entre amis</>}</p>
         <h2 className="stage-title mb-4">Choisis<br />ton thème.</h2>
         <div className="flex items-center gap-2 mb-4">
           <button type="button" onClick={pickRandomTheme} className="sticker sticker-ghost sticker-sm"><Icon icon="game-icons:perspective-dice-six-faces-random" width={16} /> Thème au hasard</button>
@@ -2065,7 +2070,7 @@ function RoomMenu({
     <div className="max-w-lg mx-auto space-y-4 pb-40">
       <button type="button" onClick={() => (custom && onExit ? onExit() : setStep("theme"))} className="back-link mt-3"><ArrowLeft size={16} /> {custom ? "Retour" : "Thèmes"}</button>
       <div className="px-0.5">
-        <p className="stage-kicker mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Soirée TV</> : <><Users size={13} /> Entre amis · en ligne</>}</p>
+        <p className="stage-kicker mb-2 inline-flex items-center gap-1.5">{party ? <><Tv size={13} /> Entre amis · mode soirée</> : <><Users size={13} /> Entre amis</>}</p>
         <h2 className="stage-title mb-5">Dernier<br />réglage.</h2>
 
         <div className="ticket mb-5 p-4 flex items-center gap-3">
@@ -2122,6 +2127,20 @@ function RoomMenu({
           {needAnswerMode && !answerMode && <p className="text-xs text-riseNeg mt-2.5">Choisis Facile ou Difficile pour créer la partie.</p>}
         </div>
 
+        {onPartyChange && (
+          <div className={`mt-5 rounded-2xl border p-4 transition-[border-color,background-color] ${party ? "border-gold/40 bg-gold/[0.06]" : "border-white/10 glass"}`}>
+            <button type="button" role="switch" aria-checked={party} onClick={() => { sfx.click(); const on = !party; onPartyChange(on); if (on) setGagesEnabled(true); }} className="w-full flex items-center gap-3.5 text-left">
+              <span className={`icon-tile w-11 h-11 shrink-0 flex items-center justify-center rounded-xl transition-colors ${party ? "bg-gradient-to-br from-[#8a1216] to-[#FF3B4E] text-white" : "bg-white/5"}`}><Tv size={20} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="text-sm font-semibold flex items-center gap-2">Mode soirée{party && <span className="inline-flex items-center rounded-full bg-gold text-white px-2 py-0.5 text-[10px] font-bold">Activé</span>}</span>
+                <span className="block text-xs text-ink-muted mt-0.5">Vous êtes dans la même pièce : la TV affiche le jeu, chacun répond sur son téléphone.</span>
+              </span>
+              <span className={`shrink-0 w-12 h-7 rounded-full transition-colors relative ${party ? "bg-gold" : "bg-white/10"}`}>
+                <span className="absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200" style={{ transform: party ? "translateX(20px)" : "translateX(0px)" }} />
+              </span>
+            </button>
+          </div>
+        )}
         <div className={`mt-5 rounded-2xl border p-4 transition-[border-color,background-color] ${gagesEnabled ? "border-gold/40 bg-gold/[0.06]" : "border-white/10 glass"}`}>
           <button type="button" role="switch" aria-checked={gagesEnabled} onClick={() => { sfx.click(); setGagesEnabled((v) => !v); }} className="w-full flex items-center gap-3.5 text-left">
             <span className={`icon-tile w-11 h-11 shrink-0 flex items-center justify-center rounded-xl text-xl transition-colors ${gagesEnabled ? "bg-gradient-to-br from-[#8a1216] to-[#FF3B4E] text-white" : "bg-white/5"}`}>🎉</span>
@@ -2157,7 +2176,7 @@ function RoomMenu({
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/90 to-transparent -z-10" aria-hidden="true" />
         <div className="max-w-lg mx-auto pointer-events-auto">
           <button type="button" onClick={handleCreate} disabled={busy} className="sticker w-full h-16 text-lg cta-glow disabled:opacity-50">
-            <Icon icon="game-icons:play-button" width={20} /> {party ? "Lancer la soirée" : "Créer le salon · inviter mes potes"}
+            <Icon icon="game-icons:play-button" width={20} /> {party ? "Lancer la soirée" : "Créer le salon"}
           </button>
         </div>
       </div>

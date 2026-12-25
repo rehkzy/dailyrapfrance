@@ -1297,13 +1297,8 @@ export default function BlindTest() {
 
                     <button type="button" onClick={() => { sfx.click(); if (guest) { setShowAuth(true); return; } setMode("local"); setSetupError(null); setTimeout(() => document.getElementById("players-panel")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80); }} className="way" data-tone="local" aria-pressed={mode === "local"}>
                       <span className="way-scene"><SamePhoneIcon /></span>
-                      <span className="way-body"><span className="way-title">Sur un seul téléphone</span><span className="way-sub">Dans la même pièce, de 2 à 8</span></span>
+                      <span className="way-body"><span className="way-title">Partie locale à plusieurs</span><span className="way-sub">Sur un seul téléphone, de 2 à 8</span></span>
                       {mode === "local" ? <Check size={18} strokeWidth={3} className="way-go text-gold" /> : <ChevronRight size={18} className="way-go" />}
-                    </button>
-                    <button type="button" onClick={() => { sfx.click(); setMode("party"); }} className="way" data-tone="tv">
-                      <span className="way-scene"><PartyIcon /></span>
-                      <span className="way-body"><span className="way-title">Sur la TV</span><span className="way-sub">En soirée, à 6 ou plus</span></span>
-                      <ChevronRight size={18} className="way-go" />
                     </button>
               {mode === "local" && (
                 <div id="players-panel" className="ways-full ticket p-5 mt-1 mb-2 animate-[solved-pop_0.35s_cubic-bezier(0.34,1.56,0.64,1)]">
@@ -1343,7 +1338,7 @@ export default function BlindTest() {
 
                     <button type="button" onClick={() => { sfx.click(); setMode("online"); }} className="way" data-tone="online">
                       <span className="way-scene"><FriendsIcon /></span>
-                      <span className="way-body"><span className="way-title">Avec mes amis, à distance</span><span className="way-sub">Tu leur envoies un lien</span></span>
+                      <span className="way-body"><span className="way-title">Inviter mes amis en ligne</span><span className="way-sub">Chacun sur son téléphone · mode soirée possible</span></span>
                       <ChevronRight size={18} className="way-go" />
                     </button>
                     <button type="button" onClick={() => { sfx.click(); setBranch("match"); }} className="way" data-tone="match">
