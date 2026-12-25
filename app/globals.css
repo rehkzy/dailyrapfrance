@@ -4437,3 +4437,80 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .fiche > * { min-width: 0; max-width: 100%; }
 .fiche-main > * { min-width: 0; }
 @media (max-width: 959px) { .fiche-main { display: block; } .fiche-main .wiki-text { margin-bottom: 16px; } .tabs-panel h2 { overflow-wrap: anywhere; } }
+
+/* ───────── Fiche artiste, sobre (façon Apple Music) : noir uni, surfaces douces, pas de bordures, une seule couleur d'accent ───────── */
+.ap { background: #000; --ap-surface: #1c1c1e; --ap-surface-2: #2c2c2e; --ap-line: rgba(255,255,255,.1); --ap-2: rgba(235,235,245,.6); --ap-3: rgba(235,235,245,.38); color: #f5f5f7; }
+.ap .artist-hero { min-height: 92vw; max-height: 620px; background: #000; }
+@media (min-width: 640px) { .ap .artist-hero { min-height: 480px; } }
+.ap .artist-hero-img { filter: none; object-position: center 22%; }
+.ap .artist-hero-fade { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.86) 86%, #000 100%); }
+.ap .artist-hero-body { max-width: 64rem; padding: 20px 20px 24px; }
+@media (min-width: 640px) { .ap .artist-hero-body { padding: 24px 24px 32px; } }
+.ap .artist-hero-body nav { color: var(--ap-2); margin-bottom: 10px; }
+.ap .artist-hero-name { font-weight: 700; letter-spacing: -0.035em; line-height: 1; font-size: clamp(2.6rem, 9vw, 5rem); text-shadow: none; text-wrap: balance; }
+.ap .artist-hero-body > p { color: var(--ap-2); font-size: 15px; margin-top: 12px; }
+.ap .artist-hero-body > p svg { display: none; }
+.ap .artist-hero-body > p span + span::before { content: "·"; margin-right: 16px; margin-left: -8px; color: var(--ap-3); }
+.ap article { padding-top: 4px; }
+.ap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 8px 0 4px; }
+.ap-play { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 26px; border-radius: 999px; background: var(--red, #f0001c); color: #fff; font-size: 16px; font-weight: 600; transition: transform .12s ease, filter .2s; }
+.ap-play:hover { filter: brightness(1.08); }
+.ap-play:active { transform: scale(.97); }
+.ap-modes { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.ap-modes::-webkit-scrollbar { display: none; }
+.ap-modes a { flex: none; height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #f5f5f7; background: var(--ap-surface); transition: background .2s; }
+.ap-modes a:hover { background: var(--ap-surface-2); }
+.ap a:focus-visible, .ap button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ap .fiche { margin-top: 28px; }
+@media (min-width: 960px) { .ap .fiche { grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; } }
+.ap .fiche-main { gap: 28px; }
+.ap .fiche-main .wiki-text p { font-size: 17px; line-height: 1.6; color: rgba(245,245,247,.86); letter-spacing: -0.01em; max-width: 60ch; }
+/* Onglets en contrôle segmenté */
+.ap .tabs-bar { border: 0; gap: 2px; padding: 3px; margin: 0; background: var(--ap-surface); border-radius: 12px; width: fit-content; max-width: 100%; position: static; backdrop-filter: none; }
+.ap .tabs-bar button { height: 36px; padding: 0 16px; margin: 0; border: 0; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--ap-2); }
+.ap .tabs-bar button[aria-selected="true"] { background: #636366; color: #fff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ap .tabs-bar i { background: none; padding: 0; font-size: 13px; font-weight: 400; color: inherit; opacity: .7; }
+.ap .tabs-panel { padding-top: 28px; }
+.ap .tabs-panel h2 { font-family: inherit; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+/* Listes : filets très fins, pas de cadre */
+.ap ol.divide-y { border: 0; }
+.ap ol.divide-y > li { border-top: 1px solid var(--ap-line) !important; border-bottom: 0 !important; padding-top: 10px; padding-bottom: 10px; }
+.ap ol.divide-y > li:first-child { border-top: 0 !important; }
+.ap ol.divide-y > li > span:first-child { font-family: inherit; font-size: 15px; font-weight: 400; color: var(--ap-3); width: 22px; }
+.ap .wiki-news li { border-color: var(--ap-line); padding: 14px 0; }
+.ap .wiki-news li:last-child { border-bottom: 0; }
+.ap .wiki-news b { font-size: 16px; }
+.ap .wiki-news small { color: var(--ap-3); }
+.ap .text-gold { color: #ff375f; }
+.ap .artist-top { background: var(--ap-surface); border: 0; border-radius: 16px; padding: 14px 16px; }
+.ap .artist-top-ic { background: var(--ap-surface-2); color: #f5f5f7; }
+.ap .gimmick-chip { background: var(--ap-surface); border: 0; }
+.ap .artist-albums img { border: 0; border-radius: 10px; box-shadow: none; }
+.ap .artist-albums p:first-of-type { font-size: 14px; font-weight: 500; }
+.ap .artist-related-item img, .ap .artist-related-item .ph { border: 0; width: 88px; height: 88px; }
+.ap .artist-related-item { width: 92px; font-size: 13px; font-weight: 500; gap: 8px; }
+.ap .artist-related-item span:last-child { max-width: 92px; }
+.ap .wiki-chrono { border: 0; background: var(--ap-surface); border-radius: 14px; }
+.ap .wiki-chrono li { border-color: var(--ap-line); }
+/* À propos */
+.ap .wiki-box { border: 0; background: var(--ap-surface); border-radius: 18px; }
+.ap .fiche-side .wiki-box-name { text-align: left; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #f5f5f7; padding: 18px 18px 6px; }
+.ap .wiki-box dl { padding: 0 18px 8px; }
+.ap .wiki-box dl > div { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; border-top: 1px solid var(--ap-line); font-size: 15px; }
+.ap .wiki-box dl > div:first-child { border-top: 0; }
+.ap .wiki-box dt { font-size: 12px; color: var(--ap-2); }
+.ap .wiki-box dd { font-weight: 400; }
+.ap .fiche-side .wiki-links { border-color: var(--ap-line); padding: 14px 18px 18px; gap: 8px; }
+.ap .fiche-side .wiki-links a { text-decoration: none; height: 32px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 999px; background: var(--ap-surface-2); font-size: 13px; font-weight: 500; }
+.ap .fiche-side .wiki-links a:hover { background: #3a3a3c; }
+.ap .wiki-src { color: var(--ap-3); padding: 0 4px; }
+.ap .ig-frame { background: var(--ap-surface); }
+@media (max-width: 959px) {
+  .ap .fiche-side { order: 2; }
+  .ap .fiche-side .wiki-box dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ap .fiche-side .wiki-box dl > div:nth-child(2) { border-top: 0; }
+  .ap .tabs-bar { width: auto; overflow-x: auto; }
+  .ap .fiche-main .wiki-text { margin-bottom: 24px; }
+}
+.ap .artist-hero-body > p span + span::before { content: none; }
+.ap .artist-hero-body > p { column-gap: 18px; }

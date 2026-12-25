@@ -177,6 +177,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
       {/* Affiche plein écran : le portrait, le nom par-dessus, les chiffres, et le bouton Jouer. */}
+      <div className="ap">
       <header className="artist-hero">
         {heroImg && <img src={heroImg} alt="" className="artist-hero-img" fetchPriority="high" />}
         <div className="artist-hero-fade" aria-hidden="true" />
@@ -186,7 +187,6 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             <a href="/artistes" className="hover:text-ink">Artistes</a><span aria-hidden="true">›</span>
             <span className="text-ink-muted">{a.name}</span>
           </nav>
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold mb-2"><BrandMark size={11} /> Blind test · {YEAR}</p>
           <h1 className="artist-hero-name">{a.name}</h1>
           <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}
@@ -197,20 +197,16 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       </header>
 
       <article className="max-w-5xl mx-auto px-5 sm:px-6 pb-20">
-        {/* Actions : jouer, et comment */}
-        <div className="artist-actions">
-          <a href={`/jouer?mode=solo&theme=${a.theme.id}&autostart=1`} className="artist-play" aria-label={`Jouer au blind test ${a.name}`}><Play size={26} fill="currentColor" className="ml-1" /></a>
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-lg font-extrabold leading-tight">Jouer au blind test {a.name}</p>
-            <p className="text-xs text-ink-muted">Gratuit · 30 s par extrait</p>
-          </div>
-        </div>
-        <div className="flex gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0" style={{ scrollbarWidth: "none" }}>
-          <a href={`/jouer?mode=solo&theme=${a.theme.id}`} className="artist-mode">Seul</a>
-          <a href={`/jouer?mode=local&theme=${a.theme.id}`} className="artist-mode">Même téléphone</a>
-          <a href={`/jouer?mode=online&theme=${a.theme.id}`} className="artist-mode">Avec mes amis</a>
-          <a href={`/jouer?mode=party&theme=${a.theme.id}`} className="artist-mode">Soirée</a>
-          <a href={`/jouer?mode=solo&theme=classics-${a.slug}`} className="artist-mode">Classiques</a>
+        {/* Actions : un bouton principal, les autres façons de jouer en discret */}
+        <div className="ap-actions">
+          <a href={`/jouer?mode=solo&theme=${a.theme.id}&autostart=1`} className="ap-play"><Play size={17} fill="currentColor" /> Jouer au blind test</a>
+          <nav className="ap-modes" aria-label="Autres façons de jouer">
+            <a href={`/jouer?mode=solo&theme=${a.theme.id}`}>Seul</a>
+            <a href={`/jouer?mode=local&theme=${a.theme.id}`}>Même téléphone</a>
+            <a href={`/jouer?mode=online&theme=${a.theme.id}`}>Avec mes amis</a>
+            <a href={`/jouer?mode=party&theme=${a.theme.id}`}>Soirée</a>
+            <a href={`/jouer?mode=solo&theme=classics-${a.slug}`}>Classiques</a>
+          </nav>
         </div>
 
         <div className="fiche">
@@ -352,7 +348,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           {wiki && facts.length > 0 && (
             <aside className="fiche-side" aria-label={`Fiche de ${a.name}`}>
               <div className="wiki-box">
-                <p className="wiki-box-name">Fiche d&apos;identité</p>
+                <p className="wiki-box-name">À propos</p>
                 <dl>
                   {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
@@ -371,6 +367,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           )}
         </div>
       </article>
+      </div>
     </>
   );
 }
