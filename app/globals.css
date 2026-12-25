@@ -4102,3 +4102,12 @@ body { overflow-x: clip; }
   .game-pick-facts { display: none; }
   .game-pick-cta { height: 44px; margin-top: 12px; font-size: 14.5px; }
 }
+
+/* ═══ Hub Jouer : choix du mode, version dépouillée ═══ */
+.ways-full { grid-column: 1 / -1; }
+.ways-2 .ways-group { margin-top: 14px; }
+.ways-2 .ways-group:first-child { margin-top: 0; }
+.ways-more { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-top: 6px; }
+.ways-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13.5px; font-weight: 700; color: rgba(245, 232, 232, 0.72); text-decoration: underline; text-decoration-color: rgba(245, 232, 232, 0.25); text-underline-offset: 4px; }
+.ways-more a:hover { color: #fff; }
+@media (min-width: 720px) { .ways-2 { grid-template-columns: 1fr 1fr; gap: 10px; } }
