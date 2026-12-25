@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { BrandTile } from "@/components/BrandMark";
 import { getTrending, getNewReleases } from "@/lib/trending";
 import NewsList from "@/components/NewsList";
+import BriefList from "@/components/BriefList";
+import { getBriefs } from "@/lib/briefs";
 import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
 
@@ -41,6 +43,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
   const tab: Tab = (TABS.find((t) => t.id === sp.onglet)?.id ?? "tendances") as Tab;
   const genre = sp.genre === "tout" ? "tout" : "rap";
 
+  const briefs = tab === "actu" ? getBriefs(12) : [];
   const [tracks, releases, news, posts] = await Promise.all([
     tab === "tendances" ? getTrending(genre, 30) : Promise.resolve([]),
     tab === "sorties" ? getNewReleases(18) : Promise.resolve([]),
@@ -98,6 +101,14 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
 
       {tab === "actu" && (
         <>
+          {briefs.length > 0 && (
+            <div className="mb-8">
+              <h2 className="font-display text-xl font-bold mb-1">Les brèves DailyRap</h2>
+              <p className="text-xs text-ink-faint mb-3">L&apos;info en deux phrases, relevée plusieurs fois par jour. La source est citée sous chaque brève.</p>
+              <BriefList items={briefs} />
+              <h2 className="font-display text-xl font-bold mt-8 mb-3">Dans la presse</h2>
+            </div>
+          )}
           <NewsList items={news} />
         </>
       )}

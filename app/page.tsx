@@ -15,6 +15,8 @@ import ReferralCard from "@/components/ReferralCard";
 import ActivityFeed from "@/components/ActivityFeed";
 import TrendingStrip from "@/components/TrendingStrip";
 import NewsList from "@/components/NewsList";
+import BriefList from "@/components/BriefList";
+import { getBriefs } from "@/lib/briefs";
 import { getNews } from "@/lib/news";
 import { ChevronRight, Newspaper, Gift, Info } from "lucide-react";
 import { AppStoreCallout } from "@/components/AppComingSoon";
@@ -82,7 +84,8 @@ const POPULAR_THEME_LINKS = THEME_OPTIONS.filter((t) => t.id !== "mix")
 export const revalidate = 1800;
 
 export default async function Home() {
-  const news = await getNews(4);
+  const briefs = getBriefs(4);
+  const news = briefs.length ? [] : await getNews(4);
   return (
     <>
       <HomeHero />
@@ -256,7 +259,7 @@ export default async function Home() {
             <h2 id="news-title" className="font-display text-lg sm:text-xl font-bold inline-flex items-center gap-1.5"><Newspaper size={16} className="text-gold" /> Dernières actus</h2>
             <a href="/actu?onglet=actu" className="text-xs font-semibold text-glow inline-flex items-center gap-1">Toute l&apos;actu <ChevronRight size={12} /></a>
           </div>
-          <NewsList items={news} compact />
+          {briefs.length > 0 ? <BriefList items={briefs} compact /> : <NewsList items={news} compact />}
           </div>
         </details>
         <details className="home-fold" data-tone="gold">
