@@ -1,15 +1,21 @@
 /*
- * Actu rap / musique urbaine — agrégée depuis les flux RSS des médias spécialisés.
- * Pas de base à remplir : on lit les flux (cache 30 min), on garde les 30 plus récents,
- * chaque titre renvoie vers l'article d'origine (source créditée).
- * Pour changer les sources sans toucher au code : NEWS_FEEDS="Nom|https://…/feed,Nom|…".
+ * Actu rap français — les titres du jour, lus dans Google Actualités (flux gratuit, toujours
+ * à jour, qui regroupe toute la presse). Les sites des médias rap ne publient plus assez
+ * souvent pour alimenter l'onglet, et lire les réseaux sociaux d'autres comptes est payant
+ * ou fermé. Pas de base à remplir : flux lus à la demande (cache 30 min), filtrés pour ne
+ * garder que le rap francophone, dédoublonnés, chaque titre ouvre l'article d'origine.
  */
+import { THEME_ARTISTS } from "@/lib/themeSources";
+
 export type NewsItem = { title: string; link: string; source: string; date: string | null; image: string | null };
 
+const GN = (q: string) => `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:7d`)}&hl=fr&gl=FR&ceid=FR:fr`;
+const STARS = ["Jul", "Ninho", "Gims", "Booba", "Damso", "Orelsan", "PNL", "Nekfeu", "SCH", "Tiakola", "Gazo", "Werenoi", "PLK", "SDM", "Theodora", "Laylow", "Hamza", "Niska", "Soprano", "Aya Nakamura", "Kaaris", "Vald", "Lomepal", "Josman", "Zamdane", "Alpha Wann"];
 const DEFAULT_FEEDS: { name: string; url: string }[] = [
-  { name: "Booska-P", url: "https://www.booska-p.com/feed/" },
-  { name: "Rap Élite", url: "https://www.rapelite.com/feed/" },
-  { name: "Mouv'", url: "https://www.radiofrance.fr/mouv/rss" },
+  { name: "Google Actualités", url: GN('"rap français" OR "rap fr" OR "rap francophone"') },
+  { name: "Google Actualités", url: GN("rappeur OR rappeuse album OR clip OR concert OR tournée OR single") },
+  { name: "Google Actualités", url: GN(`(${STARS.slice(0, 13).map((n) => `"${n}"`).join(" OR ")}) rap`) },
+  { name: "Google Actualités", url: GN(`(${STARS.slice(13).map((n) => `"${n}"`).join(" OR ")}) rap`) },
 ];
 
 function feeds() {
@@ -19,6 +25,20 @@ function feeds() {
     const [name, url] = s.split("|");
     return { name: (name ?? "").trim(), url: (url ?? "").trim() };
   }).filter((f) => f.name && f.url);
+}
+
+/* Ne garder que le rap francophone : le titre doit citer un artiste de notre catalogue ou
+   parler explicitement de rap français. Les noms trop courts ou ambigus sont ignorés. */
+const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const AMBIGUOUS = new Set(["rk", "tif", "oli", "leto", "soprano", "dinos", "niro", "mister you", "black m", "la zarra", "mig", "ven1", "rsko", "sat", "naza", "kalash", "joe", "dry", "lim", "ali", "sam", "sofiane", "luidji", "georgio", "disiz", "hatik", "bosh", "zola", "marwa loud", "imen es", "eva", "lynda", "wejdene", "ronisia", "wallen", "shay", "meryl", "doria", "le crime"]);
+const ARTIST_NAMES: string[] = [...new Set(Object.values(THEME_ARTISTS).flat().map(plain))].filter((n) => n.length >= 4 && !AMBIGUOUS.has(n));
+const ARTIST_RE = new RegExp(`(^| )(${[...ARTIST_NAMES, "jul", "sch", "pnl", "plk", "sdm", "iam", "ntm", "soprano", "dinos", "disiz", "zola", "leto", "bigflo"].map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})( |$)`);
+const TOPIC_RE = /rap francais|rap fr |rap francophone|rappeur francais|rappeuse francaise|rappeur marseillais|rappeur parisien|rap marseillais|rap belge/;
+const US_RE = /50 cent|kanye|drake|future |lil |travis scott|eminem|jay z|kendrick|snoop|diddy|cardi b|nicki minaj|tupac|asap rocky|young thug|tory lanez|megan thee/;
+function isFrenchRap(title: string): boolean {
+  const t = plain(title);
+  if (US_RE.test(`${t} `)) return TOPIC_RE.test(`${t} `);
+  return TOPIC_RE.test(`${t} `) || ARTIST_RE.test(t);
 }
 
 function clean(s: string) {
@@ -49,12 +69,14 @@ async function readFeed(f: { name: string; url: string }): Promise<NewsItem[]> {
     if (!res.ok) return [];
     const xml = await res.text();
     const items = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) ?? xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) ?? [];
-    return items.slice(0, 15).map((b) => {
-      const title = tag(b, "title") ?? "";
+    return items.slice(0, 60).map((b) => {
+      const src = tag(b, "source");
+      let title = tag(b, "title") ?? "";
+      if (src && title.endsWith(` - ${src}`)) title = title.slice(0, -(` - ${src}`).length).trim();
       const link = tag(b, "link") ?? (b.match(/<link[^>]+href="([^"]+)"/i)?.[1] ?? "");
       const dateRaw = tag(b, "pubDate") ?? tag(b, "published") ?? tag(b, "updated") ?? tag(b, "dc:date");
       const date = dateRaw && !Number.isNaN(Date.parse(dateRaw)) ? new Date(dateRaw).toISOString() : null;
-      return { title, link, source: f.name, date, image: image(b) };
+      return { title, link, source: src ?? f.name, date, image: image(b) };
     }).filter((i) => i.title && i.link);
   } catch {
     return [];
@@ -77,7 +99,25 @@ async function ogImage(url: string): Promise<string | null> {
 
 export async function getNews(limit = 30): Promise<NewsItem[]> {
   const all = (await Promise.all(feeds().map(readFeed))).flat();
-  const sorted = all.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, limit);
-  await Promise.all(sorted.slice(0, 12).filter((i) => !i.image).map(async (i) => { i.image = await ogImage(i.link); }));
-  return sorted;
+  const custom = !!process.env.NEWS_FEEDS;
+  const seenLinks = new Set<string>();
+  const kept: Set<string>[] = [];
+  const perSource = new Map<string, number>();
+  const out: NewsItem[] = [];
+  for (const i of all.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))) {
+    if (!custom && (!isFrenchRap(i.title) || /billet|billetterie|reservation|places? disponibles/.test(plain(i.title)))) continue;
+    if (seenLinks.has(i.link)) continue;
+    // Une même info reprise par plusieurs journaux : on garde la première. Deux titres qui
+    // partagent la moitié de leurs mots importants racontent la même chose.
+    const words = new Set(plain(i.title).split(" ").filter((w) => w.length > 3));
+    const dup = kept.some((k) => { let n = 0; for (const w of words) if (k.has(w)) n++; return n >= Math.max(2, Math.ceil(Math.min(words.size, k.size) * 0.5)); });
+    if (dup) continue;
+    const source = i.source.replace(/^[\s|_-]+|[\s|_-]+$/g, "").replace(/\s*[_|]\s.*$/, "").trim() || "Presse";
+    const n = perSource.get(source) ?? 0;
+    if (n >= 4) continue; // pas plus de 4 titres d'un même média
+    seenLinks.add(i.link); kept.push(words); perSource.set(source, n + 1);
+    out.push({ ...i, source });
+    if (out.length >= limit) break;
+  }
+  return out;
 }

@@ -14,9 +14,8 @@ import BrandMark, { BrandTile } from "@/components/BrandMark";
 import ReferralCard from "@/components/ReferralCard";
 import ActivityFeed from "@/components/ActivityFeed";
 import TrendingStrip from "@/components/TrendingStrip";
-import XAccounts from "@/components/XAccounts";
-import XFeed from "@/components/XFeed";
-import { getXFeed } from "@/lib/xFeed";
+import NewsList from "@/components/NewsList";
+import { getNews } from "@/lib/news";
 import { ChevronRight, Newspaper, Gift, Info } from "lucide-react";
 import { AppStoreCallout } from "@/components/AppComingSoon";
 import { THEME_OPTIONS } from "@/lib/themes";
@@ -83,7 +82,7 @@ const POPULAR_THEME_LINKS = THEME_OPTIONS.filter((t) => t.id !== "mix")
 export const revalidate = 1800;
 
 export default async function Home() {
-  const xPosts = await getXFeed(4);
+  const news = await getNews(4);
   return (
     <>
       <HomeHero />
@@ -248,16 +247,16 @@ export default async function Home() {
             <span className="home-fold-icon"><Newspaper size={18} /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-display text-base sm:text-lg font-bold leading-tight">Dernières actus rap</span>
-              <span className="block text-xs text-ink-faint mt-0.5">Ce que les médias rap publient sur X</span>
+              <span className="block text-xs text-ink-faint mt-0.5">Les titres du jour, dans toute la presse</span>
             </span>
             <ChevronRight size={18} className="home-fold-chevron" />
           </summary>
           <div className="home-fold-body">
           <div className="flex items-baseline justify-between mb-2.5">
-            <h2 id="news-title" className="font-display text-lg sm:text-xl font-bold inline-flex items-center gap-1.5"><Newspaper size={16} className="text-gold" /> L&apos;actu sur X</h2>
+            <h2 id="news-title" className="font-display text-lg sm:text-xl font-bold inline-flex items-center gap-1.5"><Newspaper size={16} className="text-gold" /> Dernières actus</h2>
             <a href="/actu?onglet=actu" className="text-xs font-semibold text-glow inline-flex items-center gap-1">Toute l&apos;actu <ChevronRight size={12} /></a>
           </div>
-          {xPosts ? <XFeed posts={xPosts} compact /> : <XAccounts compact limit={4} />}
+          <NewsList items={news} compact />
           </div>
         </details>
         <details className="home-fold" data-tone="gold">
