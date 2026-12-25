@@ -1,4 +1,5 @@
-import { LogIn, User as UserIcon, ChevronLeft } from "lucide-react";
+import { LogIn, User as UserIcon, ChevronLeft, Share2, KeyRound, Lock, Bell, Palette, LifeBuoy, Trash2 } from "lucide-react";
+import SettingsShell from "@/components/SettingsShell";
 import BackToGame from "@/components/BackToGame";
 import { createClient } from "@/lib/supabase/server";
 import AccountSettingsForm from "@/components/AccountSettingsForm";
@@ -12,7 +13,6 @@ import ProfileViewsToggle from "@/components/ProfileViewsToggle";
 import GlassSetting from "@/components/GlassSetting";
 import SignInCta from "@/components/SignInCta";
 import ShareProfileCard from "@/components/ShareProfileCard";
-import ProfileSocialForm from "@/components/ProfileSocialForm";
 import { cleanArtists } from "@/lib/socials";
 import { loadProfileBundle } from "@/lib/profileData";
 
@@ -55,8 +55,8 @@ export default async function ParametresPage() {
   const allBadges = [...bundle.badges.game, ...bundle.badges.fans];
 
   return (
-    <section className="max-w-2xl mx-auto px-5 sm:px-6 pt-10 sm:pt-16 pb-32">
-      <div className="flex items-center justify-between mb-5">
+    <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-32">
+      <div className="flex items-center justify-between mb-4">
         <a href={profile?.username ? `/profil/${profile.username}` : "/profil"} className="back-link">
           <ChevronLeft size={16} /> Mon profil
         </a>
@@ -66,57 +66,51 @@ export default async function ParametresPage() {
           </a>
         )}
       </div>
-      <p className="stage-kicker mb-2">Réglages</p>
-      <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-2">Ton compte, de A à Z.</h1>
-      <p className="text-ink-muted mb-8">Profil, connexion, notifications, aide. Chaque bloc s&apos;enregistre seul.</p>
+      <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-6">Réglages</h1>
 
-      <h2 className="stage-kicker mb-2.5">Profil</h2>
-      <AccountSettingsForm
-        userId={user.id}
-        username={profile?.username ?? null}
-        initialDisplayName={displayName}
-        initialAvatarUrl={profile?.avatar_url ?? null}
-        initialBanner={profile?.banner ?? null}
-        initialBio={profile?.bio ?? null}
-        initialShowcase={profile?.showcase ?? []}
-        badges={allBadges}
+      <SettingsShell
+        sections={[
+          {
+            id: "profil", label: "Modifier le profil", hint: "Photo, pseudo, bio, réseaux", icon: <UserIcon size={20} />, group: "Ton profil",
+            content: (
+              <AccountSettingsForm
+                userId={user.id}
+                username={profile?.username ?? null}
+                initialDisplayName={displayName}
+                initialAvatarUrl={profile?.avatar_url ?? null}
+                initialBanner={profile?.banner ?? null}
+                initialBio={profile?.bio ?? null}
+                initialShowcase={profile?.showcase ?? []}
+                badges={allBadges}
+                social={social ? {
+                  socials: (social.socials && typeof social.socials === "object" ? social.socials : {}) as Record<string, string>,
+                  city: social.city ?? null,
+                  now_playing: social.now_playing ?? null,
+                  top_artists: cleanArtists(social.top_artists),
+                } : null}
+              />
+            ),
+          },
+          {
+            id: "partage", label: "Partage et certification", hint: "Ton lien, le badge certifié", icon: <Share2 size={20} />, group: "Ton profil",
+            content: (
+              <>
+                {profile?.username && <ShareProfileCard username={profile.username} />}
+                <VerificationRequest userId={user.id} verified={!!profile?.verified} requestedAt={profile?.verification_requested_at ?? null} />
+              </>
+            ),
+          },
+          {
+            id: "compte", label: "Compte et connexion", hint: "E-mail, mot de passe", icon: <KeyRound size={20} />, group: "Ton compte",
+            content: <AccountSecurity email={user.email ?? null} providers={(user.app_metadata?.providers as string[] | undefined) ?? [user.app_metadata?.provider ?? "email"]} />,
+          },
+          { id: "confidentialite", label: "Confidentialité", hint: "Qui voit tes visites", icon: <Lock size={20} />, group: "Ton compte", content: <ProfileViewsToggle userId={user.id} initialOn={profile?.profile_views_on !== false} /> },
+          { id: "notifications", label: "Son et notifications", hint: "Volume, alertes", icon: <Bell size={20} />, group: "Préférences", content: <><SoundSettings /><PushToggle /></> },
+          { id: "apparence", label: "Apparence", hint: "Effet verre", icon: <Palette size={20} />, group: "Préférences", content: <GlassSetting /> },
+          { id: "aide", label: "Aide et contact", hint: "Questions, nous écrire", icon: <LifeBuoy size={20} />, group: "Plus", content: <HelpLinks username={profile?.username ?? null} /> },
+          { id: "suppression", label: "Supprimer le compte", hint: "Zone sensible", icon: <Trash2 size={20} />, group: "Plus", content: <DeleteAccount /> },
+        ]}
       />
-      {social && (
-        <div className="mt-4">
-          <ProfileSocialForm
-            userId={user.id}
-            initial={{
-              socials: (social.socials && typeof social.socials === "object" ? social.socials : {}) as Record<string, string>,
-              city: social.city ?? null,
-              now_playing: social.now_playing ?? null,
-              top_artists: cleanArtists(social.top_artists),
-            }}
-          />
-        </div>
-      )}
-      {profile?.username && <div className="mt-4"><ShareProfileCard username={profile.username} /></div>}
-      <div className="mt-4">
-        <VerificationRequest userId={user.id} verified={!!profile?.verified} requestedAt={profile?.verification_requested_at ?? null} />
-      </div>
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Compte et connexion</h2>
-      <AccountSecurity email={user.email ?? null} providers={(user.app_metadata?.providers as string[] | undefined) ?? [user.app_metadata?.provider ?? "email"]} />
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Confidentialité</h2>
-      <ProfileViewsToggle userId={user.id} initialOn={profile?.profile_views_on !== false} />
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Apparence</h2>
-      <GlassSetting />
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Son et notifications</h2>
-      <SoundSettings />
-      <div className="mt-4"><PushToggle /></div>
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Aide et contact</h2>
-      <HelpLinks username={profile?.username ?? null} />
-
-      <h2 className="stage-kicker mt-10 mb-2.5">Zone sensible</h2>
-      <DeleteAccount />
     </section>
   );
 }

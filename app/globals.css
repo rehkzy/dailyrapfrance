@@ -4283,3 +4283,70 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .brief[data-pic], article[data-pic] { display: flex; gap: 14px; align-items: flex-start; }
 .brief-pic { flex: none; width: 72px; height: 72px; border-radius: 14px; object-fit: cover; object-position: 50% 22%; }
 @media (min-width: 640px) { .mag-lead:not([data-pic]) .mag-lead-title { max-width: none; font-size: 28px; } }
+
+/* ───────── Messages toujours à portée (ordinateur) ───────── */
+.dock { display: none; }
+@media (min-width: 960px) { .dock { display: block; position: fixed; right: 24px; bottom: 24px; z-index: 60; } }
+.dock-pill { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border-radius: 999px; color: #f7efe6; background: #1a1012; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 700; font-size: 15px; cursor: pointer; transition: transform .12s ease, border-color .2s; }
+.dock-pill:hover { border-color: rgba(255,255,255,.32); }
+.dock-pill:active { transform: scale(.97); }
+.dock-pill:focus-visible, .dock a:focus-visible, .dock-head button:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 2px; }
+.dock-ico { position: relative; display: grid; place-items: center; }
+.dock-ico i { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--red, #f0001c); }
+.dock-faces { display: flex; padding-left: 4px; }
+.dock-faces .dock-face { margin-left: -8px; border: 2px solid #1a1012; }
+.dock-face { flex: none; display: block; border-radius: 50%; background-size: cover; background-position: center; background-color: #2a1a1d; }
+.dock-face-empty { display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff3b4e, #780101); }
+.dock-panel { position: absolute; right: 0; bottom: 68px; width: 360px; max-height: min(520px, calc(100vh - 140px)); display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #150c0e; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.6); animation: dock-in .16s ease; transform-origin: bottom right; }
+@keyframes dock-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .dock-panel { animation: none; } }
+.dock-head { display: flex; align-items: center; gap: 6px; padding: 14px 12px 12px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.dock-head b { flex: 1; font-size: 16px; }
+.dock-head a, .dock-head button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: rgba(247,239,230,.7); }
+.dock-head a:hover, .dock-head button:hover { background: rgba(255,255,255,.08); color: #fff; }
+.dock-list { overflow-y: auto; padding: 6px; }
+.dock-row { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; }
+.dock-row:hover { background: rgba(255,255,255,.06); }
+.dock-name { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock-last { display: block; font-size: 13px; color: rgba(247,239,230,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock-row[data-unread] .dock-name { font-weight: 800; }
+.dock-row[data-unread] .dock-last { color: #f7efe6; }
+.dock-dot { flex: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--red, #f0001c); }
+.dock-empty { padding: 24px 14px; font-size: 14px; color: rgba(247,239,230,.6); text-align: center; }
+.dock-empty a { color: #fff; text-decoration: underline; }
+.dock-all { display: block; padding: 13px; text-align: center; font-size: 13px; font-weight: 700; border-top: 1px solid rgba(255,255,255,.08); }
+.dock-all:hover { background: rgba(255,255,255,.05); }
+
+/* ───────── Réglages rangés (menu + une rubrique) ───────── */
+.set { display: block; }
+.set-group { font-size: 12px; font-weight: 700; color: rgba(247,239,230,.5); margin: 18px 12px 6px; }
+.set-nav > div:first-child .set-group { margin-top: 0; }
+.set-item { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 12px; border-radius: 14px; text-align: left; color: #f7efe6; cursor: pointer; }
+.set-item:hover { background: rgba(255,255,255,.05); }
+.set-item:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: -2px; }
+.set-item b { display: block; font-size: 15px; font-weight: 600; }
+.set-item small { display: block; font-size: 12px; color: rgba(247,239,230,.5); }
+.set-ico { flex: none; display: grid; opacity: .85; }
+.set-chev { flex: none; color: rgba(247,239,230,.4); }
+.set-title { font-family: var(--font-display, inherit); font-size: 22px; font-weight: 700; margin: 6px 0 16px; }
+.set-main { display: none; }
+.set[data-open] .set-nav { display: none; }
+.set[data-open] .set-main { display: block; }
+@media (min-width: 900px) {
+  .set { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .set-nav, .set[data-open] .set-nav { display: block; position: sticky; top: 96px; padding-right: 24px; border-right: 1px solid rgba(255,255,255,.08); }
+  .set-main { display: block; max-width: 640px; }
+  .set-back, .set-chev { display: none; }
+  .set-item[aria-current="page"] { background: rgba(255,255,255,.09); }
+  .set-title { margin-top: 0; }
+}
+/* Modifier le profil : une fiche, un bouton */
+.pe { display: grid; gap: 16px; }
+.pe-avatar { width: 72px; height: 72px; }
+@media (min-width: 640px) { .pe-avatar { width: 72px; height: 72px; } }
+.pe-bar { position: sticky; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 18px; background: rgba(21,12,14,.94); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(12px); }
+.pe-bar[data-dirty] { border-color: rgba(240,0,28,.55); box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.pe-bar p { flex: 1; min-width: 0; font-size: 13px; color: rgba(247,239,230,.7); }
+.pe-cancel { height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: rgba(247,239,230,.8); }
+.pe-cancel:hover { background: rgba(255,255,255,.07); }
+@media (max-width: 959px) { .pe-bar { bottom: calc(92px + env(safe-area-inset-bottom)); } }

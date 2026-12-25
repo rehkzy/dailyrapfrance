@@ -45,7 +45,7 @@ export default async function ProfileViewsPage() {
         <div className="ticket p-5 flex items-center gap-4">
           <span className="w-11 h-11 rounded-xl bg-white/6 grid place-items-center shrink-0"><EyeOff size={20} /></span>
           <span className="min-w-0 flex-1 text-sm">Tu as coupé les vues de profil : tu ne vois plus qui te visite, et tes visites ne sont plus enregistrées.</span>
-          <a href="/parametres#vues" className="sticker sticker-sm !h-9 !px-3 text-xs shrink-0">Activer</a>
+          <a href="/parametres#confidentialite" className="sticker sticker-sm !h-9 !px-3 text-xs shrink-0">Activer</a>
         </div>
       ) : list.length === 0 ? (
         <div className="ticket p-6 text-center">
