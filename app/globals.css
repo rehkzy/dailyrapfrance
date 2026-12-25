@@ -4165,12 +4165,12 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .pf-body { position: relative; z-index: 1; padding: 0 20px 20px; }
 @media (min-width: 640px) { .pf-body { padding: 0 24px 24px; } }
 .pf-top { display: flex; align-items: flex-end; gap: 16px; margin-top: -48px; }
-.pf-avatar { position: relative; flex: none; box-sizing: border-box; aspect-ratio: 1; width: 96px; height: 96px; border-radius: 50%; padding: 0; border: 4px solid #0f0809; background: #0f0809; overflow: hidden; display: grid; place-items: center; cursor: zoom-in; transition: transform .15s ease; }
+.pf-avatar { position: relative; flex: none; box-sizing: border-box; aspect-ratio: 1; width: 96px; height: 96px; border-radius: 50%; padding: 0; border: 4px solid #0f0809; background: #0f0809; overflow: hidden; display: block; cursor: zoom-in; -webkit-appearance: none; appearance: none; transition: transform .15s ease; }
 .pf-avatar:active { transform: scale(.96); }
 .pf-avatar:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 3px; }
-.pf-avatar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 50%; }
+.pf-avatar-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; border-radius: 50%; background-size: cover; background-position: center; background-repeat: no-repeat; }
 .pf-avatar-ring { box-shadow: 0 0 0 2px var(--red, #f0001c); }
-.pf-avatar-empty { cursor: default; color: #fff; font-size: 34px; font-weight: 800; background: linear-gradient(135deg, #ff3b4e, #780101); }
+.pf-avatar-empty { display: grid; place-items: center; cursor: default; color: #fff; font-size: 34px; font-weight: 800; background: linear-gradient(135deg, #ff3b4e, #780101); }
 @media (min-width: 640px) { .pf-avatar { width: 120px; height: 120px; } .pf-top { margin-top: -60px; } }
 .pf-counters { flex: 1; min-width: 0; display: grid; gap: 4px; padding-bottom: 4px; }
 .pf-counters > * { text-align: center; padding: 4px 0; border-radius: 12px; min-width: 0; }

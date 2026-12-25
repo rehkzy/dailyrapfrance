@@ -21,7 +21,7 @@ export default function AvatarZoom({ src, name, ring = false }: { src: string | 
   return (
     <>
       <button type="button" className={cls} onClick={() => setOpen(true)} aria-label={`Voir la photo de ${name} en grand`}>
-        <img src={src} alt="" />
+        <span className="pf-avatar-img" style={{ backgroundImage: `url("${src.replace(/["\\\n\r]/g, "")}")` }} />
       </button>
       {open && createPortal(
         <div className="pf-zoom" role="dialog" aria-modal="true" aria-label={`Photo de ${name}`} onClick={() => setOpen(false)}>
