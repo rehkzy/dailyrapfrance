@@ -15,6 +15,7 @@ import { gimmicksOf } from "@/lib/gimmicks";
 import { getWiki, bioSentences, frDate, yearOf, cleanGenres, sameAs, WIKI_DATE } from "@/lib/artistWiki";
 import { artistNews } from "@/lib/news";
 import { getBriefs } from "@/lib/briefs";
+import InstagramProfile from "@/components/InstagramProfile";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -213,6 +214,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
         <nav aria-label="Sommaire" className="wiki-toc">
           {bio.length > 0 && <a href="#bio">Biographie</a>}
           {(news.length > 0 || briefs.length > 0) && <a href="#actu">Actu</a>}
+          {wiki?.instagram && <a href="#instagram">Instagram</a>}
           <a href="#top-title">Titres</a>
           {fullAlbums.length > 0 && <a href="#disco-title">Albums</a>}
           <a href="#rel-title">Artistes proches</a>
@@ -269,6 +271,14 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               ))}
             </ul>
             <a href="/actu?onglet=actu" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-3">Toute l&apos;actu rap <ArrowRight size={14} /></a>
+          </section>
+        )}
+
+        {/* Son Instagram, affiché par Instagram */}
+        {wiki?.instagram && (
+          <section id="instagram" aria-labelledby="ig-title" className="wiki scroll-mt-24">
+            <h2 id="ig-title" className="wiki-h">{a.name} sur Instagram</h2>
+            <InstagramProfile handle={wiki.instagram} name={a.name} />
           </section>
         )}
 

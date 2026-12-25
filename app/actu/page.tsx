@@ -5,6 +5,8 @@ import { getTrending, getNewReleases } from "@/lib/trending";
 import NewsList from "@/components/NewsList";
 import BriefList from "@/components/BriefList";
 import { getBriefs } from "@/lib/briefs";
+import { ARTISTS } from "@/lib/artists";
+import { getWiki } from "@/lib/artistWiki";
 import { withPhotos } from "@/lib/news";
 import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
@@ -111,6 +113,15 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
             </div>
           )}
           <NewsList items={news} />
+          <section className="mt-10" aria-labelledby="ig-strip">
+            <h2 id="ig-strip" className="font-display text-xl font-bold mb-1">Les rappeurs sur Instagram</h2>
+            <p className="text-xs text-ink-faint mb-3">Leurs dernières publications, sur la fiche de chaque artiste.</p>
+            <div className="ig-strip">
+              {ARTISTS.filter((a) => getWiki(a.slug)?.instagram).map((a) => (
+                <a key={a.slug} href={`/artistes/${a.slug}#instagram`}>{a.name}</a>
+              ))}
+            </div>
+          </section>
         </>
       )}
     </section>

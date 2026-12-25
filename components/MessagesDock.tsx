@@ -19,8 +19,8 @@ const HIDE = /^\/(messages|jouer|b\/|admin|ecran|rejoindre|devine|jeux|clips)/;
 
 function Face({ m, size }: { m: Lite | undefined; size: number }) {
   const s = { width: size, height: size };
-  if (m?.avatar_url) return <span className="dock-face" style={{ ...s, backgroundImage: `url("${m.avatar_url.replace(/["\\\n\r]/g, "")}")` }} />;
-  return <span className="dock-face dock-face-empty" style={{ ...s, fontSize: size * 0.42 }}>{(m?.display_name ?? "?").slice(0, 1).toUpperCase()}</span>;
+  if (m?.avatar_url) return <span className="mdock-face" style={{ ...s, backgroundImage: `url("${m.avatar_url.replace(/["\\\n\r]/g, "")}")` }} />;
+  return <span className="mdock-face dock-face-empty" style={{ ...s, fontSize: size * 0.42 }}>{(m?.display_name ?? "?").slice(0, 1).toUpperCase()}</span>;
 }
 
 export default function MessagesDock() {
@@ -54,35 +54,35 @@ export default function MessagesDock() {
   const faces = (chats ?? []).slice(0, 3).map((c) => others(c)[0]);
 
   return (
-    <div className="dock" ref={box}>
+    <div className="mdock" ref={box}>
       {open && (
-        <div className="dock-panel" role="dialog" aria-label="Messages récents">
-          <div className="dock-head">
+        <div className="mdock-panel" role="dialog" aria-label="Messages récents">
+          <div className="mdock-head">
             <b>Messages</b>
             <Link href="/messages" aria-label="Ouvrir la messagerie en grand" title="Ouvrir en grand"><Maximize2 size={16} /></Link>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fermer"><X size={18} /></button>
           </div>
-          <div className="dock-list">
-            {chats === null && <p className="dock-empty">Chargement…</p>}
-            {chats?.length === 0 && <p className="dock-empty">Aucune conversation. <Link href="/amis">Écris à un ami</Link></p>}
+          <div className="mdock-list">
+            {chats === null && <p className="mdock-empty">Chargement…</p>}
+            {chats?.length === 0 && <p className="mdock-empty">Aucune conversation. <Link href="/amis">Écris à un ami</Link></p>}
             {chats?.slice(0, 8).map((c) => (
-              <Link key={c.id} href={`/messages/c/${c.id}`} className="dock-row" data-unread={c.unread > 0 || undefined}>
+              <Link key={c.id} href={`/messages/c/${c.id}`} className="mdock-row" data-unread={c.unread > 0 || undefined}>
                 <Face m={others(c)[0]} size={44} />
                 <span className="min-w-0 flex-1">
-                  <span className="dock-name">{nameOf(c)}</span>
-                  <span className="dock-last">{c.last ? `${c.last.from === user.id ? "Toi : " : ""}${previewOf(c.last.body)}` : "Nouveau groupe"}</span>
+                  <span className="mdock-name">{nameOf(c)}</span>
+                  <span className="mdock-last">{c.last ? `${c.last.from === user.id ? "Toi : " : ""}${previewOf(c.last.body)}` : "Nouveau groupe"}</span>
                 </span>
-                {c.unread > 0 && <span className="dock-dot" aria-label={`${c.unread} non lu${c.unread > 1 ? "s" : ""}`}>{c.unread > 9 ? "9+" : c.unread}</span>}
+                {c.unread > 0 && <span className="mdock-dot" aria-label={`${c.unread} non lu${c.unread > 1 ? "s" : ""}`}>{c.unread > 9 ? "9+" : c.unread}</span>}
               </Link>
             ))}
           </div>
-          <Link href="/messages" className="dock-all">Voir toutes les conversations</Link>
+          <Link href="/messages" className="mdock-all">Voir toutes les conversations</Link>
         </div>
       )}
-      <button type="button" className="dock-pill" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={unread > 0 ? `Messages, ${unread} conversation${unread > 1 ? "s" : ""} non lue${unread > 1 ? "s" : ""}` : "Messages"}>
-        <span className="dock-ico"><MessageCircle size={20} />{unread > 0 && <i>{unread > 9 ? "9+" : unread}</i>}</span>
-        <span className="dock-label">Messages</span>
-        {faces.length > 0 && <span className="dock-faces">{faces.map((m, i) => <Face key={i} m={m} size={26} />)}</span>}
+      <button type="button" className="mdock-pill" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={unread > 0 ? `Messages, ${unread} conversation${unread > 1 ? "s" : ""} non lue${unread > 1 ? "s" : ""}` : "Messages"}>
+        <span className="mdock-ico"><MessageCircle size={20} />{unread > 0 && <i>{unread > 9 ? "9+" : unread}</i>}</span>
+        <span className="mdock-label">Messages</span>
+        {faces.length > 0 && <span className="mdock-faces">{faces.map((m, i) => <Face key={i} m={m} size={26} />)}</span>}
       </button>
     </div>
   );
