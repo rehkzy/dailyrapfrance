@@ -4746,3 +4746,21 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
   .ap-tile-row > p { flex: 0 1 auto; min-width: 0; padding-right: 16px; margin-right: 16px; }
   .ap-now { margin-top: 12px; }
 }
+
+/* Tuiles : logo de la plateforme en tête, petit picto devant ce que compte le chiffre (fans, abonnés, vues). */
+.ap-tile h3 img { width: auto; height: 18px; flex: none; border-radius: 4px; }
+.ap-tile h3 svg { width: 16px; height: 16px; }
+.ap-tile p > span { display: flex; align-items: center; gap: 5px; }
+.ap-tile p > span svg { flex: none; opacity: .8; }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ap-chips .ap-now { margin-top: 0; }
+.ap-now[data-plain] i { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(247,239,230,.1); color: #f7efe6; }
+.ap-now[data-plain] small { color: rgba(247,239,230,.62); }
+@media (max-width: 560px) { .ap-chips { margin-top: 10px; gap: 8px; } }
+.ap-tile:not([data-wide]):not([data-full]) { max-width: 215px; }
+@media (max-width: 560px) {
+  /* Les deux pastilles tiennent sur une ligne qui défile au doigt : le bouton Jouer reste à l'écran. */
+  .ap-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
+  .ap-chips::-webkit-scrollbar { display: none; }
+  .ap-chips .ap-now { flex: none; max-width: 78vw; }
+}

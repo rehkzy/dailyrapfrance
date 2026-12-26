@@ -20,10 +20,9 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
-import { InstagramIcon } from "@/components/SocialIcons";
 import { instagramFollowers } from "@/lib/instagramStats";
 import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
-import { Award } from "lucide-react";
+import { Award, Eye, Heart } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
 import { artistClips, channelStats } from "@/lib/youtubeFeed";
 
@@ -57,14 +56,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: { title, description, url, type: "article", images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [`${url}/opengraph-image`] },
   };
-}
-
-/* Repères de plateforme dessinés au trait, dans le ton des autres icônes du site. */
-function DeezerMark() {
-  return <svg viewBox="0 0 24 24" className="ap-ico" aria-hidden="true" fill="currentColor"><rect x="2" y="15" width="4" height="5" rx="1" /><rect x="7.3" y="11" width="4" height="9" rx="1" /><rect x="12.6" y="7" width="4" height="13" rx="1" /><rect x="18" y="4" width="4" height="16" rx="1" /></svg>;
-}
-function YouTubeMark() {
-  return <svg viewBox="0 0 24 24" className="ap-ico" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor" /><path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="#0a0707" /></svg>;
 }
 
 /* « 2,1 M » : le nombre en grand, l'unité en petit. */
@@ -221,37 +212,30 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <ul className="ap-tiles" aria-label={`${a.name} en chiffres`}>
             {artist?.nb_fan ? (
               <li className="ap-tile">
-                <h3><DeezerMark /> Deezer</h3>
-                <p><Num v={formatFans(artist.nb_fan)} /><span>fans</span></p>
+                <h3><img src="/logos/deezer.svg" alt="" width={18} height={18} /> Deezer</h3>
+                <p><Num v={formatFans(artist.nb_fan)} /><span><Heart size={13} aria-hidden /> fans</span></p>
               </li>
             ) : null}
             {insta ? (
               <li className="ap-tile">
-                <h3><InstagramIcon className="ap-ico" /> Instagram</h3>
-                <p><Num v={big(insta)} /><span>abonnés</span></p>
+                <h3><img src="/logos/instagram.png" alt="" width={18} height={18} /> Instagram</h3>
+                <p><Num v={big(insta)} /><span><Users size={13} aria-hidden /> abonnés</span></p>
               </li>
             ) : null}
             {yt ? (
               <li className="ap-tile" data-wide={yt.subs ? "" : undefined}>
-                <h3><YouTubeMark /> YouTube</h3>
+                <h3><img src="/logos/youtube.svg" alt="" width={24} height={17} /> YouTube</h3>
                 <div className="ap-tile-row">
-                  {yt.subs ? <p><Num v={big(yt.subs)} /><span>abonnés</span></p> : null}
-                  <p><Num v={big(yt.views)} /><span>vues au total</span></p>
+                  {yt.subs ? <p><Num v={big(yt.subs)} /><span><Users size={13} aria-hidden /> abonnés</span></p> : null}
+                  <p><Num v={big(yt.views)} /><span><Eye size={13} aria-hidden /> vues au total</span></p>
                 </div>
-              </li>
-            ) : null}
-            {fullAlbums.length && !certifs ? (
-              <li className="ap-tile">
-                <h3><Disc3 size={15} aria-hidden /> Discographie</h3>
-                <p><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></p>
               </li>
             ) : null}
             {certifs ? (
               <li className="ap-tile" data-full="">
-                <h3><Award size={15} aria-hidden /> Palmarès</h3>
+                <h3><Award size={16} aria-hidden /> Certifications SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</h3>
                 <div className="ap-tile-row">
-                  {fullAlbums.length ? <p><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></p> : null}
-                  <p><Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` en ${CERTIFS_SPAN}` : ""}</span></p>
+                  <p><Num v={String(certifs.total)} /><span>disque{certifs.total > 1 ? "s" : ""} certifié{certifs.total > 1 ? "s" : ""}</span></p>
                   <div className="ap-certifs">
                     <span className="ap-certifs-bar" aria-hidden="true">
                       {certifs.diamant ? <i data-c="diamant" style={{ flexGrow: certifs.diamant }} /> : null}
@@ -268,13 +252,22 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               </li>
             ) : null}
           </ul>
-          {tracks[0] ? (
-            <a href="#musique" className="ap-now">
-              {tracks[0].cover && <img src={tracks[0].cover} alt="" width={44} height={44} />}
-              <span><small>N°1 en ce moment</small><b>{tracks[0].title}</b></span>
-              <ArrowRight size={16} aria-hidden />
-            </a>
-          ) : null}
+          <div className="ap-chips">
+            {tracks[0] ? (
+              <a href="#musique" className="ap-now">
+                {tracks[0].cover && <img src={tracks[0].cover} alt="" width={44} height={44} />}
+                <span><small>N°1 en ce moment</small><b>{tracks[0].title}</b></span>
+                <ArrowRight size={16} aria-hidden />
+              </a>
+            ) : null}
+            {fullAlbums.length ? (
+              <a href="#musique" className="ap-now" data-plain="">
+                <i aria-hidden="true"><Disc3 size={20} /></i>
+                <span><small>Discographie</small><b>{fullAlbums.length} album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</b></span>
+                <ArrowRight size={16} aria-hidden />
+              </a>
+            ) : null}
+          </div>
         </div>
       </header>
 
