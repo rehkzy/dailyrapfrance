@@ -19,7 +19,8 @@ import InstagramProfile from "@/components/InstagramProfile";
 import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
-import ClipGrid from "@/components/ClipGrid";
+import Feed from "@/components/Feed";
+import { buildFeed } from "@/lib/feed";
 import { artistClips } from "@/lib/youtubeFeed";
 
 /*
@@ -80,6 +81,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const clips = await artistClips(a.slug, 6);
   const nameKey = a.name.toLowerCase();
   const briefs = getBriefs(40).filter((b) => `${b.title} ${b.text}`.toLowerCase().includes(nameKey)).slice(0, 3);
+  const feed = buildFeed({ briefs, news, clips });
   // Chronologie : les rééditions (« Deluxe », « Réédition »…) ne comptent pas comme un album de plus.
   const baseTitle = (t: string) => t.replace(/\s*[([].*$/, "").replace(/\s+-\s+(deluxe|r[ée][ée]dition|edition|version).*$/i, "").trim().toLowerCase();
   const seenAlbums = new Set<string>();
@@ -223,13 +225,33 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
 
             <Tabs
               label={`Tout sur ${a.name}`}
+              aliases={{ clips: "actu", instagram: "actu", titres: "musique", albums: "musique", ecouter: "musique", proches: "blindtest" }}
               tabs={[
+                ...(feed.length > 0 || wiki?.instagram ? [{
+                  id: "actu", label: "Actu", count: feed.length,
+                  content: (
+                    <>
+                      {feed.length > 0 && (
+                        <>
+                          <h2 className="fiche-h">L&apos;actu de {a.name}</h2>
+                          <Feed items={feed} showArtist={false} />
+                        </>
+                      )}
+                      {wiki?.instagram && (
+                        <>
+                          <h2 className="fiche-h">{a.name} sur Instagram</h2>
+                          <InstagramProfile handle={wiki.instagram} name={a.name} />
+                        </>
+                      )}
+                    </>
+                  ),
+                }] : []),
                 {
-                  id: "titres", label: "Titres",
+                  id: "musique", label: "Musique",
                   content: (
                     <>
           <div className="flex items-end justify-between gap-3 mb-1">
-            <h2 id="top-title" className="font-display text-xl font-bold">Titres les plus écoutés de {a.name}</h2>
+            <h2 id="top-title" className="fiche-h" style={{ margin: 0 }}>Titres les plus écoutés de {a.name}</h2>
             <HelpTip title="D'où vient ce classement ?" label="D'où vient ce classement ?"><p className="text-sm">Classement par popularité Deezer, actualisé chaque jour. Les extraits de 30 secondes sont fournis par Deezer.</p></HelpTip>
           </div>
           <div className="mb-4" />
@@ -239,53 +261,16 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             <TrackPreviewList tracks={tracks.map((t) => ({ id: t.id, title: t.title, album: t.album, cover: t.cover, preview: t.preview, duration: formatDuration(t.duration), explicit: t.explicit, link: t.link }))} />
           )}
 
-                      <div className="mt-6"><ArtistTop themeId={a.theme.id} artistName={a.name} /></div>
-                      {gimmicks.length > 0 && (
-                        <section className="mt-6" aria-labelledby="gim-title">
-                          <h2 id="gim-title" className="font-display text-lg font-bold mb-1">Ses gimmicks réagissent pendant la partie</h2>
-                          <GimmickChips items={gimmicks} />
-                        </section>
-                      )}
-                      <section className="mt-8">
-          <h2 className="font-display text-lg font-bold mb-2">Le blind test {a.name}</h2>
-          <p className="text-sm text-ink-muted leading-relaxed">
-            {tracks[0] ? <>Le son le plus écouté de {a.name} aujourd&apos;hui est « {tracks[0].title} »{tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}{latest ? `, dernier projet : ${latest.title}${latest.releaseDate ? ` (${latest.releaseDate.slice(0, 4)})` : ""}` : ""}. </> : null}
-            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${themeSlug(a.theme)}`} className="text-gold font-semibold">Blind test {a.name} : tout savoir <ArrowRight size={12} className="inline" /></a>
-          </p>
 
-                      </section>
-                    </>
-                  ),
-                },
-                ...(news.length > 0 || briefs.length > 0 ? [{
-                  id: "actu", label: "Actu", count: news.length + briefs.length,
-                  content: (
-                    <>
-                      <h2 className="font-display text-xl font-bold mb-2">Actu récente de {a.name}</h2>
-            <ul className="wiki-news">
-              {briefs.map((b) => (
-                <li key={b.id}>
-                  <a href={b.url} target="_blank" rel="noopener noreferrer nofollow"><b>{b.title}</b></a>
-                  <p>{b.text}</p>
-                  <small>Source : {b.source} · {ago(b.date)}</small>
-                </li>
-              ))}
-              {news.map((n) => (
-                <li key={n.link}>
-                  <a href={n.link} target="_blank" rel="noopener noreferrer nofollow"><b>{n.title}</b></a>
-                  <small>{n.source} · {ago(n.date)}</small>
-                </li>
-              ))}
-            </ul>
-            <a href="/actu?onglet=actu" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-3">Toute l&apos;actu rap <ArrowRight size={14} /></a>
-                    </>
-                  ),
-                }] : []),
-                ...(fullAlbums.length > 0 ? [{
-                  id: "albums", label: "Albums", count: chrono.length || fullAlbums.length,
-                  content: (
-                    <>
-                      <h2 id="disco-title" className="font-display text-xl font-bold mb-4">Albums de {a.name}</h2>
+                      {wiki?.spotify && (
+                        <>
+                          <h2 className="fiche-h">Écouter {a.name}</h2>
+                          <iframe className="sp-frame" src={`https://open.spotify.com/embed/artist/${wiki.spotify}?utm_source=generator&theme=0`} height={352} loading="lazy" title={`${a.name} sur Spotify`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+                        </>
+                      )}
+                      {fullAlbums.length > 0 && (
+                        <>
+                          <h2 id="disco-title" className="fiche-h">Albums de {a.name}</h2>
             <ul className="artist-albums">
               {fullAlbums.slice(0, 14).map((al) => (
                 <li key={al.id}>
@@ -304,42 +289,32 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               </details>
             )}
             {albums.length > fullAlbums.length && <p className="text-xs text-ink-faint mt-3">+ {albums.length - fullAlbums.length} EP et singles.</p>}
+                        </>
+                      )}
                     </>
                   ),
-                }] : []),
-                ...(clips.length > 0 ? [{
-                  id: "clips", label: "Clips", count: clips.length,
-                  content: (
-                    <>
-                      <h2 className="font-display text-xl font-bold mb-4">Derniers clips de {a.name}</h2>
-                      <ClipGrid clips={clips} showArtist={false} />
-                      {wiki?.youtube && <a href={`https://www.youtube.com/channel/${wiki.youtube}`} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-5">La chaîne YouTube de {a.name} <ArrowRight size={14} /></a>}
-                    </>
-                  ),
-                }] : []),
-                ...(wiki?.spotify ? [{
-                  id: "ecouter", label: "Écouter",
-                  content: (
-                    <>
-                      <h2 className="font-display text-xl font-bold mb-4">Écouter {a.name}</h2>
-                      <iframe className="sp-frame" src={`https://open.spotify.com/embed/artist/${wiki.spotify}?utm_source=generator&theme=0`} height={420} loading="lazy" title={`${a.name} sur Spotify`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
-                    </>
-                  ),
-                }] : []),
-                ...(wiki?.instagram ? [{
-                  id: "instagram", label: "Instagram",
-                  content: (
-                    <>
-                      <h2 className="font-display text-xl font-bold mb-4">{a.name} sur Instagram</h2>
-                      <InstagramProfile handle={wiki.instagram} name={a.name} />
-                    </>
-                  ),
-                }] : []),
+                },
                 {
-                  id: "proches", label: "Artistes proches",
+                  id: "blindtest", label: "Blind test",
                   content: (
                     <>
-                      <h2 id="rel-title" className="font-display text-xl font-bold mb-4">Les fans de {a.name} aiment aussi</h2>
+                      <div><ArtistTop themeId={a.theme.id} artistName={a.name} /></div>
+                      {gimmicks.length > 0 && (
+                        <section className="mt-6" aria-labelledby="gim-title">
+                          <h2 id="gim-title" className="font-display text-lg font-bold mb-1">Ses gimmicks réagissent pendant la partie</h2>
+                          <GimmickChips items={gimmicks} />
+                        </section>
+                      )}
+                      <section className="mt-8">
+          <h2 className="font-display text-lg font-bold mb-2">Le blind test {a.name}</h2>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            {tracks[0] ? <>Le son le plus écouté de {a.name} aujourd&apos;hui est « {tracks[0].title} »{tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}{latest ? `, dernier projet : ${latest.title}${latest.releaseDate ? ` (${latest.releaseDate.slice(0, 4)})` : ""}` : ""}. </> : null}
+            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${themeSlug(a.theme)}`} className="text-gold font-semibold">Blind test {a.name} : tout savoir <ArrowRight size={12} className="inline" /></a>
+          </p>
+
+                      </section>
+
+                      <h2 id="rel-title" className="fiche-h">Les fans de {a.name} aiment aussi</h2>
           <ul className="artist-related">
             {(relatedLinked.some((r) => r.entry) ? relatedLinked : fallbackRelated.map((e) => ({ id: 0, name: e.name, picture: "", entry: e }))).map((r) =>
               r.entry ? (

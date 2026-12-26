@@ -8,10 +8,10 @@ import { useEffect, useState, type ReactNode } from "react";
  */
 export type TabDef = { id: string; label: string; count?: number; content: ReactNode };
 
-export default function Tabs({ tabs, label }: { tabs: TabDef[]; label: string }) {
+export default function Tabs({ tabs, label, aliases = {} }: { tabs: TabDef[]; label: string; aliases?: Record<string, string> }) {
   const [cur, setCur] = useState(tabs[0]?.id);
   useEffect(() => {
-    const read = () => { const h = location.hash.slice(1); if (tabs.some((t) => t.id === h)) { setCur(h); document.getElementById("onglets")?.scrollIntoView({ block: "start" }); } };
+    const read = () => { const raw = location.hash.slice(1); const h = aliases[raw] ?? raw; if (tabs.some((t) => t.id === h)) { setCur(h); document.getElementById("onglets")?.scrollIntoView({ block: "start" }); } };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);

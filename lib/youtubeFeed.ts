@@ -12,6 +12,9 @@ const un = (s: string) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').repla
 const OFFICIAL = /clip|official|officiel|video|vidéo|visuali[sz]er|feat\.?|ft\.?/i;
 const NOISE = /#shorts|teaser|trailer|bande[- ]annonce|making[- ]of|coulisses|interview|live stream|\blive\b.*\b(twitch|insta)|disponible partout|out now|tracklist|annonce|vlog|réaction|reaction|freestyle booska|épisode|episode|documentaire/i;
 
+// Chaînes de label partagées avec d'autres artistes : on ne garde que les vidéos qui nomment l'artiste.
+const ONLY: Record<string, RegExp> = { freeze: /freeze/i, "alpha-wann": /alpha wann/i };
+
 async function channelClips(channelId: string, artist: string, slug: string): Promise<Clip[]> {
   try {
     const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`, { next: { revalidate: 3600 } });
@@ -21,7 +24,7 @@ async function channelClips(channelId: string, artist: string, slug: string): Pr
       const id = e.match(/<yt:videoId>([^<]+)/)?.[1];
       const title = un(e.match(/<title>([^<]*)/)?.[1] ?? "");
       const date = e.match(/<published>([^<]+)/)?.[1] ?? "";
-      if (!id || !title || /youtube\.com\/shorts\//.test(e) || NOISE.test(title)) return [];
+      if (!id || !title || (ONLY[slug] && !ONLY[slug].test(title)) || /youtube\.com\/shorts\//.test(e) || NOISE.test(title)) return [];
       return [{ id, title, date, views: Number(e.match(/<media:statistics views="(\d+)"/)?.[1] ?? 0), artist, slug, official: OFFICIAL.test(title) }];
     });
   } catch {

@@ -4634,3 +4634,38 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .clip-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .clip-frame img, .clip-play { transition: none; } }
 .sp-frame { width: 100%; max-width: 640px; border: 0; border-radius: 14px; display: block; background: #150d0f; }
+
+/* ───────── Le fil unique (brèves, presse, clips) ───────── */
+.fil { list-style: none; display: grid; }
+@media (min-width: 900px) { .fil[data-cols] { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; } }
+.fil-item { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-top: 1px solid rgba(247,239,230,.09); min-width: 0; }
+.fil-item[data-open] { flex-direction: column; }
+.fil-fig { position: relative; flex: none; width: 128px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #150d0f; padding: 0; border: 0; display: block; cursor: pointer; }
+@media (min-width: 640px) { .fil-fig { width: 168px; } }
+.fil-fig img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 22%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.fil-item[data-kind="clip"] .fil-fig img { object-position: 50% 50%; }
+.fil-item:hover .fil-fig img { transform: scale(1.05); }
+.fil-fig:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 2px; }
+.fil-play { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; color: #fff; background: var(--red, #f0001c); box-shadow: 0 8px 22px -6px rgba(240,0,28,.9); transition: transform .16s ease; }
+.fil-fig:hover .fil-play { transform: scale(1.1); }
+.fil-fig:active .fil-play { transform: scale(.92); }
+.fil-player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+.fil-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.fil-body { min-width: 0; flex: 1; }
+.fil-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 11px; color: rgba(247,239,230,.5); margin-bottom: 4px; }
+.fil-kind b { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red, #f0001c); }
+.fil-kind span + span::before, .fil-kind b + span::before { content: "·"; margin-right: 8px; }
+.fil-title { display: block; text-align: left; font-family: var(--font-display, inherit); font-size: 16px; font-weight: 700; line-height: 1.28; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-wrap: pretty; }
+.fil-title svg { display: inline; vertical-align: -1px; opacity: .45; }
+.fil-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fil-title:focus-visible { outline: 2px solid var(--red, #f0001c); outline-offset: 3px; border-radius: 4px; }
+.fil-text { font-size: 14px; line-height: 1.5; color: rgba(247,239,230,.7); margin-top: 5px; }
+.fil-artist { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: rgba(247,239,230,.85); }
+.fil-artist:hover { color: var(--red, #f0001c); }
+@media (prefers-reduced-motion: reduce) { .fil-fig img, .fil-play { transition: none; } .fil-item:hover .fil-fig img { transform: none; } }
+.fiche-h { font-family: var(--font-display, inherit); font-size: 20px; font-weight: 700; margin: 36px 0 14px; }
+.fiche-h:first-child { margin-top: 0; }
+
+/* Champ de message : zone éditable (pas de barre de formulaire Safari au-dessus du clavier) */
+.dm-input-ce { min-height: 42px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; cursor: text; -webkit-user-select: text; user-select: text; -webkit-user-modify: read-write-plaintext-only; line-height: 22px; }
+.dm-input-ce:empty::before { content: attr(data-placeholder); color: rgba(245, 232, 232, 0.4); pointer-events: none; }

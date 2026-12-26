@@ -764,17 +764,11 @@ export function Thread({ chat: initial }: { chat: ChatInfo }) {
           <div className="flex items-end gap-2">
             <button type="button" onClick={() => { (document.activeElement as HTMLElement | null)?.blur?.(); setAttach(attach ? null : "menu"); }} className={`dm-plus ${attach ? "open" : ""}`} aria-label="Plus"><Plus size={22} /></button>
             <div className="dm-field">
-              <textarea
+              <ComposerField
                 value={text}
-                onChange={(e) => { setText(e.target.value.slice(0, 4000)); c.pingTyping(myName.split(" ")[0]); }}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !/Mobi|Android/i.test(navigator.userAgent)) { e.preventDefault(); void submit(); } }}
+                onChange={(v) => { setText(v.slice(0, 4000)); c.pingTyping(myName.split(" ")[0]); }}
+                onEnter={() => void submit()}
                 onFocus={() => setAttach(null)}
-                placeholder="Message"
-                rows={1}
-                enterKeyHint="send"
-                aria-label="Message"
-                className="dm-input"
-                style={{ height: Math.min(120, 22 * Math.max(1, (text.match(/\n/g)?.length ?? 0) + 1) + 20) }}
               />
               {!text.trim() && (
                 <span className="dm-field-tools">
@@ -1174,4 +1168,38 @@ async function shrink(file: File): Promise<{ blob: Blob; w: number; h: number }>
   c.getContext("2d")!.drawImage(bmp, 0, 0, w, h);
   const blob = await new Promise<Blob | null>((res) => c.toBlob(res, "image/jpeg", 0.85));
   return { blob: blob ?? file, w, h };
+}
+
+/*
+ * Le champ d'écriture : une zone éditable plutôt qu'un <textarea>. Sur iPhone, Safari affiche
+ * au-dessus du clavier une barre « précédent / suivant / OK » pour les champs de formulaire ;
+ * une zone éditable n'en est pas un, donc le clavier s'ouvre sans cette barre, comme dans une app.
+ */
+export function ComposerField({ value, onChange, onEnter, onFocus }: { value: string; onChange: (v: string) => void; onEnter: () => void; onFocus: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (el && el.innerText.replace(/\n$/, "") !== value) el.textContent = value;
+  }, [value]);
+  return (
+    <div
+      ref={ref}
+      role="textbox"
+      aria-multiline="true"
+      aria-label="Message"
+      data-placeholder="Message"
+      contentEditable
+      suppressContentEditableWarning
+      tabIndex={0}
+      enterKeyHint="send"
+      autoCapitalize="sentences"
+      spellCheck
+      className="dm-input dm-input-ce"
+      onInput={(e) => { const el = e.currentTarget; const v = el.innerText.replace(/\n$/, ""); if (!v) el.innerHTML = ""; onChange(v); }}
+      onPaste={(e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); }}
+      onDrop={(e) => e.preventDefault()}
+      onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); onEnter(); } }}
+      onFocus={onFocus}
+    />
+  );
 }
