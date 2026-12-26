@@ -2,6 +2,10 @@ import { Icon } from "@iconify/react";
 import InstagramProfile from "@/components/InstagramProfile";
 
 /* Mur Instagram : une carte par artiste (sa tête, son nom, son compte, puis ses dernières publications). */
+/** Les stories ne peuvent pas s'afficher sur le site (Instagram et les visionneuses interdisent l'intégration) :
+    on ouvre une visionneuse publique, pseudo déjà rempli, qui marche sans compte Instagram. */
+export const storyUrl = (handle: string) => `https://mollygram.com/?url=${encodeURIComponent(handle)}`;
+
 export type IgArtist = { slug: string; name: string; handle: string; photo: string | null };
 
 export default function InstagramWall({ artists }: { artists: IgArtist[] }) {
@@ -15,6 +19,7 @@ export default function InstagramWall({ artists }: { artists: IgArtist[] }) {
               <a href={`/artistes/${a.slug}`} className="igw-name">{a.name}</a>
               <span className="igw-handle">@{a.handle}</span>
             </span>
+            <a href={storyUrl(a.handle)} target="_blank" rel="noopener noreferrer nofollow" className="igw-story" aria-label={`Voir les stories de ${a.name} (ouvre Mollygram dans un nouvel onglet)`}>Stories</a>
             <a href={`https://www.instagram.com/${a.handle}/`} target="_blank" rel="noopener noreferrer nofollow" className="igw-follow" aria-label={`Ouvrir le compte Instagram de ${a.name}`}>
               <Icon icon="simple-icons:instagram" width={14} height={14} aria-hidden /> Suivre
             </a>

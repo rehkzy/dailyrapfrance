@@ -4614,3 +4614,7 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .theme-poster-code[data-alpha] { font-size: 30cqw; top: 23cqw; }
 .theme-poster-code[data-len="3"] { font-size: 24cqw; top: 24cqw; right: 6.5cqw; }
 .theme-poster-lead { font-weight: 400; letter-spacing: -0.035em; }
+.igw-story { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #f7efe6; border: 1.5px solid transparent; background: linear-gradient(#150d0f, #150d0f) padding-box, conic-gradient(from 210deg, #f0001c, #ff7a1a, #ffd23f, #f0001c) border-box; transition: transform .12s ease; }
+.igw-story:active { transform: scale(.96); }
+.igw-story:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.igw-head { gap: 8px; }
