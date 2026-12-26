@@ -4613,3 +4613,4 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .theme-poster-code { font-size: 34cqw; top: 22cqw; right: 6.5cqw; -webkit-text-stroke-width: .6cqw; }
 .theme-poster-code[data-alpha] { font-size: 30cqw; top: 23cqw; }
 .theme-poster-code[data-len="3"] { font-size: 24cqw; top: 24cqw; right: 6.5cqw; }
+.theme-poster-lead { font-weight: 400; letter-spacing: -0.035em; }

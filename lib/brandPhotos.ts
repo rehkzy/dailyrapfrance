@@ -3,7 +3,7 @@
  * les photos Deezer partout où un artiste est illustré : covers de thème, fiche artiste, actu.
  * Ajouter un artiste : déposer `<slug>.jpg` (puis `<slug>-2.jpg`…) et l'inscrire ici.
  */
-const COUNT: Record<string, number> = { freeze: 2, lagui: 1, maes: 3, ninho: 2, werenoi: 4, jul: 1, bouss: 1, booba: 1, rvfleuze: 1, zamdane: 1 };
+const COUNT: Record<string, number> = { freeze: 2, lagui: 1, maes: 3, ninho: 2, werenoi: 4, jul: 1, bouss: 1, booba: 1, rvfleuze: 1, zamdane: 1, aya: 1 };
 
 const path = (slug: string, n: number) => `/themes/artists/${slug}${n <= 1 ? "" : `-${n}`}.jpg`;
 
@@ -23,7 +23,7 @@ export const BRAND_THEME_PHOTOS: Record<string, string> = Object.fromEntries(
 );
 
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const BY_NAME: Record<string, string> = { freezecorleone: "freeze", lagui: "lagui", maes: "maes", ninho: "ninho", werenoi: "werenoi", jul: "jul", bouss: "bouss", booba: "booba", larvfleuze: "rvfleuze", zamdane: "zamdane" };
+const BY_NAME: Record<string, string> = { freezecorleone: "freeze", lagui: "lagui", maes: "maes", ninho: "ninho", werenoi: "werenoi", jul: "jul", bouss: "bouss", booba: "booba", larvfleuze: "rvfleuze", zamdane: "zamdane", ayanakamura: "aya" };
 /** Même chose à partir du nom (« Freeze Corleone »), pour l'actu. */
 export function brandPhotoByName(name: string): string | null {
   const slug = BY_NAME[norm(name)];

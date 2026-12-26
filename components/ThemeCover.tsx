@@ -84,9 +84,26 @@ export default function ThemeCover({
   });
   let lines = pack(10);
   for (let max = 11; lines.length > 3 && max < 40; max++) lines = pack(max);
-  const bold = lines[lines.length - 1];
-  const thinLines = lines.slice(0, -1);
-  const longest = Math.max(...thinLines.map((l) => l.length * 0.9), bold.length, 5);
+  // Quelle ligne est en gras ? Par défaut la dernière. Mais un nom d'artiste ou de groupe ne se
+  // coupe jamais en deux graisses : « Aya Nakamura » est tout en gras, et dans « Classiques de
+  // Freeze Corleone » seul le nom l'est (le « de » reste fin).
+  const classic = category === "Classiques" ? clean.match(/^(Classiques)\s+(de\s+|d['’])(.+)$/i) : null;
+  let rows: { text: string; bold: boolean; lead?: string }[];
+  if (classic) {
+    const nameUnits = units(classic[3]);
+    const nameLines: string[] = [];
+    for (const u of nameUnits) {
+      const last = nameLines[nameLines.length - 1];
+      if (last !== undefined && last.length + 1 + u.length <= 10) nameLines[nameLines.length - 1] = `${last} ${u}`;
+      else nameLines.push(u);
+    }
+    while (nameLines.length > 2) nameLines.splice(0, 2, `${nameLines[0]} ${nameLines[1]}`);
+    rows = [{ text: classic[1], bold: false }, ...nameLines.map((t, i) => ({ text: t, bold: true, lead: i === 0 ? classic[2].replace(/\s+$/, " ") : undefined }))];
+  } else {
+    rows = lines.map((t, i) => ({ text: t, bold: category === "Artistes" || i === lines.length - 1 }));
+  }
+  const thinLines = rows.filter((r) => !r.bold).map((r) => r.text);
+  const longest = Math.max(...rows.map((r) => (r.lead ?? "").length * 0.9 + r.text.length * (r.bold ? 1 : 0.9)), 5);
   const titleSize = Math.max(9.5, Math.min(16, 86 / (0.6 * longest)));
   // Variante « encadrée » (comme la cover New gen') : un seul petit mot au-dessus du mot en gras.
   // Jamais sur un nom d'artiste (ni sur une région, qui a déjà son cartouche de lieu).
@@ -126,8 +143,9 @@ export default function ThemeCover({
         <p className="theme-poster-title" style={{ fontSize: `${titleSize}cqw` }}>
           {tag && <span className="theme-poster-live"><i aria-hidden="true" />{tag}</span>}
           {region && <span className="theme-poster-place"><MapPin aria-hidden="true" />{region.place}</span>}
-          {thinLines.map((l, i) => <span key={i} className="theme-poster-thin" data-boxed={boxed || undefined}>{l}</span>)}
-          <b>{bold}</b>
+          {rows.map((r, i) => r.bold
+            ? <b key={i}>{r.lead && <span className="theme-poster-lead">{r.lead}</span>}{r.text}</b>
+            : <span key={i} className="theme-poster-thin" data-boxed={boxed || undefined}>{r.text}</span>)}
         </p>
       )}
     </div>
