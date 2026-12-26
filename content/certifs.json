@@ -1,0 +1,683 @@
+{
+ "from": "2026-04-23",
+ "to": "2026-12-18",
+ "rows": 1110,
+ "artists": {
+  "mauvais-djo": {
+   "total": 12,
+   "or": 6,
+   "platine": 4,
+   "diamant": 2,
+   "singles": 11,
+   "albums": 1,
+   "feat": 6
+  },
+  "franglish": {
+   "total": 8,
+   "or": 5,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 7,
+   "albums": 1,
+   "feat": 3
+  },
+  "keblack": {
+   "total": 4,
+   "or": 2,
+   "platine": 2,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 1,
+   "feat": 2
+  },
+  "sdm": {
+   "total": 13,
+   "or": 2,
+   "platine": 6,
+   "diamant": 5,
+   "singles": 12,
+   "albums": 1,
+   "feat": 5
+  },
+  "guy2bezbar": {
+   "total": 5,
+   "or": 1,
+   "platine": 3,
+   "diamant": 1,
+   "singles": 5,
+   "albums": 0,
+   "feat": 1
+  },
+  "gims": {
+   "total": 15,
+   "or": 6,
+   "platine": 3,
+   "diamant": 6,
+   "singles": 14,
+   "albums": 1,
+   "feat": 2
+  },
+  "jul": {
+   "total": 50,
+   "or": 24,
+   "platine": 20,
+   "diamant": 6,
+   "singles": 46,
+   "albums": 4,
+   "feat": 9
+  },
+  "bouss": {
+   "total": 18,
+   "or": 10,
+   "platine": 7,
+   "diamant": 1,
+   "singles": 16,
+   "albums": 2,
+   "feat": 0
+  },
+  "niro": {
+   "total": 6,
+   "or": 3,
+   "platine": 3,
+   "diamant": 0,
+   "singles": 4,
+   "albums": 2,
+   "feat": 0
+  },
+  "bigflo-oli": {
+   "total": 4,
+   "or": 1,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 3,
+   "albums": 1,
+   "feat": 0
+  },
+  "djadja-dinaz": {
+   "total": 16,
+   "or": 5,
+   "platine": 6,
+   "diamant": 5,
+   "singles": 14,
+   "albums": 2,
+   "feat": 0
+  },
+  "l2b": {
+   "total": 9,
+   "or": 3,
+   "platine": 5,
+   "diamant": 1,
+   "singles": 7,
+   "albums": 2,
+   "feat": 5
+  },
+  "aya": {
+   "total": 16,
+   "or": 7,
+   "platine": 5,
+   "diamant": 4,
+   "singles": 15,
+   "albums": 1,
+   "feat": 5
+  },
+  "zola": {
+   "total": 3,
+   "or": 3,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 0,
+   "feat": 1
+  },
+  "timal": {
+   "total": 7,
+   "or": 4,
+   "platine": 3,
+   "diamant": 0,
+   "singles": 7,
+   "albums": 0,
+   "feat": 1
+  },
+  "jok-air": {
+   "total": 4,
+   "or": 3,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 1,
+   "feat": 0
+  },
+  "plk": {
+   "total": 26,
+   "or": 12,
+   "platine": 10,
+   "diamant": 4,
+   "singles": 24,
+   "albums": 2,
+   "feat": 4
+  },
+  "werenoi": {
+   "total": 28,
+   "or": 13,
+   "platine": 10,
+   "diamant": 5,
+   "singles": 27,
+   "albums": 1,
+   "feat": 6
+  },
+  "lacrim": {
+   "total": 7,
+   "or": 5,
+   "platine": 0,
+   "diamant": 2,
+   "singles": 6,
+   "albums": 1,
+   "feat": 2
+  },
+  "rvfleuze": {
+   "total": 13,
+   "or": 4,
+   "platine": 4,
+   "diamant": 5,
+   "singles": 12,
+   "albums": 1,
+   "feat": 5
+  },
+  "gazo": {
+   "total": 10,
+   "or": 6,
+   "platine": 2,
+   "diamant": 2,
+   "singles": 9,
+   "albums": 1,
+   "feat": 7
+  },
+  "niska": {
+   "total": 9,
+   "or": 4,
+   "platine": 2,
+   "diamant": 3,
+   "singles": 9,
+   "albums": 0,
+   "feat": 5
+  },
+  "lagui": {
+   "total": 5,
+   "or": 5,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 4,
+   "albums": 1,
+   "feat": 0
+  },
+  "leto": {
+   "total": 9,
+   "or": 5,
+   "platine": 3,
+   "diamant": 1,
+   "singles": 9,
+   "albums": 0,
+   "feat": 3
+  },
+  "maes": {
+   "total": 13,
+   "or": 8,
+   "platine": 5,
+   "diamant": 0,
+   "singles": 11,
+   "albums": 2,
+   "feat": 4
+  },
+  "koba-lad": {
+   "total": 12,
+   "or": 3,
+   "platine": 7,
+   "diamant": 2,
+   "singles": 10,
+   "albums": 2,
+   "feat": 4
+  },
+  "dadju": {
+   "total": 6,
+   "or": 2,
+   "platine": 2,
+   "diamant": 2,
+   "singles": 6,
+   "albums": 0,
+   "feat": 0
+  },
+  "ninho": {
+   "total": 27,
+   "or": 9,
+   "platine": 5,
+   "diamant": 13,
+   "singles": 26,
+   "albums": 1,
+   "feat": 6
+  },
+  "pnl": {
+   "total": 4,
+   "or": 0,
+   "platine": 3,
+   "diamant": 1,
+   "singles": 4,
+   "albums": 0,
+   "feat": 0
+  },
+  "tiakola": {
+   "total": 14,
+   "or": 5,
+   "platine": 5,
+   "diamant": 4,
+   "singles": 13,
+   "albums": 1,
+   "feat": 1
+  },
+  "gradur": {
+   "total": 2,
+   "or": 0,
+   "platine": 1,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 0,
+   "feat": 0
+  },
+  "theodora": {
+   "total": 7,
+   "or": 3,
+   "platine": 1,
+   "diamant": 3,
+   "singles": 7,
+   "albums": 0,
+   "feat": 3
+  },
+  "luther": {
+   "total": 1,
+   "or": 0,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 0,
+   "albums": 1,
+   "feat": 0
+  },
+  "alonzo": {
+   "total": 7,
+   "or": 4,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 6,
+   "albums": 1,
+   "feat": 1
+  },
+  "tayc": {
+   "total": 5,
+   "or": 4,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 4,
+   "albums": 1,
+   "feat": 1
+  },
+  "orelsan": {
+   "total": 6,
+   "or": 3,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 5,
+   "albums": 1,
+   "feat": 0
+  },
+  "booba": {
+   "total": 7,
+   "or": 6,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 7,
+   "albums": 0,
+   "feat": 2
+  },
+  "dinos": {
+   "total": 3,
+   "or": 3,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 0,
+   "feat": 1
+  },
+  "kaaris": {
+   "total": 3,
+   "or": 1,
+   "platine": 2,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 1,
+   "feat": 0
+  },
+  "alpha-wann": {
+   "total": 2,
+   "or": 1,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 2
+  },
+  "nekfeu": {
+   "total": 5,
+   "or": 0,
+   "platine": 4,
+   "diamant": 1,
+   "singles": 5,
+   "albums": 0,
+   "feat": 2
+  },
+  "gambi": {
+   "total": 2,
+   "or": 1,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 1,
+   "albums": 1,
+   "feat": 0
+  },
+  "la-fouine": {
+   "total": 3,
+   "or": 2,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 1,
+   "feat": 0
+  },
+  "kalash-criminel": {
+   "total": 2,
+   "or": 1,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 0
+  },
+  "luv-resval": {
+   "total": 3,
+   "or": 1,
+   "platine": 1,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 1,
+   "feat": 0
+  },
+  "vegedream": {
+   "total": 2,
+   "or": 1,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 0,
+   "feat": 2
+  },
+  "naza": {
+   "total": 4,
+   "or": 3,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 1,
+   "feat": 2
+  },
+  "fave": {
+   "total": 4,
+   "or": 4,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 1,
+   "feat": 1
+  },
+  "soprano": {
+   "total": 3,
+   "or": 2,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 3,
+   "albums": 0,
+   "feat": 1
+  },
+  "freeze": {
+   "total": 4,
+   "or": 2,
+   "platine": 1,
+   "diamant": 1,
+   "singles": 4,
+   "albums": 0,
+   "feat": 1
+  },
+  "disiz": {
+   "total": 3,
+   "or": 2,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 1,
+   "feat": 0
+  },
+  "youssoupha": {
+   "total": 1,
+   "or": 1,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 0
+  },
+  "josman": {
+   "total": 4,
+   "or": 2,
+   "platine": 0,
+   "diamant": 2,
+   "singles": 3,
+   "albums": 1,
+   "feat": 0
+  },
+  "sch": {
+   "total": 7,
+   "or": 4,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 6,
+   "albums": 1,
+   "feat": 2
+  },
+  "zkr": {
+   "total": 1,
+   "or": 1,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 0
+  },
+  "jazzy-bazz": {
+   "total": 2,
+   "or": 1,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 0,
+   "feat": 0
+  },
+  "vald": {
+   "total": 3,
+   "or": 2,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 3,
+   "albums": 0,
+   "feat": 1
+  },
+  "hamza": {
+   "total": 8,
+   "or": 5,
+   "platine": 2,
+   "diamant": 1,
+   "singles": 8,
+   "albums": 0,
+   "feat": 2
+  },
+  "damso": {
+   "total": 6,
+   "or": 1,
+   "platine": 2,
+   "diamant": 3,
+   "singles": 6,
+   "albums": 0,
+   "feat": 3
+  },
+  "zed": {
+   "total": 2,
+   "or": 2,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 1
+  },
+  "laylow": {
+   "total": 2,
+   "or": 1,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 1
+  },
+  "heuss-lenfoire": {
+   "total": 2,
+   "or": 1,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 1,
+   "feat": 0
+  },
+  "dosseh": {
+   "total": 2,
+   "or": 1,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 2,
+   "albums": 0,
+   "feat": 0
+  },
+  "rim-k": {
+   "total": 4,
+   "or": 3,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 4,
+   "albums": 0,
+   "feat": 1
+  },
+  "algerino": {
+   "total": 2,
+   "or": 0,
+   "platine": 1,
+   "diamant": 1,
+   "singles": 1,
+   "albums": 1,
+   "feat": 0
+  },
+  "zamdane": {
+   "total": 2,
+   "or": 2,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 1,
+   "feat": 0
+  },
+  "lomepal": {
+   "total": 2,
+   "or": 2,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 0
+  },
+  "sofiane": {
+   "total": 1,
+   "or": 0,
+   "platine": 0,
+   "diamant": 1,
+   "singles": 1,
+   "albums": 0,
+   "feat": 1
+  },
+  "jolagreen23": {
+   "total": 1,
+   "or": 1,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 1
+  },
+  "soolking": {
+   "total": 2,
+   "or": 2,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 2,
+   "albums": 0,
+   "feat": 1
+  },
+  "mmz": {
+   "total": 1,
+   "or": 0,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 0
+  },
+  "nemir": {
+   "total": 1,
+   "or": 0,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 1
+  },
+  "ziak": {
+   "total": 1,
+   "or": 0,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 0,
+   "albums": 1,
+   "feat": 0
+  },
+  "elgrandetoto": {
+   "total": 1,
+   "or": 1,
+   "platine": 0,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 1
+  },
+  "hatik": {
+   "total": 1,
+   "or": 0,
+   "platine": 1,
+   "diamant": 0,
+   "singles": 1,
+   "albums": 0,
+   "feat": 0
+  }
+ },
+ "updated": "2026-12-26"
+}

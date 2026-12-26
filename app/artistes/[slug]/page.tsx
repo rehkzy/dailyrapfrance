@@ -20,6 +20,8 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
+import { certifsOf, certifsDetail, CERTIFS_PERIOD } from "@/lib/certifs";
+import { Award } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
 import { artistClips, channelStats } from "@/lib/youtubeFeed";
 
@@ -78,6 +80,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   // Fiche façon encyclopédie : faits (Wikidata), biographie rédigée ici, actu récente.
   const wiki = getWiki(a.slug);
   const news = await artistNews(a.name, 6);
+  const certifs = certifsOf(a.slug);
   const [clips, yt] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug)]);
   const big = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1).replace(".0", "").replace(".", ",")} Md` : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".0", "").replace(".", ",")} M` : `${Math.round(n / 1e3)} k`);
   const nameKey = a.name.toLowerCase();
@@ -107,6 +110,8 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Labels", wiki.labels.slice(0, 4).join(", ")],
     ["Albums", chrono.length ? String(chrono.length) : null],
     ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
+    ["Certifications SNEP", certifs ? `${certifs.total} (${certifsDetail(certifs)})` : null],
+    ["Dont", certifs ? [certifs.singles && `${certifs.singles} single${certifs.singles > 1 ? "s" : ""}`, certifs.albums && `${certifs.albums} album${certifs.albums > 1 ? "s" : ""}`, certifs.feat && `${certifs.feat} en featuring`].filter(Boolean).join(", ") : null],
     ["Vues YouTube", yt ? `${big(yt.views)} (chaîne officielle)` : null],
     ["Abonnés YouTube", yt?.subs ? big(yt.subs) : null],
   ] as [string, string | null][]).filter((f): f is [string, string] => !!f[1]) : [];
@@ -198,6 +203,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}
             {fullAlbums.length ? <span className="inline-flex items-center gap-1.5"><Disc3 size={13} /> {fullAlbums.length} album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span> : null}
+            {certifs ? <span className="inline-flex items-center gap-1.5"><Award size={13} /> {certifs.total} certification{certifs.total > 1 ? "s" : ""} SNEP</span> : null}
             {yt ? <span className="inline-flex items-center gap-1.5"><Play size={13} /> {big(yt.views)} vues YouTube</span> : null}
             {tracks[0] ? <span className="inline-flex items-center gap-1.5"><Music2 size={13} /> N°1 : {tracks[0].title}</span> : null}
           </p>
@@ -361,6 +367,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               <p className="wiki-src">
               Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
               {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
+              {certifs && <> Certifications : constats du SNEP {CERTIFS_PERIOD}, titres en featuring compris ; ce n&apos;est pas le total de sa carrière.</>}
               {" "}Une erreur ? <a href="/contact">Écris-nous</a>.
               </p>
             </aside>
