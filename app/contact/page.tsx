@@ -39,11 +39,6 @@ export default function ContactPage() {
       <p className="text-sm text-ink-muted leading-relaxed">
         L&apos;actualité du rap français au quotidien sur <a href="https://www.instagram.com/dailyrapfrance/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">Instagram</a>, <a href="https://www.tiktok.com/@dailyrapfrance" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">TikTok</a> et <a href="https://x.com/DailyRapFrance" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">X</a>. Pour en savoir plus sur le projet, lis <a href="/a-propos" className="underline hover:text-ink">notre histoire</a>, la <a href="/confidentialite" className="underline hover:text-ink">politique de confidentialité</a> et les <a href="/conditions" className="underline hover:text-ink">conditions d&apos;utilisation</a>.
       </p>
-
-      <h2 className="font-display text-xl font-bold mt-12 mb-2">Crédits</h2>
-      <p className="text-sm text-ink-muted leading-relaxed">
-        Objets 3D du jeu : enceinte par Thomas Paul Mouilleron et télévision par Gabriel Radić, publiés sur <a href="https://polyhaven.com/models" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">Poly Haven</a> (domaine public, CC0). Les disques 3D sont réalisés par DailyRapFrance. Extraits et photos d&apos;artistes : Deezer. Fiches artistes : Wikidata.
-      </p>
     </section>
   );
 }
