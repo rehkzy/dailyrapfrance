@@ -2,6 +2,7 @@ import BackToGame from "@/components/BackToGame";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { ARTISTS } from "@/lib/artists";
+import { EXTRA_ARTISTS } from "@/lib/themes";
 import { resolveArtist } from "@/lib/deezerArtist";
 import { SITE } from "@/lib/seo";
 import { jsonLd as toJsonLd } from "@/lib/jsonld";
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
   title: "Les meilleurs sons des rappeurs français — top 10 par artiste | DailyRapFrance",
   description: "Pour chaque rappeur, ses 10 sons les plus écoutés, sa discographie et son blind test : Ninho, Booba, PNL, SCH, JUL, Nekfeu, Werenoi, Gazo, Damso et 35 autres.",
   alternates: { canonical: `${SITE}/artistes` },
-  openGraph: { title: "Les meilleurs sons des rappeurs français, artiste par artiste", description: "Top 10, discographie et blind test pour 45 rappeurs.", url: `${SITE}/artistes`, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
+  openGraph: { title: "Les meilleurs sons des rappeurs français, artiste par artiste", description: "Top 10, discographie et blind test pour plus de 900 rappeurs.", url: `${SITE}/artistes`, type: "website", images: [{ url: "/og.png", width: 1200, height: 630 }] },
 };
 
 export default async function ArtistsIndex() {
   const sorted = [...ARTISTS].sort((a, b) => a.name.localeCompare(b.name, "fr"));
-  const photos = await Promise.all(sorted.map((a) => resolveArtist(a.name)));
+  // Les artistes ajoutés en nombre ont déjà leur identifiant Deezer : on en tire la photo sans refaire 800 recherches à chaque mise en ligne.
+  const extraId = new Map(EXTRA_ARTISTS.map((x) => [x.slug, x.id]));
+  const photos = await Promise.all(sorted.map(async (a) => (extraId.has(a.slug) ? { picture_medium: `https://api.deezer.com/artist/${extraId.get(a.slug)}/image?size=medium` } : resolveArtist(a.name))));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Play, ArrowRight, Disc3, Users, Music2, ChevronLeft } from "lucide-react";
 import { SITE } from "@/lib/seo";
+import { EXTRA_ARTIST_SLUGS } from "@/lib/themes";
+import { THEME_ARTISTS } from "@/lib/themeSources";
 import { ARTISTS, findArtist, findArtistByName, formatDuration, formatFans } from "@/lib/artists";
 import { resolveArtist, artistTopTracksFull, artistAlbums, artistRelated } from "@/lib/deezerArtist";
 import { jsonLd as toJsonLd } from "@/lib/jsonld";
@@ -20,11 +22,11 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
-import { labelsOf, STATUS, labelLine, years } from "@/lib/labels";
+import { labelsOf, STATUS, years } from "@/lib/labels";
 import RELEASE from "@/content/release-links.json";
 import { instagramFollowers } from "@/lib/instagramStats";
 import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
-import { Award, Eye, Heart, Headphones } from "lucide-react";
+import { Award, Eye, Heart, Headphones, IdCard, Building2 } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
 import { artistClips, channelStats } from "@/lib/youtubeFeed";
 
@@ -35,10 +37,10 @@ import { artistClips, channelStats } from "@/lib/youtubeFeed";
  * les requêtes « meilleurs sons de X », « top X », « X discographie ».
  */
 export const revalidate = 21600; // 6 h : l'actu de l'artiste reste fraîche
-export const dynamicParams = false;
+export const dynamicParams = true; // les artistes ajoutés en nombre sont construits à la première visite (un slug inconnu reste en 404)
 
 export function generateStaticParams() {
-  return ARTISTS.map((a) => ({ slug: a.slug }));
+  return ARTISTS.filter((a) => !EXTRA_ARTIST_SLUGS.has(a.slug)).map((a) => ({ slug: a.slug }));
 }
 
 const YEAR = new Date().getFullYear();
@@ -117,19 +119,6 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Pays", wiki.countries.join(", ")],
     ["Actif depuis", yearOf(wiki.activeFrom) ? String(yearOf(wiki.activeFrom)) : firstYear],
     ["Genres", genres.join(", ")],
-    ["Label actuel", labels ? `${labelLine(labels.now)} (${years(labels.now)})` : null],
-    ["Situation", labels ? STATUS[labels.now.kind] : null],
-    ["Labels précédents", labels && labels.history.length > 1 ? labels.history.slice(1).map((h) => `${years(h)} : ${labelLine(h)}`).join("\n") : null],
-    ["Labels", labels ? null : wiki.labels.slice(0, 4).join(", ")],
-    ["Albums", chrono.length ? String(chrono.length) : null],
-    ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
-    [certifs?.scope === "carriere" ? "Titres certifiés SNEP" : "Certifications SNEP", certifs ? `${certifs.total} ${certifs.span} (${certifsDetail(certifs)})` : null],
-    ["Singles certifiés", certifs?.singles.total ? `${certifs.singles.total} (${certifsDetail(certifs.singles)})` : null],
-    ["Albums certifiés", certifs?.albums.total ? `${certifs.albums.total} (${certifsDetail(certifs.albums)})` : null],
-    ["En featuring", certifs?.feat ? String(certifs.feat) : null],
-    ["Vues YouTube", yt ? `${big(yt.views)} (chaîne officielle)` : null],
-    ["Abonnés YouTube", yt?.subs ? big(yt.subs) : null],
-    ["Abonnés Instagram", insta ? big(insta) : null],
   ] as [string, string | null][]).filter((f): f is [string, string] => !!f[1]) : [];
   const links = wiki ? ([
     ["Instagram", wiki.instagram && `https://www.instagram.com/${wiki.instagram}`],
@@ -300,7 +289,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             <a href={`/jouer?mode=local&theme=${a.theme.id}`}>Même téléphone</a>
             <a href={`/jouer?mode=online&theme=${a.theme.id}`}>Avec mes amis</a>
             <a href={`/jouer?mode=party&theme=${a.theme.id}`}>Soirée</a>
-            <a href={`/jouer?mode=solo&theme=classics-${a.slug}`}>Classiques</a>
+            {THEME_ARTISTS[`classics-${a.slug}`] ? <a href={`/jouer?mode=solo&theme=classics-${a.slug}`}>Classiques</a> : null}
           </nav>
         </div>
 
@@ -434,17 +423,48 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           {/* Fiche d'identité : toujours visible à droite sur ordinateur, sous la bio sur téléphone */}
           {wiki && facts.length > 0 && (
             <aside className="fiche-side" aria-label={`Fiche de ${a.name}`}>
-              <div className="wiki-box">
-                <p className="wiki-box-name">À propos</p>
-                <dl>
+              <section className="side-card" aria-labelledby="side-id">
+                <h2 id="side-id"><IdCard size={16} aria-hidden /> Carte d&apos;identité</h2>
+                <dl className="side-facts">
                   {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
                 {links.length > 0 && (
-                  <p className="wiki-links">
-                    {links.map(([l, h]) => <a key={l} href={h} target="_blank" rel="noopener noreferrer nofollow">{l}</a>)}
+                  <p className="side-links">
+                    {links.map(([l, h]) => (
+                      <a key={l} href={h} target="_blank" rel="noopener noreferrer nofollow">
+                        {l === "Instagram" ? <img src="/logos/instagram.png" alt="" width={16} height={16} /> : l === "YouTube" ? <img src="/logos/youtube.svg" alt="" width={20} height={14} /> : null}
+                        {l}
+                      </a>
+                    ))}
                   </p>
                 )}
-              </div>
+              </section>
+              {labels && (
+                <section className="side-card" aria-labelledby="side-label">
+                  <h2 id="side-label"><Building2 size={16} aria-hidden /> Maison de disques</h2>
+                  <div className="side-label-now">
+                    <p className="side-label-name">{labels.now.label}</p>
+                    {labels.now.via && labels.now.via.toLowerCase() !== labels.now.label.toLowerCase() ? <p className="side-label-via">{labels.now.kind === "distribution" || labels.now.kind === "auto" ? "distribué par" : "chez"} <b>{labels.now.via}</b></p> : null}
+                    <p className="side-label-tags">
+                      {STATUS[labels.now.kind] ? <span data-kind={labels.now.kind}>{STATUS[labels.now.kind]}</span> : null}
+                      <span>{labels.now.from === labels.now.to ? labels.now.to : `depuis ${labels.now.from}`}</span>
+                    </p>
+                  </div>
+                  {labels.history.length > 1 && (
+                    <>
+                      <h3>Avant</h3>
+                      <ol className="side-timeline">
+                        {labels.history.slice(1).map((h) => (
+                          <li key={`${h.label}-${h.via}-${h.from}`}>
+                            <time>{years(h)}</time>
+                            <span><b>{h.label}</b>{h.via && h.via.toLowerCase() !== h.label.toLowerCase() ? <> · {h.via}</> : null}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </>
+                  )}
+                </section>
+              )}
               <p className="wiki-src">
               Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
               {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}

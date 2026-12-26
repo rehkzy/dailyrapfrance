@@ -3,6 +3,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import EXTRA from "@/content/artists-extra.json";
+
+/** Artistes ajoutés en nombre : leurs pages se construisent à la première visite, pas à chaque mise en ligne. */
+export const EXTRA_ARTISTS = EXTRA as { slug: string; name: string; id: number; fans: number; tracks: number }[];
+export const EXTRA_ARTIST_SLUGS = new Set(EXTRA_ARTISTS.map((a) => a.slug));
+
 export type ThemeOption = {
   id: string;
   label: string;
@@ -194,6 +200,8 @@ export const THEME_OPTIONS: ThemeOption[] = [
   { id: "artist-heuss-lenfoire", label: "Blind Test Heuss L'enfoiré", text: "Que des sons de Heuss L'enfoiré", Icon: Mic2, category: "Artistes", keywords: "93 aulnay" },
   { id: "artist-didine", label: "Blind Test Didine Canon 16", text: "Que des sons de Didine Canon 16", Icon: Mic2, category: "Artistes", keywords: "algérie" },
   { id: "artist-dizzy-dros", label: "Blind Test Dizzy DROS", text: "Que des sons de Dizzy DROS", Icon: Mic2, category: "Artistes", keywords: "maroc" },
+  // Artistes ajoutés par scripts/find-artists.mjs (rap francophone, au moins 15 titres jouables) : content/artists-extra.json.
+  ...EXTRA_ARTISTS.map((a): ThemeOption => ({ id: `artist-${a.slug}`, label: `Blind Test ${a.name}`, text: `Que des sons de ${a.name}`, Icon: Mic2, category: "Artistes" })),
   // --- Classiques : les morceaux qui ont fait l'artiste, sans les nouveautés (≥ 5 ans).
   { id: "classics-booba", label: "Classiques de Booba", text: "Les titres qui ont fait Booba — que des sons d'il y a 5 ans ou plus", Icon: Mic2, category: "Classiques", keywords: "classique ancien vieux son booba" },
   { id: "classics-rohff", label: "Classiques de Rohff", text: "Les titres qui ont fait Rohff — que des sons d'il y a 5 ans ou plus", Icon: Mic2, category: "Classiques", keywords: "classique ancien vieux son rohff" },

@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
 import { ARTISTS, findArtist } from "@/lib/artists";
+import { EXTRA_ARTIST_SLUGS } from "@/lib/themes";
 import { resolveArtist, artistTopTracksFull } from "@/lib/deezerArtist";
 
 export const alt = "Top sons — DailyRapFrance";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export function generateStaticParams() { return ARTISTS.map((a) => ({ slug: a.slug })); }
+export function generateStaticParams() { return ARTISTS.filter((a) => !EXTRA_ARTIST_SLUGS.has(a.slug)).map((a) => ({ slug: a.slug })); }
 
 const SITE = "https://dailyrapfrance.best";
 

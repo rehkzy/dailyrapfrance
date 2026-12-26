@@ -4777,3 +4777,32 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ap-now[data-release] small { color: var(--red-glow, #ff3b4e); }
 @media (min-width: 900px) { .ap-chips { max-width: 660px; } }
 .wiki-box dd { white-space: pre-line; }
+
+/* Colonne de la fiche : deux cartes. L'identité en lignes « libellé | valeur », la maison de disques avec son parcours. */
+.ap .fiche-side { display: grid; gap: 14px; align-content: start; }
+.side-card { border-radius: 20px; background: rgba(247,239,230,.045); border: 1px solid rgba(247,239,230,.1); padding: 18px 18px 16px; }
+.side-card h2 { margin: 0 0 12px; display: flex; align-items: center; gap: 8px; font-family: var(--font-display), system-ui; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #f7efe6; }
+.side-card h2 svg { color: var(--red-glow, #ff3b4e); flex: none; }
+.side-facts { margin: 0; }
+.side-facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid rgba(247,239,230,.08); font-size: 14px; line-height: 1.4; }
+.side-facts > div:first-child { border-top: 0; padding-top: 2px; }
+.side-facts dt { color: rgba(247,239,230,.55); font-size: 13px; }
+.side-facts dd { margin: 0; color: #f7efe6; font-weight: 500; overflow-wrap: anywhere; }
+.side-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.side-links a { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #f7efe6; background: rgba(247,239,230,.08); border: 1px solid rgba(247,239,230,.1); transition: background .2s; }
+.side-links a:hover { background: rgba(247,239,230,.16); }
+.side-links img { width: auto; height: 15px; border-radius: 3px; }
+.side-label-name { margin: 0; font-family: var(--font-display), system-ui; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #f7efe6; overflow-wrap: anywhere; }
+.side-label-via { margin: 4px 0 0; font-size: 14px; color: rgba(247,239,230,.7); }
+.side-label-via b { color: #f7efe6; font-weight: 600; }
+.side-label-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.side-label-tags span { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: rgba(247,239,230,.8); background: rgba(247,239,230,.08); }
+.side-label-tags span[data-kind] { color: #fff; background: var(--red, #f0001c); }
+.side-label-tags span[data-kind="major"], .side-label-tags span[data-kind="label-major"] { color: #0a0707; background: #f7efe6; }
+.side-card h3 { margin: 18px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(247,239,230,.5); }
+.side-timeline { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid rgba(247,239,230,.16); display: grid; gap: 12px; }
+.side-timeline li { position: relative; display: grid; gap: 1px; font-size: 13px; line-height: 1.35; color: rgba(247,239,230,.7); }
+.side-timeline li::before { content: ""; position: absolute; left: -18px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: #0a0707; border: 1px solid rgba(247,239,230,.5); }
+.side-timeline time { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: rgba(247,239,230,.5); font-variant-numeric: tabular-nums; }
+.side-timeline b { color: #f7efe6; font-weight: 600; }
+@media (max-width: 959px) { .side-facts > div { grid-template-columns: 112px minmax(0, 1fr); } }

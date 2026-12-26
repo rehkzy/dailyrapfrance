@@ -4,7 +4,7 @@ import { landingBody } from "@/lib/seoText";
 import AdSlot from "@/components/AdSlot";
 import { ArrowRight, Play, Users, Globe, Tv, Check } from "lucide-react";
 import { ALL_LANDINGS, MODE_LANDINGS, THEME_LANDINGS, findLanding, SITE } from "@/lib/seo";
-import { THEME_CATEGORIES } from "@/lib/themes";
+import { THEME_CATEGORIES, EXTRA_ARTIST_SLUGS } from "@/lib/themes";
 import BrandMark from "@/components/BrandMark";
 import { AppStoreCallout } from "@/components/AppComingSoon";
 import { resolveArtist, artistTopTracks, artistAlbums, artistRelated } from "@/lib/deezerArtist";
@@ -24,10 +24,11 @@ import { jsonLd as toJsonLd } from "@/lib/jsonld";
  * BreadcrumbList. Chaque page lance le jeu en un tap avec le bon lien profond.
  */
 
-export const dynamicParams = false;
+export const dynamicParams = true; // idem : les blind tests des artistes ajoutés en nombre se construisent à la première visite
 
 export function generateStaticParams() {
-  return ALL_LANDINGS.map((l) => ({ slug: l.slug }));
+  const extra = new Set(ARTISTS.filter((a) => EXTRA_ARTIST_SLUGS.has(a.slug)).map((a) => themeSlug(a.theme)));
+  return ALL_LANDINGS.filter((l) => !extra.has(l.slug)).map((l) => ({ slug: l.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

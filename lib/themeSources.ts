@@ -1,3 +1,4 @@
+import EXTRA_ARTISTS from "@/content/artists-extra.json";
 /*
  * Sources Deezer de chaque thème — LA référence partagée par :
  *   - app/api/blindtest/pool/route.ts   (le pool de titres)
@@ -194,6 +195,7 @@ export const THEME_ARTISTS: Record<string, string[]> = {
   "artist-heuss-lenfoire": ["heuss l'enfoiré"],
   "artist-didine": ["didine canon 16"],
   "artist-dizzy-dros": ["dizzy dros"],
+  ...Object.fromEntries(EXTRA_ARTISTS.map((a) => [`artist-${a.slug}`, [a.name.toLowerCase()]])),
   "artist-rvfleuze": ["la rvfleuze"],
   "artist-gims": ["gims"],
   "artist-plk": ["plk"],

@@ -179,7 +179,10 @@ export default function ThemePicker({
     return [...set].sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
-  const catShown = letter ? catItems.filter((t) => firstLetter(t.label) === letter) : catItems;
+  // Des centaines d'artistes : sans lettre choisie, on montre les 60 premiers (les plus connus) plutôt que de charger 900 pochettes.
+  const ARTISTS_PREVIEW = 60;
+  const catAll = letter ? catItems.filter((t) => firstLetter(t.label) === letter) : catItems;
+  const catShown = tab === "Artistes" && !letter ? catAll.slice(0, ARTISTS_PREVIEW) : catAll;
 
   return (
     <div id="theme-picker" className="flex flex-col gap-5">
@@ -283,7 +286,7 @@ export default function ThemePicker({
         <>
           <div className="flex items-baseline justify-between -mt-1">
             <button type="button" onClick={() => openTab(POUR_TOI)} className="back-link"><ChevronLeft size={16} /> Pour toi</button>
-            <span className="text-xs text-ink-faint">{catShown.length} thème{catShown.length > 1 ? "s" : ""}</span>
+            <span className="text-xs text-ink-faint">{catAll.length} thème{catAll.length > 1 ? "s" : ""}{catShown.length < catAll.length ? " · choisis une lettre ou cherche un nom pour tout voir" : ""}</span>
           </div>
           {letters.length > 0 && (
             <div className="flex flex-wrap gap-1.5 -mt-2">
