@@ -20,6 +20,7 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
+import { instagramFollowers } from "@/lib/instagramStats";
 import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
 import { Award } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
@@ -87,7 +88,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const wiki = getWiki(a.slug);
   const news = await artistNews(a.name, 6);
   const certifs = certifsOf(a.slug);
-  const [clips, yt] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug)]);
+  const [clips, yt, insta] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug), instagramFollowers(wiki?.instagram)]);
   const big = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1).replace(".0", "").replace(".", ",")} Md` : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".0", "").replace(".", ",")} M` : `${Math.round(n / 1e3)} k`);
   const nameKey = a.name.toLowerCase();
   const briefs = getBriefs(40).filter((b) => `${b.title} ${b.text}`.toLowerCase().includes(nameKey)).slice(0, 3);
@@ -120,6 +121,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Dont", certifs ? [certifs.singles && `${certifs.singles} single${certifs.singles > 1 ? "s" : ""}`, certifs.albums && `${certifs.albums} album${certifs.albums > 1 ? "s" : ""}`, certifs.feat && `${certifs.feat} en featuring`].filter(Boolean).join(", ") : null],
     ["Vues YouTube", yt ? `${big(yt.views)} (chaîne officielle)` : null],
     ["Abonnés YouTube", yt?.subs ? big(yt.subs) : null],
+    ["Abonnés Instagram", insta ? big(insta) : null],
   ] as [string, string | null][]).filter((f): f is [string, string] => !!f[1]) : [];
   const links = wiki ? ([
     ["Instagram", wiki.instagram && `https://www.instagram.com/${wiki.instagram}`],
@@ -212,6 +214,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             {fullAlbums.length ? <li><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></li> : null}
             {yt ? <li><Num v={big(yt.views)} /><span>vues YouTube</span></li> : null}
             {yt?.subs ? <li><Num v={big(yt.subs)} /><span>abonnés YouTube</span></li> : null}
+            {insta ? <li><Num v={big(insta)} /><span>abonnés Instagram</span></li> : null}
             {certifs ? (
               <li>
                 <Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</span>
