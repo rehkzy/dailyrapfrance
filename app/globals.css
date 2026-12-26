@@ -4764,3 +4764,15 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
   .ap-chips::-webkit-scrollbar { display: none; }
   .ap-chips .ap-now { flex: none; max-width: 78vw; }
 }
+
+/* Certifications : singles et albums côte à côte, chacun avec sa barre et son détail. */
+.ap-tile h3 span { color: rgba(247,239,230,.55); font-weight: 600; }
+.ap-cert-split { flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; align-self: center; padding-left: 22px; border-left: 1px solid rgba(247,239,230,.14); }
+.ap-cert-split .ap-certifs { flex: none; padding: 0; border: 0; }
+.ap-tile .ap-cert-h { margin: 0 0 8px; font-size: 13px; color: rgba(247,239,230,.72); }
+.ap-tile .ap-cert-h b { display: inline; font-size: 17px; letter-spacing: -0.01em; margin-right: 2px; }
+.ap-cert-split .ap-discs { gap: 2px 12px; margin-top: 8px; }
+@media (max-width: 560px) { .ap-cert-split { flex-basis: 100%; padding-left: 0; border-left: 0; } .ap-tile .ap-cert-h b { font-size: 16px; } }
+.ap-now[data-release] i { background: var(--red, #f0001c); color: #fff; }
+.ap-now[data-release] small { color: var(--red-glow, #ff3b4e); }
+@media (min-width: 900px) { .ap-chips { max-width: 660px; } }

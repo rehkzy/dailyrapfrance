@@ -20,9 +20,10 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
+import RELEASE from "@/content/release-links.json";
 import { instagramFollowers } from "@/lib/instagramStats";
 import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
-import { Award, Eye, Heart } from "lucide-react";
+import { Award, Eye, Heart, Headphones } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
 import { artistClips, channelStats } from "@/lib/youtubeFeed";
 
@@ -117,8 +118,10 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Labels", wiki.labels.slice(0, 4).join(", ")],
     ["Albums", chrono.length ? String(chrono.length) : null],
     ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
-    ["Certifications SNEP", certifs ? `${certifs.total} (${certifsDetail(certifs)})` : null],
-    ["Dont", certifs ? [certifs.singles && `${certifs.singles} single${certifs.singles > 1 ? "s" : ""}`, certifs.albums && `${certifs.albums} album${certifs.albums > 1 ? "s" : ""}`, certifs.feat && `${certifs.feat} en featuring`].filter(Boolean).join(", ") : null],
+    [certifs?.scope === "carriere" ? "Titres certifiés SNEP" : "Certifications SNEP", certifs ? `${certifs.total} ${certifs.span} (${certifsDetail(certifs)})` : null],
+    ["Singles certifiés", certifs?.singles.total ? `${certifs.singles.total} (${certifsDetail(certifs.singles)})` : null],
+    ["Albums certifiés", certifs?.albums.total ? `${certifs.albums.total} (${certifsDetail(certifs.albums)})` : null],
+    ["En featuring", certifs?.feat ? String(certifs.feat) : null],
     ["Vues YouTube", yt ? `${big(yt.views)} (chaîne officielle)` : null],
     ["Abonnés YouTube", yt?.subs ? big(yt.subs) : null],
     ["Abonnés Instagram", insta ? big(insta) : null],
@@ -233,20 +236,25 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             ) : null}
             {certifs ? (
               <li className="ap-tile" data-full="">
-                <h3><Award size={16} aria-hidden /> Certifications SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</h3>
+                <h3><Award size={16} aria-hidden /> Certifications SNEP <span>{certifs.span}</span></h3>
                 <div className="ap-tile-row">
-                  <p><Num v={String(certifs.total)} /><span>disque{certifs.total > 1 ? "s" : ""} certifié{certifs.total > 1 ? "s" : ""}</span></p>
-                  <div className="ap-certifs">
-                    <span className="ap-certifs-bar" aria-hidden="true">
-                      {certifs.diamant ? <i data-c="diamant" style={{ flexGrow: certifs.diamant }} /> : null}
-                      {certifs.platine ? <i data-c="platine" style={{ flexGrow: certifs.platine }} /> : null}
-                      {certifs.or ? <i data-c="or" style={{ flexGrow: certifs.or }} /> : null}
-                    </span>
-                    <span className="ap-discs">
-                      {certifs.diamant ? <i data-c="diamant">{certifs.diamant}<em> diamant</em></i> : null}
-                      {certifs.platine ? <i data-c="platine">{certifs.platine}<em> platine</em></i> : null}
-                      {certifs.or ? <i data-c="or">{certifs.or}<em> or</em></i> : null}
-                    </span>
+                  <p><Num v={String(certifs.total)} /><span>{certifs.scope === "carriere" ? `titre${certifs.total > 1 ? "s" : ""} certifié${certifs.total > 1 ? "s" : ""}` : `certification${certifs.total > 1 ? "s" : ""}`}</span></p>
+                  <div className="ap-cert-split">
+                    {([["single", certifs.singles], ["album", certifs.albums]] as const).map(([word, t]) => t.total ? (
+                      <div key={word} className="ap-certifs">
+                        <p className="ap-cert-h"><b>{t.total}</b> {word}{t.total > 1 ? "s" : ""}</p>
+                        <span className="ap-certifs-bar" aria-hidden="true">
+                          {t.diamant ? <i data-c="diamant" style={{ flexGrow: t.diamant }} /> : null}
+                          {t.platine ? <i data-c="platine" style={{ flexGrow: t.platine }} /> : null}
+                          {t.or ? <i data-c="or" style={{ flexGrow: t.or }} /> : null}
+                        </span>
+                        <span className="ap-discs">
+                          {t.diamant ? <i data-c="diamant">{t.diamant}<em> diamant</em></i> : null}
+                          {t.platine ? <i data-c="platine">{t.platine}<em> platine</em></i> : null}
+                          {t.or ? <i data-c="or">{t.or}<em> or</em></i> : null}
+                        </span>
+                      </div>
+                    ) : null)}
                   </div>
                 </div>
               </li>
@@ -257,6 +265,13 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               <a href="#musique" className="ap-now">
                 {tracks[0].cover && <img src={tracks[0].cover} alt="" width={44} height={44} />}
                 <span><small>N°1 en ce moment</small><b>{tracks[0].title}</b></span>
+                <ArrowRight size={16} aria-hidden />
+              </a>
+            ) : null}
+            {(RELEASE as Record<string, string>)[a.slug] ? (
+              <a href={(RELEASE as Record<string, string>)[a.slug]} target="_blank" rel="noopener" className="ap-now" data-plain="" data-release="">
+                <i aria-hidden="true"><Headphones size={20} /></i>
+                <span><small>Écouter partout</small><b>Toutes les plateformes</b></span>
                 <ArrowRight size={16} aria-hidden />
               </a>
             ) : null}
@@ -428,7 +443,9 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               <p className="wiki-src">
               Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
               {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
-              {certifs && <> Certifications : constats du SNEP {CERTIFS_PERIOD}, titres en featuring compris ; ce n&apos;est pas le total de sa carrière.</>}
+              {certifs && (certifs.scope === "carriere"
+                ? <> Certifications : constats du SNEP {certifs.span}, featurings compris ; chaque titre est compté une fois, à son plus haut niveau.</>
+                : <> Certifications : constats du SNEP {CERTIFS_PERIOD}, featurings compris ; ce n&apos;est pas le total de sa carrière.</>)}
               {" "}Une erreur ? <a href="/contact">Écris-nous</a>.
               </p>
             </aside>
