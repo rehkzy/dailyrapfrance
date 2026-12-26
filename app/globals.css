@@ -4595,3 +4595,7 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .theme-poster:not([data-plain]) .theme-poster-icon { right: -8cqw; bottom: 30cqw; width: 70cqw; height: 70cqw; }
 .theme-poster:not([data-plain]) .theme-poster-check { top: auto; bottom: 7cqw; right: 6cqw; }
 .swipe-card .theme-poster-title { display: none; }
+/* Variante encadrée du titre (un petit mot dans un cartouche, puis le mot fort) et dégradé plus haut pour 3 lignes */
+.theme-poster-thin[data-boxed] { display: block; width: fit-content; padding: 0 .28em .06em; margin: 0 0 .1em -.04em; border: .055em solid #fff; border-radius: .26em; line-height: 1.02; }
+.theme-poster-title b { letter-spacing: -0.045em; }
+.theme-poster:not([data-plain]) .theme-poster-shade { background: linear-gradient(180deg, rgba(7,4,4,.5) 0%, rgba(7,4,4,0) 24%, rgba(7,4,4,0) 38%, rgba(7,4,4,.8) 72%, rgba(7,4,4,.96) 100%); }

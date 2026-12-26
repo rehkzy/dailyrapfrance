@@ -39,21 +39,40 @@ export default function ThemeCover({
   const photos = Array.isArray(photoUrl) ? photoUrl.filter(Boolean) : photoUrl ? [photoUrl] : [];
   const clean = label.replace(/^Blind Test /i, "");
 
-  // Titre façon covers DailyRap : première ligne en Regular, seconde en gras (« Dernières » / « Sorties »).
-  const words = clean.split(/\s+/).filter(Boolean);
-  let cut = 0;
-  if (words.length === 2) cut = 1;
-  else if (words.length > 2) {
-    const total = clean.length;
-    let acc = 0;
-    for (let i = 0; i < words.length - 1; i++) { acc += words[i].length + 1; cut = i + 1; if (acc >= total * 0.42) break; }
-  }
-  // « Réveillon : les bangers » → on coupe au deux-points, qui ne passe jamais à la ligne.
-  const colon = clean.match(/^(.+?)\s*:\s*(.+)$/);
-  const thin = colon ? colon[1] : words.slice(0, cut).join(" ");
-  const bold = colon ? colon[2].replace(/^./, (c) => c.toUpperCase()) : words.slice(cut).join(" ");
-  const longest = Math.max(thin.length * 0.92, bold.length, 4);
-  const titleSize = Math.max(7, Math.min(16.5, 84 / (0.6 * longest)));
+  // Titre façon covers DailyRap : toujours gros. Les mots sont répartis sur 2 ou 3 lignes pour
+  // garder la même taille partout ; les premières lignes en Regular, la dernière en gras.
+  // Un mot de liaison (« de », « les », « en »…) ne finit jamais une ligne : il part avec le mot suivant.
+  const LINK = /^(de|du|des|d'|la|le|les|l'|en|et|&|à|au|aux|x|feat\.?|vs)$/i;
+  const units = (text: string) => {
+    const ws = text.split(/\s+/).filter(Boolean);
+    const out: string[] = [];
+    let carry = "";
+    for (const w of ws) {
+      if (LINK.test(w) && w !== ws[ws.length - 1]) { carry = carry ? `${carry} ${w}` : w; continue; }
+      out.push(carry ? `${carry} ${w}` : w);
+      carry = "";
+    }
+    return out;
+  };
+  // Un deux-points impose un retour à la ligne (« Rétro 2026 : les tubes »).
+  const segments = clean.split(/\s*:\s*/).filter(Boolean).map(units);
+  const pack = (max: number) => segments.flatMap((seg) => {
+    const out: string[] = [];
+    for (const u of seg) {
+      const last = out[out.length - 1];
+      if (last !== undefined && last.length + 1 + u.length <= max) out[out.length - 1] = `${last} ${u}`;
+      else out.push(u);
+    }
+    return out;
+  });
+  let lines = pack(10);
+  for (let max = 11; lines.length > 3 && max < 40; max++) lines = pack(max);
+  const bold = lines[lines.length - 1];
+  const thinLines = lines.slice(0, -1);
+  const longest = Math.max(...thinLines.map((l) => l.length * 0.9), bold.length, 5);
+  const titleSize = Math.max(9.5, Math.min(16, 86 / (0.6 * longest)));
+  // Variante « encadrée » (comme la cover New gen') : un seul petit mot au-dessus du mot en gras.
+  const boxed = thinLines.length === 1 && thinLines[0].length <= 5 && !/\s/.test(thinLines[0]);
 
   return (
     <div className="theme-poster" data-active={active} data-plain={plain || undefined} style={{ background: GRADIENTS[index % GRADIENTS.length] }}>
@@ -87,7 +106,7 @@ export default function ThemeCover({
       ) : (
         <p className="theme-poster-title" style={{ fontSize: `${titleSize}cqw` }}>
           {tag && <span className="theme-poster-live"><i aria-hidden="true" />{tag}</span>}
-          {thin && <span className="theme-poster-thin">{thin}</span>}
+          {thinLines.map((l, i) => <span key={i} className="theme-poster-thin" data-boxed={boxed || undefined}>{l}</span>)}
           <b>{bold}</b>
         </p>
       )}
