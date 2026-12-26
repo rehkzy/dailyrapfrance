@@ -20,7 +20,7 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
-import { certifsOf, certifsDetail, CERTIFS_PERIOD } from "@/lib/certifs";
+import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
 import { Award } from "lucide-react";
 import { buildFeed } from "@/lib/feed";
 import { artistClips, channelStats } from "@/lib/youtubeFeed";
@@ -55,6 +55,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: { title, description, url, type: "article", images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [`${url}/opengraph-image`] },
   };
+}
+
+/* « 2,1 M » : le nombre en grand, l'unité en petit. */
+function Num({ v }: { v: string }) {
+  const [n, u] = v.split(/\s+/);
+  return <b>{n}{u ? <small>{u}</small> : null}</b>;
 }
 
 export default async function ArtistPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -200,13 +206,29 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
         <div className="artist-hero-body">
           <a href="/artistes" className="ap-back"><ChevronLeft size={18} aria-hidden /> Tous les artistes</a>
           <h1 className="artist-hero-name">{a.name}</h1>
-          <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
-            {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}
-            {fullAlbums.length ? <span className="inline-flex items-center gap-1.5"><Disc3 size={13} /> {fullAlbums.length} album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span> : null}
-            {certifs ? <span className="inline-flex items-center gap-1.5"><Award size={13} /> {certifs.total} certification{certifs.total > 1 ? "s" : ""} SNEP</span> : null}
-            {yt ? <span className="inline-flex items-center gap-1.5"><Play size={13} /> {big(yt.views)} vues YouTube</span> : null}
-            {tracks[0] ? <span className="inline-flex items-center gap-1.5"><Music2 size={13} /> N°1 : {tracks[0].title}</span> : null}
-          </p>
+          {/* Les chiffres en grand, lisibles d'un coup d'œil ; le titre du moment en pastille avec sa pochette. */}
+          <ul className="ap-stats" aria-label={`${a.name} en chiffres`}>
+            {artist?.nb_fan ? <li><Num v={formatFans(artist.nb_fan)} /><span>fans Deezer</span></li> : null}
+            {fullAlbums.length ? <li><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></li> : null}
+            {yt ? <li><Num v={big(yt.views)} /><span>vues YouTube</span></li> : null}
+            {certifs ? (
+              <li>
+                <Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</span>
+                <span className="ap-discs">
+                  {certifs.diamant ? <i data-c="diamant" title="Diamant">{certifs.diamant}<em> diamant</em></i> : null}
+                  {certifs.platine ? <i data-c="platine" title="Platine">{certifs.platine}<em> platine</em></i> : null}
+                  {certifs.or ? <i data-c="or" title="Or">{certifs.or}<em> or</em></i> : null}
+                </span>
+              </li>
+            ) : null}
+          </ul>
+          {tracks[0] ? (
+            <a href="#musique" className="ap-now">
+              {tracks[0].cover && <img src={tracks[0].cover} alt="" width={44} height={44} />}
+              <span><small>N°1 en ce moment</small><b>{tracks[0].title}</b></span>
+              <ArrowRight size={16} aria-hidden />
+            </a>
+          ) : null}
         </div>
       </header>
 

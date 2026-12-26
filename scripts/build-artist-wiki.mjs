@@ -63,7 +63,7 @@ for (const a of names) {
   if (IG_SKIP.has(a.slug)) rec.instagram = null;
   if (a.slug === "tiakola") rec.instagram = "tiakola"; // Wikidata pointait vers un faux compte ; compte certifié vérifié à la main
   // Chaînes données par Florian le 26/12/2026 (Wikidata pointait ailleurs) : Laylow = DigitalTV, Alpha Wann = DonDada Télévision, Freeze Corleone = Mangemort Squad, IAM = IAMofficiel.
-  const YT_FIX = {"laylow": "UCdurFHA7O22wzSKpQCcW4eg", "alpha-wann": "UCD6giw9pPlKqDA9D-JKcCbg", "freeze": "UCaW8nWryLD0TunnyUYqp5dQ", "iam": "UCucyYBZK92N79N1xT1hlEXQ"};
+  const YT_FIX = {"laylow": "UCdurFHA7O22wzSKpQCcW4eg", "alpha-wann": "UCD6giw9pPlKqDA9D-JKcCbg", "freeze": "UCaW8nWryLD0TunnyUYqp5dQ", "iam": "UCucyYBZK92N79N1xT1hlEXQ", "la-fouine": "UCZ8lXecIr6UOwAJNyW1XDDg"};
   if (YT_FIX[a.slug]) rec.youtube = YT_FIX[a.slug];
   rec.tiktok = null; rec.x = null; // non vérifiables un par un : on ne publie pas ces liens
   out[a.slug] = rec;
