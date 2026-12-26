@@ -62,6 +62,7 @@ for (const a of names) {
   for (const k of ["countries", "labels", "genres", "members", "memberOf"]) rec[k].forEach((q) => need.add(q));
   if (IG_SKIP.has(a.slug)) rec.instagram = null;
   if (a.slug === "tiakola") rec.instagram = "tiakola"; // Wikidata pointait vers un faux compte ; compte certifié vérifié à la main
+  if (["freeze", "iam", "alpha-wann", "laylow"].includes(a.slug)) rec.youtube = null; // chaînes contrôlées le 26/12/2026 : vides ou pas celle de l'artiste
   rec.tiktok = null; rec.x = null; // non vérifiables un par un : on ne publie pas ces liens
   out[a.slug] = rec;
   process.stderr.write(`${a.name} → ${e.id} (${rec.desc ?? "?"}) [${best.s}]\n`);

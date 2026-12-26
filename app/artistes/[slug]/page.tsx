@@ -19,6 +19,8 @@ import InstagramProfile from "@/components/InstagramProfile";
 import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
+import ClipGrid from "@/components/ClipGrid";
+import { artistClips } from "@/lib/youtubeFeed";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -75,6 +77,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   // Fiche façon encyclopédie : faits (Wikidata), biographie rédigée ici, actu récente.
   const wiki = getWiki(a.slug);
   const news = await artistNews(a.name, 6);
+  const clips = await artistClips(a.slug, 6);
   const nameKey = a.name.toLowerCase();
   const briefs = getBriefs(40).filter((b) => `${b.title} ${b.text}`.toLowerCase().includes(nameKey)).slice(0, 3);
   // Chronologie : les rééditions (« Deluxe », « Réédition »…) ne comptent pas comme un album de plus.
@@ -301,6 +304,25 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               </details>
             )}
             {albums.length > fullAlbums.length && <p className="text-xs text-ink-faint mt-3">+ {albums.length - fullAlbums.length} EP et singles.</p>}
+                    </>
+                  ),
+                }] : []),
+                ...(clips.length > 0 ? [{
+                  id: "clips", label: "Clips", count: clips.length,
+                  content: (
+                    <>
+                      <h2 className="font-display text-xl font-bold mb-4">Derniers clips de {a.name}</h2>
+                      <ClipGrid clips={clips} showArtist={false} />
+                      {wiki?.youtube && <a href={`https://www.youtube.com/channel/${wiki.youtube}`} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-5">La chaîne YouTube de {a.name} <ArrowRight size={14} /></a>}
+                    </>
+                  ),
+                }] : []),
+                ...(wiki?.spotify ? [{
+                  id: "ecouter", label: "Écouter",
+                  content: (
+                    <>
+                      <h2 className="font-display text-xl font-bold mb-4">Écouter {a.name}</h2>
+                      <iframe className="sp-frame" src={`https://open.spotify.com/embed/artist/${wiki.spotify}?utm_source=generator&theme=0`} height={420} loading="lazy" title={`${a.name} sur Spotify`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
                     </>
                   ),
                 }] : []),

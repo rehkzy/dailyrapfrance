@@ -9,7 +9,9 @@ import { ARTISTS } from "@/lib/artists";
 import { getWiki } from "@/lib/artistWiki";
 import InstagramWall, { InstagramStories, type IgArtist } from "@/components/InstagramWall";
 import { artistInTitle, artistPhoto } from "@/lib/news";
-import { Instagram } from "lucide-react";
+import { Instagram, Clapperboard } from "lucide-react";
+import ClipGrid from "@/components/ClipGrid";
+import { latestClips, CHANNELS } from "@/lib/youtubeFeed";
 import { withPhotos } from "@/lib/news";
 import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
@@ -18,6 +20,7 @@ const META: Record<string, { title: string; description: string }> = {
   tendances: { title: "Tendances rap français : les sons du moment — DailyRapFrance", description: "Le top des écoutes rap français et tout genre, mis à jour toutes les 30 minutes. Écoute les extraits, puis lance un blind test sur l'artiste." },
   sorties: { title: "Nouveautés rap français : les dernières sorties — DailyRapFrance", description: "Les derniers titres rap FR sortis, du plus récent au plus ancien, avec extraits. Teste-toi dessus en blind test." },
   actu: { title: "Actu rap français du jour — DailyRapFrance", description: "L'actualité du rap français du jour : sorties, annonces, concerts, interviews — les titres de toute la presse, mis à jour en continu." },
+  clips: { title: "Derniers clips rap français : les nouvelles vidéos des rappeurs — DailyRapFrance", description: "Les derniers clips de rap français, mis à jour toutes les heures : les nouvelles vidéos des chaînes officielles de Jul, Ninho, Gazo, Tiakola, SCH et de tous les autres, à regarder sur une seule page." },
   instagram: { title: "Les rappeurs français sur Instagram : leurs dernières publications — DailyRapFrance", description: "Les dernières publications Instagram des rappeurs français dont on parle aujourd'hui : Gazo, Jul, Tiakola, Ninho… réunies sur une seule page." },
   dailyrap: { title: "DailyRap : nos derniers posts — DailyRapFrance", description: "Les derniers posts de DailyRapFrance : interviews, freestyles, découvertes, coulisses — Instagram, TikTok, YouTube." },
 };
@@ -34,6 +37,7 @@ const TABS = [
   { id: "tendances", label: "Tendances", Icon: Flame },
   { id: "sorties", label: "Sorties", Icon: Disc3 },
   { id: "actu", label: "Actu", Icon: Newspaper },
+  { id: "clips", label: "Clips", Icon: Clapperboard },
   { id: "instagram", label: "Instagram", Icon: Instagram },
   { id: "dailyrap", label: "DailyRap", Icon: null },
 ] as const;
@@ -60,6 +64,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
   ]);
   // Instagram dans le fil : les artistes cités dans l'actu du jour (dans l'ordre), complétés par les têtes d'affiche.
   const igKey = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const clips = tab === "clips" ? await latestClips(36) : tab === "actu" ? await latestClips(4, 21) : [];
   const igAll = ARTISTS.flatMap((a) => { const h = getWiki(a.slug)?.instagram; return h ? [{ slug: a.slug, name: a.name, handle: h }] : []; });
   const wantIg = tab === "actu" || tab === "instagram";
   const cited = wantIg ? [...briefs, ...(tab === "instagram" ? await getNews(30) : news)].map((n) => artistInTitle(n.title)).filter((x): x is string => !!x).map(igKey) : [];
@@ -67,7 +72,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
   const igNow: IgArtist[] = wantIg ? await Promise.all(igPick.map(async (a) => ({ ...a, photo: await artistPhoto(a.name) }))) : [];
 
   return (
-    <section className={`max-w-2xl ${tab === "instagram" ? "lg:max-w-6xl" : "lg:max-w-4xl"} mx-auto px-7 sm:px-8 pt-8 sm:pt-14 pb-32`}>
+    <section className={`max-w-2xl ${tab === "instagram" || tab === "clips" ? "lg:max-w-6xl" : "lg:max-w-4xl"} mx-auto px-7 sm:px-8 pt-8 sm:pt-14 pb-32`}>
       <p className="stage-kicker mb-2">Le média</p>
       <h1 className="font-display text-4xl md:text-5xl font-semibold tracking-tight mb-2">Actu &amp; tendances</h1>
       <p className="text-ink-muted mb-5">Ce qui tourne, les sorties, l&apos;actu. Un blind test dessus en un tap.</p>
@@ -133,8 +138,24 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
               <h2 className="font-display text-xl font-bold mt-8 mb-3">Dans la presse</h2>
             </div>
           )}
+          {clips.length > 0 && (
+            <section className="mb-10" aria-labelledby="clips-title">
+              <div className="flex items-baseline justify-between gap-3 mb-3">
+                <h2 id="clips-title" className="font-display text-xl font-bold">Derniers clips</h2>
+                <a href="/actu?onglet=clips" className="text-sm font-semibold text-gold hover:text-glow">Tout voir</a>
+              </div>
+              <ClipGrid clips={clips} />
+            </section>
+          )}
           <NewsList items={news} />
 
+        </>
+      )}
+
+      {tab === "clips" && (
+        <>
+          <p className="text-sm text-ink-muted mb-5">Les dernières vidéos des chaînes officielles de {CHANNELS.length} artistes, les plus récentes d&apos;abord. Elles se lisent ici, dans le lecteur de YouTube.</p>
+          {clips.length > 0 ? <ClipGrid clips={clips} lead /> : <p className="text-sm text-ink-muted">Les clips ne sont pas disponibles pour le moment. Réessaie dans quelques minutes.</p>}
         </>
       )}
 
