@@ -1,7 +1,7 @@
 {
- "from": "2026-01-22",
+ "from": "2026-01-01",
  "to": "2026-12-18",
- "rows": 1530,
+ "rows": 1645,
  "artists": {
   "mauvais-djo": {
    "total": 12,
@@ -31,22 +31,22 @@
    "feat": 3
   },
   "sdm": {
-   "total": 20,
-   "or": 5,
+   "total": 21,
+   "or": 6,
    "platine": 7,
    "diamant": 8,
-   "singles": 19,
+   "singles": 20,
    "albums": 1,
-   "feat": 9
+   "feat": 10
   },
   "guy2bezbar": {
-   "total": 9,
-   "or": 3,
+   "total": 12,
+   "or": 6,
    "platine": 4,
    "diamant": 2,
-   "singles": 8,
+   "singles": 11,
    "albums": 1,
-   "feat": 3
+   "feat": 4
   },
   "gims": {
    "total": 20,
@@ -58,20 +58,20 @@
    "feat": 2
   },
   "jul": {
-   "total": 66,
+   "total": 69,
    "or": 31,
-   "platine": 27,
-   "diamant": 8,
-   "singles": 60,
-   "albums": 6,
+   "platine": 29,
+   "diamant": 9,
+   "singles": 62,
+   "albums": 7,
    "feat": 9
   },
   "bouss": {
-   "total": 21,
+   "total": 22,
    "or": 12,
-   "platine": 7,
+   "platine": 8,
    "diamant": 2,
-   "singles": 19,
+   "singles": 20,
    "albums": 2,
    "feat": 0
   },
@@ -103,21 +103,21 @@
    "feat": 0
   },
   "l2b": {
-   "total": 17,
-   "or": 6,
-   "platine": 6,
+   "total": 20,
+   "or": 8,
+   "platine": 7,
    "diamant": 5,
-   "singles": 15,
-   "albums": 2,
+   "singles": 17,
+   "albums": 3,
    "feat": 9
   },
   "aya": {
-   "total": 18,
+   "total": 19,
    "or": 8,
-   "platine": 6,
+   "platine": 7,
    "diamant": 4,
    "singles": 17,
-   "albums": 1,
+   "albums": 2,
    "feat": 6
   },
   "zola": {
@@ -130,11 +130,11 @@
    "feat": 1
   },
   "timal": {
-   "total": 8,
-   "or": 5,
+   "total": 9,
+   "or": 6,
    "platine": 3,
    "diamant": 0,
-   "singles": 7,
+   "singles": 8,
    "albums": 1,
    "feat": 1
   },
@@ -157,20 +157,20 @@
    "feat": 8
   },
   "werenoi": {
-   "total": 47,
-   "or": 23,
-   "platine": 14,
-   "diamant": 10,
-   "singles": 45,
-   "albums": 2,
-   "feat": 7
+   "total": 52,
+   "or": 25,
+   "platine": 16,
+   "diamant": 11,
+   "singles": 49,
+   "albums": 3,
+   "feat": 8
   },
   "lacrim": {
-   "total": 9,
+   "total": 10,
    "or": 6,
-   "platine": 0,
+   "platine": 1,
    "diamant": 3,
-   "singles": 8,
+   "singles": 9,
    "albums": 1,
    "feat": 2
   },
@@ -184,13 +184,13 @@
    "feat": 5
   },
   "gazo": {
-   "total": 12,
-   "or": 7,
-   "platine": 2,
+   "total": 14,
+   "or": 8,
+   "platine": 3,
    "diamant": 3,
-   "singles": 11,
+   "singles": 13,
    "albums": 1,
-   "feat": 8
+   "feat": 9
   },
   "niska": {
    "total": 14,
@@ -211,22 +211,22 @@
    "feat": 0
   },
   "leto": {
-   "total": 17,
-   "or": 9,
+   "total": 18,
+   "or": 10,
    "platine": 5,
    "diamant": 3,
-   "singles": 17,
+   "singles": 18,
    "albums": 0,
    "feat": 7
   },
   "maes": {
-   "total": 19,
-   "or": 12,
+   "total": 21,
+   "or": 14,
    "platine": 6,
    "diamant": 1,
-   "singles": 17,
+   "singles": 19,
    "albums": 2,
-   "feat": 5
+   "feat": 6
   },
   "koba-lad": {
    "total": 13,
@@ -238,22 +238,22 @@
    "feat": 4
   },
   "dadju": {
-   "total": 9,
-   "or": 3,
+   "total": 10,
+   "or": 4,
    "platine": 4,
    "diamant": 2,
-   "singles": 9,
+   "singles": 10,
    "albums": 0,
    "feat": 1
   },
   "ninho": {
-   "total": 45,
-   "or": 16,
-   "platine": 12,
+   "total": 47,
+   "or": 17,
+   "platine": 13,
    "diamant": 17,
-   "singles": 43,
+   "singles": 45,
    "albums": 2,
-   "feat": 15
+   "feat": 16
   },
   "pnl": {
    "total": 6,
@@ -265,20 +265,20 @@
    "feat": 1
   },
   "tiakola": {
-   "total": 20,
+   "total": 21,
    "or": 8,
-   "platine": 6,
+   "platine": 7,
    "diamant": 6,
    "singles": 19,
-   "albums": 1,
+   "albums": 2,
    "feat": 3
   },
   "gradur": {
-   "total": 2,
-   "or": 0,
+   "total": 3,
+   "or": 1,
    "platine": 1,
    "diamant": 1,
-   "singles": 2,
+   "singles": 3,
    "albums": 0,
    "feat": 0
   },
@@ -301,30 +301,30 @@
    "feat": 0
   },
   "alonzo": {
-   "total": 9,
-   "or": 6,
-   "platine": 2,
+   "total": 11,
+   "or": 7,
+   "platine": 3,
    "diamant": 1,
-   "singles": 7,
+   "singles": 9,
    "albums": 2,
-   "feat": 2
+   "feat": 3
   },
   "tayc": {
-   "total": 10,
-   "or": 6,
-   "platine": 4,
+   "total": 14,
+   "or": 9,
+   "platine": 5,
    "diamant": 0,
-   "singles": 9,
+   "singles": 13,
    "albums": 1,
-   "feat": 2
+   "feat": 4
   },
   "orelsan": {
-   "total": 10,
+   "total": 11,
    "or": 6,
-   "platine": 2,
+   "platine": 3,
    "diamant": 2,
    "singles": 8,
-   "albums": 2,
+   "albums": 3,
    "feat": 0
   },
   "booba": {
@@ -346,20 +346,20 @@
    "feat": 2
   },
   "kaaris": {
-   "total": 3,
+   "total": 4,
    "or": 1,
    "platine": 2,
-   "diamant": 0,
-   "singles": 2,
+   "diamant": 1,
+   "singles": 3,
    "albums": 1,
    "feat": 0
   },
   "alpha-wann": {
-   "total": 4,
-   "or": 3,
+   "total": 5,
+   "or": 4,
    "platine": 1,
    "diamant": 0,
-   "singles": 4,
+   "singles": 5,
    "albums": 0,
    "feat": 2
   },
@@ -373,38 +373,38 @@
    "feat": 3
   },
   "gambi": {
-   "total": 2,
-   "or": 1,
+   "total": 3,
+   "or": 2,
    "platine": 0,
    "diamant": 1,
-   "singles": 1,
+   "singles": 2,
    "albums": 1,
-   "feat": 0
+   "feat": 1
   },
   "la-fouine": {
-   "total": 6,
-   "or": 4,
+   "total": 7,
+   "or": 5,
    "platine": 1,
    "diamant": 1,
    "singles": 5,
-   "albums": 1,
+   "albums": 2,
    "feat": 0
   },
   "kalash-criminel": {
-   "total": 3,
+   "total": 4,
    "or": 1,
-   "platine": 2,
+   "platine": 3,
    "diamant": 0,
-   "singles": 3,
+   "singles": 4,
    "albums": 0,
    "feat": 1
   },
   "luv-resval": {
-   "total": 5,
-   "or": 2,
+   "total": 6,
+   "or": 3,
    "platine": 2,
    "diamant": 1,
-   "singles": 4,
+   "singles": 5,
    "albums": 1,
    "feat": 0
   },
@@ -418,21 +418,21 @@
    "feat": 2
   },
   "naza": {
-   "total": 5,
-   "or": 4,
+   "total": 6,
+   "or": 5,
    "platine": 1,
    "diamant": 0,
-   "singles": 4,
+   "singles": 5,
    "albums": 1,
    "feat": 2
   },
   "fave": {
-   "total": 7,
+   "total": 8,
    "or": 5,
-   "platine": 1,
+   "platine": 2,
    "diamant": 1,
    "singles": 6,
-   "albums": 1,
+   "albums": 2,
    "feat": 2
   },
   "soprano": {
@@ -445,13 +445,13 @@
    "feat": 1
   },
   "freeze": {
-   "total": 4,
-   "or": 2,
-   "platine": 1,
+   "total": 6,
+   "or": 3,
+   "platine": 2,
    "diamant": 1,
-   "singles": 4,
+   "singles": 6,
    "albums": 0,
-   "feat": 1
+   "feat": 2
   },
   "disiz": {
    "total": 4,
@@ -517,21 +517,21 @@
    "feat": 1
   },
   "hamza": {
-   "total": 11,
-   "or": 7,
-   "platine": 2,
+   "total": 15,
+   "or": 10,
+   "platine": 3,
    "diamant": 2,
-   "singles": 11,
+   "singles": 15,
    "albums": 0,
-   "feat": 4
+   "feat": 7
   },
   "damso": {
-   "total": 11,
-   "or": 3,
-   "platine": 2,
+   "total": 13,
+   "or": 4,
+   "platine": 3,
    "diamant": 6,
-   "singles": 11,
-   "albums": 0,
+   "singles": 12,
+   "albums": 1,
    "feat": 5
   },
   "zed": {
@@ -553,12 +553,12 @@
    "feat": 1
   },
   "heuss-lenfoire": {
-   "total": 2,
-   "or": 1,
+   "total": 3,
+   "or": 2,
    "platine": 1,
    "diamant": 0,
    "singles": 1,
-   "albums": 1,
+   "albums": 2,
    "feat": 0
   },
   "dosseh": {
@@ -571,13 +571,13 @@
    "feat": 0
   },
   "rim-k": {
-   "total": 4,
-   "or": 3,
+   "total": 5,
+   "or": 4,
    "platine": 1,
    "diamant": 0,
-   "singles": 4,
+   "singles": 5,
    "albums": 0,
-   "feat": 1
+   "feat": 2
   },
   "algerino": {
    "total": 2,
@@ -589,11 +589,11 @@
    "feat": 0
   },
   "zamdane": {
-   "total": 3,
-   "or": 2,
+   "total": 4,
+   "or": 3,
    "platine": 1,
    "diamant": 0,
-   "singles": 2,
+   "singles": 3,
    "albums": 1,
    "feat": 1
   },
@@ -607,13 +607,13 @@
    "feat": 0
   },
   "sofiane": {
-   "total": 5,
+   "total": 6,
    "or": 2,
-   "platine": 2,
+   "platine": 3,
    "diamant": 1,
-   "singles": 2,
+   "singles": 3,
    "albums": 3,
-   "feat": 2
+   "feat": 3
   },
   "jolagreen23": {
    "total": 1,
@@ -625,11 +625,11 @@
    "feat": 1
   },
   "soolking": {
-   "total": 5,
-   "or": 2,
+   "total": 6,
+   "or": 3,
    "platine": 2,
    "diamant": 1,
-   "singles": 4,
+   "singles": 5,
    "albums": 1,
    "feat": 1
   },
