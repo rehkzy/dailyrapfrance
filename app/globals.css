@@ -4599,3 +4599,17 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .theme-poster-thin[data-boxed] { display: block; width: fit-content; padding: 0 .28em .06em; margin: 0 0 .1em -.04em; border: .055em solid #fff; border-radius: .26em; line-height: 1.02; }
 .theme-poster-title b { letter-spacing: -0.045em; }
 .theme-poster:not([data-plain]) .theme-poster-shade { background: linear-gradient(180deg, rgba(7,4,4,.5) 0%, rgba(7,4,4,0) 24%, rgba(7,4,4,0) 38%, rgba(7,4,4,.8) 72%, rgba(7,4,4,.96) 100%); }
+/* Covers de région : le numéro du département (ou le code du pays) en très grand, en contour, et le lieu dans un cartouche */
+.theme-poster-code { position: absolute; top: 21cqw; right: 3cqw; font-family: var(--font-display); font-weight: 800; font-size: 66cqw; line-height: .8; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: .95cqw rgba(247,239,230,.92); text-shadow: 0 1cqw 5cqw rgba(0,0,0,.35); pointer-events: none; }
+.theme-poster-code[data-len="3"] { font-size: 46cqw; top: 26cqw; letter-spacing: -0.05em; }
+.theme-poster:has(.theme-poster-code) .theme-poster-icon { display: none; }
+.theme-poster:has(.theme-poster-code) .theme-poster-photos img { filter: contrast(1.1) saturate(.9) brightness(.62); }
+.theme-poster-place { display: flex; align-items: center; gap: 1.3cqw; width: fit-content; max-width: 100%; margin-bottom: 2.4cqw; padding: 1.3cqw 2.8cqw 1.4cqw 2cqw; border-radius: 999px; border: .5cqw solid rgba(255,255,255,.85); font-size: 5.4cqw; font-weight: 500; letter-spacing: 0; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: none; }
+.theme-poster-place svg { flex: none; width: 5.2cqw; height: 5.2cqw; color: var(--red, #f0001c); fill: rgba(240,0,28,.25); }
+.theme-poster-code { font-size: 56cqw; right: 5cqw; top: 23cqw; }
+.theme-poster-code[data-alpha] { font-size: 46cqw; top: 26cqw; }
+.theme-poster-code[data-len="3"] { font-size: 33cqw; top: 30cqw; right: 5cqw; }
+/* Codes de région : plus discrets, calés sous le logo */
+.theme-poster-code { font-size: 34cqw; top: 22cqw; right: 6.5cqw; -webkit-text-stroke-width: .6cqw; }
+.theme-poster-code[data-alpha] { font-size: 30cqw; top: 23cqw; }
+.theme-poster-code[data-len="3"] { font-size: 24cqw; top: 24cqw; right: 6.5cqw; }

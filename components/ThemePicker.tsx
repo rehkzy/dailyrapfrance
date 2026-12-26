@@ -127,6 +127,8 @@ export default function ThemePicker({
       <ThemeCover
         Icon={t.Icon}
         label={t.label}
+        category={t.category}
+        themeId={t.id}
         index={i}
         active={themeId === t.id}
         photoUrl={themePhotos[t.id]}

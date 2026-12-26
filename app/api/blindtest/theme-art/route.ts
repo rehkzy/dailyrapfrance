@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveArtist } from "@/lib/deezerArtist";
 import { themeLeadArtists } from "@/lib/themeSources";
+import saved from "@/content/theme-photos.json";
+
+// Photos déjà relevées (content/theme-photos.json) : servies tout de suite, sans interroger Deezer.
+// Demander 160 photos d'un coup dépassait son quota et laissait des covers vides ; on ne va
+// chercher en direct que les rares thèmes absents du relevé (un thème tout juste ajouté).
+const SAVED = saved as Record<string, string | string[]>;
 
 // Renvoie une photo d'artiste par thème (le premier artiste de chaque liste curée), pour
 // habiller les pochettes de thème avec de vrais visages plutôt qu'un dégradé générique.
@@ -27,6 +33,7 @@ export async function GET(req: NextRequest) {
       if (PHOTO_OVERRIDES[t]) {
         return [t, PHOTO_OVERRIDES[t]] as const;
       }
+      if (SAVED[t]) return [t, SAVED[t]] as const;
       const names = themeLeadArtists(t) ?? [];
       const photos = (await Promise.all(names.map(fetchArtistPhoto))).filter(Boolean);
       // Un thème à un seul artiste renvoie une chaîne (comportement historique) ; un thème
@@ -35,5 +42,5 @@ export async function GET(req: NextRequest) {
     })
   );
 
-  return NextResponse.json({ photos: Object.fromEntries(entries) });
+  return NextResponse.json({ photos: Object.fromEntries(entries) }, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
 }

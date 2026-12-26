@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Check } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 import { artworkAt, type ArtworkSize } from "@/lib/artworkSize";
 
 /*
@@ -15,6 +15,16 @@ const GRADIENTS = [
   "linear-gradient(160deg, #2b1505 0%, #7a2a0a 60%, #f0001c 130%)",
 ];
 
+const REGIONS: Record<string, { code: string; place: string }> = {
+  "75": { code: "75", place: "Île-de-France" }, "93": { code: "93", place: "Seine-Saint-Denis" }, "91": { code: "91", place: "Essonne" },
+  "92": { code: "92", place: "Hauts-de-Seine" }, "94": { code: "94", place: "Val-de-Marne" }, "77": { code: "77", place: "Seine-et-Marne" },
+  "78": { code: "78", place: "Yvelines" }, idf: { code: "IDF", place: "Région parisienne" }, "13": { code: "13", place: "Bouches-du-Rhône" },
+  "69": { code: "69", place: "Rhône" }, "59": { code: "59", place: "Nord" }, "31": { code: "31", place: "Haute-Garonne" },
+  belgique: { code: "BE", place: "Bruxelles, Liège…" }, suisse: { code: "CH", place: "Genève, Lausanne…" }, quebec: { code: "QC", place: "Montréal" },
+  antilles: { code: "97", place: "Martinique, Guadeloupe" }, maghreb: { code: "MAG", place: "Maroc, Algérie, Tunisie" },
+  maroc: { code: "MA", place: "Casablanca, Rabat…" }, algerie: { code: "DZ", place: "Alger, Oran…" }, tunisie: { code: "TN", place: "Tunis" },
+};
+
 export default function ThemeCover({
   Icon,
   label,
@@ -24,6 +34,8 @@ export default function ThemeCover({
   tag,
   size = 500,
   plain = false,
+  category,
+  themeId,
 }: {
   Icon: LucideIcon;
   label: string;
@@ -35,9 +47,14 @@ export default function ThemeCover({
   size?: ArtworkSize;
   /** Cover déjà composée (playlists) : image carrée telle quelle, sans bichromie, libellé dessous. */
   plain?: boolean;
+  /** Catégorie du thème : décide du dessin du titre (cartouche, plaque de région…). */
+  category?: string;
+  themeId?: string;
 }) {
   const photos = Array.isArray(photoUrl) ? photoUrl.filter(Boolean) : photoUrl ? [photoUrl] : [];
-  const clean = label.replace(/^Blind Test /i, "");
+  // Thèmes par région ou département : le numéro (ou le code du pays) devient le motif de la cover.
+  const region = category === "Régions" && themeId ? REGIONS[themeId] ?? null : null;
+  const clean = label.replace(/^Blind Test /i, "").replace(region ? /\s*\(\d+\)\s*$/ : /$^/, "");
 
   // Titre façon covers DailyRap : toujours gros. Les mots sont répartis sur 2 ou 3 lignes pour
   // garder la même taille partout ; les premières lignes en Regular, la dernière en gras.
@@ -72,7 +89,8 @@ export default function ThemeCover({
   const longest = Math.max(...thinLines.map((l) => l.length * 0.9), bold.length, 5);
   const titleSize = Math.max(9.5, Math.min(16, 86 / (0.6 * longest)));
   // Variante « encadrée » (comme la cover New gen') : un seul petit mot au-dessus du mot en gras.
-  const boxed = thinLines.length === 1 && thinLines[0].length <= 5 && !/\s/.test(thinLines[0]);
+  // Jamais sur un nom d'artiste (ni sur une région, qui a déjà son cartouche de lieu).
+  const boxed = !region && category !== "Artistes" && category !== "Classiques" && thinLines.length === 1 && thinLines[0].length <= 5 && !/\s/.test(thinLines[0]);
 
   return (
     <div className="theme-poster" data-active={active} data-plain={plain || undefined} style={{ background: GRADIENTS[index % GRADIENTS.length] }}>
@@ -86,6 +104,7 @@ export default function ThemeCover({
         <Icon size={120} strokeWidth={1} className="theme-poster-icon" aria-hidden="true" />
       )}
       <div className="theme-poster-shade" aria-hidden="true" />
+      {region && !plain && <span className="theme-poster-code" data-len={region.code.length} data-alpha={/[A-Z]/.test(region.code) || undefined} aria-hidden="true">{region.code}</span>}
       {/* La signature des covers : l'icône en haut à gauche, le logo en haut à droite (déjà dans l'image pour les playlists) */}
       {!plain && (
         <>
@@ -106,6 +125,7 @@ export default function ThemeCover({
       ) : (
         <p className="theme-poster-title" style={{ fontSize: `${titleSize}cqw` }}>
           {tag && <span className="theme-poster-live"><i aria-hidden="true" />{tag}</span>}
+          {region && <span className="theme-poster-place"><MapPin aria-hidden="true" />{region.place}</span>}
           {thinLines.map((l, i) => <span key={i} className="theme-poster-thin" data-boxed={boxed || undefined}>{l}</span>)}
           <b>{bold}</b>
         </p>
