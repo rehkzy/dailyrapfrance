@@ -4716,3 +4716,9 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
   .ap .artist-hero-fade { background: linear-gradient(180deg, rgba(10,7,7,.4) 0%, rgba(10,7,7,0) 22%, rgba(10,7,7,.55) 46%, rgba(10,7,7,.9) 72%, #0a0707 100%), radial-gradient(70% 60% at 0% 100%, rgba(240,0,28,.28), transparent 70%); }
 }
 @media (max-width: 899px) { .ap .artist-hero-name { text-shadow: 0 2px 24px rgba(10,7,7,.75); } }
+/* Le bouton retour reste dans le flux, au-dessus du nom : il ne peut plus le recouvrir quand l'affiche s'allonge. */
+.ap .artist-hero { max-height: none; }
+.ap .artist-hero-body .ap-back { position: static; align-self: flex-start; margin: 0 0 auto; }
+.ap .artist-hero-body .artist-hero-name { margin-top: 28px; }
+@media (max-width: 899px) { .ap .artist-hero-body { padding-top: 20px; } }
+@media (min-width: 900px) { .ap-stats:has(li:nth-child(5)) li:has(.ap-discs) { flex-basis: 100%; padding-left: 0; border-left: 0; } }
