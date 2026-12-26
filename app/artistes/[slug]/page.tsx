@@ -16,7 +16,6 @@ import { getWiki, bioSentences, frDate, yearOf, cleanGenres, sameAs, WIKI_DATE }
 import { artistNews } from "@/lib/news";
 import { getBriefs } from "@/lib/briefs";
 import InstagramProfile from "@/components/InstagramProfile";
-import { storyUrl } from "@/components/InstagramWall";
 import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
@@ -311,10 +310,6 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                     <>
                       <h2 className="font-display text-xl font-bold mb-4">{a.name} sur Instagram</h2>
                       <InstagramProfile handle={wiki.instagram} name={a.name} />
-                      <p className="flex flex-wrap gap-2 mt-4">
-                        <a href={storyUrl(wiki.instagram)} target="_blank" rel="noopener noreferrer nofollow" className="igw-story">Voir ses stories</a>
-                        <a href={`https://www.instagram.com/${wiki.instagram}/`} target="_blank" rel="noopener noreferrer nofollow" className="igw-story">Ouvrir sur Instagram</a>
-                      </p>
                     </>
                   ),
                 }] : []),
