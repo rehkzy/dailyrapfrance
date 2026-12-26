@@ -7,6 +7,7 @@
  */
 import { THEME_ARTISTS } from "@/lib/themeSources";
 import { resolveArtist } from "@/lib/deezerArtist";
+import { brandPhotoByName } from "@/lib/brandPhotos";
 
 export type NewsItem = { title: string; link: string; source: string; date: string | null; image: string | null; artist?: string | null };
 
@@ -63,6 +64,8 @@ export function artistInTitle(title: string): string | null {
 
 const photoCache = new Map<string, Promise<string | null>>();
 export function artistPhoto(name: string): Promise<string | null> {
+  const own = brandPhotoByName(name);
+  if (own) return Promise.resolve(own);
   let p = photoCache.get(name);
   if (!p) {
     p = resolveArtist(name).then((a) => {

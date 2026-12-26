@@ -5,6 +5,7 @@ import { Search, X, Flame, ChevronRight, ChevronLeft, Layers, History, TrendingU
 import ThemeSwipe from "@/components/ThemeSwipe";
 import { THEME_OPTIONS, THEME_CATEGORIES, FEATURED_THEME_IDS, PHOTO_THEME_IDS, type ThemeOption } from "@/lib/themes";
 import ThemeCover from "@/components/ThemeCover";
+import { BRAND_THEME_PHOTOS } from "@/lib/brandPhotos";
 import BrandMark from "@/components/BrandMark";
 
 /*
@@ -55,7 +56,7 @@ export default function ThemePicker({
   dailyTheme?: { id: string; label: string; text: string } | null;
 }) {
   // Les covers de playlists sont des fichiers du site : affichées tout de suite, sans attendre les photos Deezer.
-  const [themePhotos, setThemePhotos] = useState<Record<string, string | string[]>>(() => Object.fromEntries(THEME_OPTIONS.filter((t) => t.image).map((t) => [t.id, t.image!])));
+  const [themePhotos, setThemePhotos] = useState<Record<string, string | string[]>>(() => ({ ...Object.fromEntries(THEME_OPTIONS.filter((t) => t.image).map((t) => [t.id, t.image!])), ...BRAND_THEME_PHOTOS }));
   const [trendingThemes, setTrendingThemes] = useState<Set<string>>(new Set());
   const [recent, setRecent] = useState<string[]>([]);
   const [query, setQuery] = useState("");
@@ -74,7 +75,7 @@ export default function ThemePicker({
       .catch(() => setTrendingThemes(new Set(FEATURED_THEME_IDS)));
     fetch(`/api/blindtest/theme-art?themes=${PHOTO_THEME_IDS.join(",")}`)
       .then((r) => r.json())
-      .then((data) => setThemePhotos((prev) => ({ ...prev, ...(data.photos ?? {}) })))
+      .then((data) => setThemePhotos((prev) => ({ ...prev, ...(data.photos ?? {}), ...BRAND_THEME_PHOTOS })))
       .catch(() => {});
   }, []);
 
