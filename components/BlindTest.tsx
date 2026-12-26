@@ -32,6 +32,7 @@ import Confetti from "@/components/Confetti";
 import ThemePicker from "@/components/ThemePicker";
 import HelpTip from "@/components/HelpTip";
 import { DRMark3D } from "@/components/BlindTestLogo";
+import Model3D from "@/components/Model3D";
 import BlindTestRoom from "@/components/BlindTestRoom";
 import BrandLoader from "@/components/BrandLoader";
 import { THEME_OPTIONS, getDailyTheme } from "@/lib/themes";
@@ -1233,13 +1234,13 @@ export default function BlindTest() {
                   <h2 className="stage-title mt-4 mb-5">À quoi tu joues ?</h2>
                   <div className="game-picks">
                     <button type="button" onClick={() => { sfx.click(); setGame("audio"); }} className="game-pick" data-game="audio">
-                      <span className="game-pick-top"><span className="game-pick-ic"><Icon icon="game-icons:headphones" width={30} /></span><span className="game-pick-tag">Audio</span></span>
+                      <span className="game-pick-top"><Model3D kind="boombox" motion="sway" className="game-pick-3d" fallback={<span className="game-pick-ic"><Icon icon="game-icons:headphones" width={30} /></span>} /><span className="game-pick-tag">Audio</span></span>
                       <span className="game-pick-title">Blind test</span>
                       <span className="game-pick-sub">Un extrait audio : trouve le titre et l&apos;artiste. Seul ou à plusieurs.</span>
                       <span className="game-pick-cta">Choisir <ChevronRight size={18} /></span>
                     </button>
                     <a href="/jouer?mode=clips" onClick={() => sfx.click()} className="game-pick" data-game="clip">
-                      <span className="game-pick-top"><span className="game-pick-ic"><Clapperboard size={28} /></span><span className="game-pick-tag">Vidéo</span></span>
+                      <span className="game-pick-top"><Model3D kind="television" motion="sway" className="game-pick-3d" fallback={<span className="game-pick-ic"><Clapperboard size={28} /></span>} /><span className="game-pick-tag">Vidéo</span></span>
                       <span className="game-pick-title">Devine le clip</span>
                       <span className="game-pick-sub">Un clip vidéo : dis qui est à l&apos;écran. En solo.</span>
                       <span className="game-pick-cta">Choisir <ChevronRight size={18} /></span>
@@ -1672,6 +1673,7 @@ export default function BlindTest() {
           {stageTop}
           <div className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10 lg:items-start">
           <div>
+          <Model3D kind={topScore >= roundOutcomes.length * 2 ? "gold-disc" : "vinyl"} motion="spin" interactive className="result-3d" label={topScore >= roundOutcomes.length * 2 ? "Disque d'or" : "Disque"} />
           <h2 className="stage-title mt-4 mb-5">{solo ? (perfect === roundOutcomes.length && perfect > 0 ? "Sans faute." : topScore >= roundOutcomes.length * 2 ? "Solide." : "Fini.") : `${ranked[0]?.name} gagne.`}</h2>
           {user && solo && <ReviewPrompt userId={user.id} />}
 
@@ -1872,9 +1874,11 @@ export default function BlindTest() {
               )}
               {!isClip && (
                 <div className="feed-disc" data-held={held} aria-hidden="true">
-                  <div className={`feed-disc-inner ${held ? "" : "vinyl-spin"}`}>
-                    <DRMark3D size="46%" />
-                  </div>
+                  <Model3D kind="boombox" motion="sway" active={!held} className="feed-3d" fallback={
+                    <div className={`feed-disc-inner ${held ? "" : "vinyl-spin"}`}>
+                      <DRMark3D size="46%" />
+                    </div>
+                  } />
                 </div>
               )}
               <div className={`big-timer feed-timer ${isClip ? "feed-timer-sm" : ""}`} data-urgent={timeLeft <= 5} style={{ "--pct": Math.max(0, Math.min(100, (timeLeft / Math.max(effectiveSeconds, 1)) * 100)) } as CSSProperties} role="timer" aria-label={`${timeLeft} secondes restantes`}>

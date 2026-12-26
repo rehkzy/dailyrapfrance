@@ -2,6 +2,7 @@ import { Play, Flame, KeyRound, User, Clapperboard, Users, Globe, Swords, Tv, Ch
 import LivePlayersBadge from "@/components/LivePlayersBadge";
 import StreakNudge from "@/components/StreakNudge";
 import DailyCard from "@/components/DailyCard";
+import Model3D from "@/components/Model3D";
 import { configToSearch, DEFAULT_CONFIG } from "@/lib/presets";
 
 /*
@@ -123,7 +124,7 @@ export default function HomeHero() {
           {/* Le défi et la partie libre : même écriture que le haut de page — la typo, les covers, pas de cadre */}
           <div className="h3-band">
             <DailyCard variant="band" />
-            <div className="h3-stage"><CoverFan className="h3-fan-d h3-fan-s" from={3} limit={3} /></div>
+            <div className="h3-stage h3-stage-3d"><Model3D kind="boombox" motion="spin" interactive className="h3-3d" label="Enceinte en 3D : fais-la tourner" fallback={<CoverFan className="h3-fan-d h3-fan-s" from={3} limit={3} />} /></div>
           </div>
           <div className="h3-band h3-band-rev">
             <div className="h3-stage"><CoverFan className="h3-fan-d h3-fan-s" from={6} limit={3} /></div>
