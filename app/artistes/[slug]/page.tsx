@@ -21,7 +21,7 @@ import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
 import { buildFeed } from "@/lib/feed";
-import { artistClips } from "@/lib/youtubeFeed";
+import { artistClips, channelStats } from "@/lib/youtubeFeed";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -78,7 +78,8 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   // Fiche façon encyclopédie : faits (Wikidata), biographie rédigée ici, actu récente.
   const wiki = getWiki(a.slug);
   const news = await artistNews(a.name, 6);
-  const clips = await artistClips(a.slug, 6);
+  const [clips, yt] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug)]);
+  const big = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1).replace(".0", "").replace(".", ",")} Md` : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".0", "").replace(".", ",")} M` : `${Math.round(n / 1e3)} k`);
   const nameKey = a.name.toLowerCase();
   const briefs = getBriefs(40).filter((b) => `${b.title} ${b.text}`.toLowerCase().includes(nameKey)).slice(0, 3);
   const feed = buildFeed({ briefs, news, clips });
@@ -106,6 +107,8 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Labels", wiki.labels.slice(0, 4).join(", ")],
     ["Albums", chrono.length ? String(chrono.length) : null],
     ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
+    ["Vues YouTube", yt ? `${big(yt.views)} (chaîne officielle)` : null],
+    ["Abonnés YouTube", yt?.subs ? big(yt.subs) : null],
   ] as [string, string | null][]).filter((f): f is [string, string] => !!f[1]) : [];
   const links = wiki ? ([
     ["Instagram", wiki.instagram && `https://www.instagram.com/${wiki.instagram}`],
@@ -195,6 +198,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <p className="text-sm text-ink-muted mt-2 flex flex-wrap gap-x-4 gap-y-1">
             {artist?.nb_fan ? <span className="inline-flex items-center gap-1.5"><Users size={13} /> {formatFans(artist.nb_fan)} fans</span> : null}
             {fullAlbums.length ? <span className="inline-flex items-center gap-1.5"><Disc3 size={13} /> {fullAlbums.length} album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span> : null}
+            {yt ? <span className="inline-flex items-center gap-1.5"><Play size={13} /> {big(yt.views)} vues YouTube</span> : null}
             {tracks[0] ? <span className="inline-flex items-center gap-1.5"><Music2 size={13} /> N°1 : {tracks[0].title}</span> : null}
           </p>
         </div>
