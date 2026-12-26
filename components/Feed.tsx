@@ -7,6 +7,8 @@ import type { FeedItem } from "@/lib/feed";
 /*
  * Le fil : un seul flux pour tout (brèves, presse, clips). Une ligne = une vignette, le type,
  * le titre, puis l'artiste concerné (lien vers sa fiche). Un clip se lit sur place au clic.
+ * Un article de presse ne fait plus sortir du site au premier clic : la ligne s'ouvre sur place et
+ * propose d'abord la suite chez nous (fiche, blind test) ; le lien vers la source reste là, cité, en second.
  */
 function ago(iso: string | null) {
   if (!iso) return "";
@@ -22,6 +24,7 @@ const KIND = { clip: "Clip", breve: "Brève", presse: "Presse" } as const;
 
 export default function Feed({ items, showArtist = true, cols = false, empty }: { items: FeedItem[]; showArtist?: boolean; cols?: boolean; empty?: string }) {
   const [playing, setPlaying] = useState<string | null>(null);
+  const [more, setMore] = useState<string | null>(null);
   if (!items.length) return empty ? <p className="text-sm text-ink-muted">{empty}</p> : null;
   return (
     <ul className="fil" data-cols={cols || undefined}>
@@ -39,9 +42,9 @@ export default function Feed({ items, showArtist = true, cols = false, empty }: 
                   <span className="fil-play" aria-hidden="true"><Play size={16} fill="currentColor" /></span>
                 </button>
               ) : (
-                <a className="fil-fig" href={it.href} target="_blank" rel="noopener noreferrer nofollow" tabIndex={-1} aria-hidden="true">
+                <button type="button" className="fil-fig" onClick={() => setMore(more === it.key ? null : it.key)} tabIndex={-1} aria-hidden="true">
                   <img src={thumb} alt="" loading={i < 4 ? "eager" : "lazy"} decoding="async" />
-                </a>
+                </button>
               )
             ) : null}
             <div className="fil-body">
@@ -49,10 +52,16 @@ export default function Feed({ items, showArtist = true, cols = false, empty }: 
               {it.kind === "clip" ? (
                 <button type="button" className="fil-title" onClick={() => setPlaying(open ? null : it.key)}>{it.title}</button>
               ) : (
-                <a className="fil-title" href={it.href} target="_blank" rel="noopener noreferrer nofollow">{it.title} <ExternalLink size={12} aria-hidden /></a>
+                <button type="button" className="fil-title" aria-expanded={more === it.key} onClick={() => setMore(more === it.key ? null : it.key)}>{it.title}</button>
               )}
               {it.text && <p className="fil-text">{it.text}</p>}
-              {showArtist && it.artist && <a className="fil-artist" href={`/artistes/${it.artist.slug}`}>Tout sur {it.artist.name} <ArrowRight size={12} aria-hidden /></a>}
+              {it.kind !== "clip" && more === it.key ? (
+                <div className="fil-more">
+                  {it.artist && <a href={`/artistes/${it.artist.slug}`} data-main="">Tout sur {it.artist.name} <ArrowRight size={13} aria-hidden /></a>}
+                  {it.artist && <a href={`/jouer?mode=solo&theme=artist-${it.artist.slug}&autostart=1`}><Play size={12} fill="currentColor" aria-hidden /> Blind test {it.artist.name}</a>}
+                  {it.href && <a href={it.href} target="_blank" rel="noopener noreferrer nofollow" data-src="">Lire l&apos;article{it.source ? ` sur ${it.source}` : ""} <ExternalLink size={12} aria-hidden /></a>}
+                </div>
+              ) : showArtist && it.artist ? <a className="fil-artist" href={`/artistes/${it.artist.slug}`}>Tout sur {it.artist.name} <ArrowRight size={12} aria-hidden /></a> : null}
             </div>
           </li>
         );

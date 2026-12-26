@@ -4680,23 +4680,22 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .chart-move[data-m="new"] { color: #fff; background: var(--red, #f0001c); padding: 2px 4px; border-radius: 4px; font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
 .chart-on { color: rgba(247,239,230,.38); }
 
-/* Fiche artiste, les chiffres : une grille de colonnes égales (nombre en Bricolage, plateforme, précision),
-   puis les certifications dans leur propre bandeau avec une barre diamant / platine / or. */
-.ap-stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 0; max-width: 660px; }
-.ap-stats li { min-width: 0; padding: 0 14px; border-left: 1px solid rgba(247,239,230,.16); }
-.ap-stats li:nth-child(3n+1) { padding-left: 0; border-left: 0; }
-.ap-stats b, .ap-certifs b { display: block; font-family: var(--font-display), system-ui; font-weight: 800; font-size: clamp(26px, 7.4vw, 38px); line-height: 1; letter-spacing: -0.035em; color: #f7efe6; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ap-stats b small, .ap-certifs b small { font-size: .5em; font-weight: 700; margin-left: 3px; letter-spacing: 0; color: rgba(247,239,230,.72); }
-.ap-stats strong { display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #f7efe6; }
-.ap-stats li > span { display: block; font-size: 12px; color: rgba(247,239,230,.6); }
-@media (min-width: 900px) {
-  .ap-stats { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .ap-stats li:nth-child(3n+1) { padding-left: 14px; border-left: 1px solid rgba(247,239,230,.16); }
-  .ap-stats li:first-child { padding-left: 0; border-left: 0; }
-}
-.ap-certifs { margin-top: 20px; max-width: 660px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 22px; padding: 14px 18px; border-radius: 20px; background: rgba(247,239,230,.07); border: 1px solid rgba(247,239,230,.14); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.ap-certifs p { margin: 0; display: flex; align-items: baseline; gap: 10px; }
-.ap-certifs p span { font-size: 12px; line-height: 1.25; color: rgba(247,239,230,.7); max-width: 9.5em; }
+/* Fiche artiste, les chiffres : une tuile par source (Deezer, Instagram, YouTube, palmarès). Chaque tuile dit
+   d'où vient le chiffre (icône + nom), puis le nombre en Bricolage et ce qu'il compte, écrit en toutes lettres. */
+.ap-tiles { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 660px; }
+.ap-tile { flex: 1 1 140px; min-width: 0; padding: 14px 16px 15px; border-radius: 18px; background: rgba(10,7,7,.42); border: 1px solid rgba(247,239,230,.14); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.ap-tile[data-wide] { flex: 2 1 290px; }
+.ap-tile[data-full] { flex: 1 1 100%; }
+.ap-tile h3 { margin: 0 0 12px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(247,239,230,.78); }
+.ap-tile h3 svg, .ap-ico { width: 15px; height: 15px; flex: none; color: var(--red-glow, #ff3b4e); }
+.ap-tile p { margin: 0; min-width: 0; }
+.ap-tile b { display: block; font-family: var(--font-display), system-ui; font-weight: 800; font-size: clamp(28px, 7.6vw, 38px); line-height: 1; letter-spacing: -0.035em; color: #f7efe6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ap-tile b small { font-size: .5em; font-weight: 700; margin-left: 3px; letter-spacing: 0; color: rgba(247,239,230,.72); }
+.ap-tile p > span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.3; color: rgba(247,239,230,.72); }
+.ap-tile-row { display: flex; flex-wrap: wrap; gap: 14px 0; }
+.ap-tile-row > p { flex: 0 0 auto; padding-right: 22px; margin-right: 22px; border-right: 1px solid rgba(247,239,230,.14); }
+.ap-tile-row > p:last-of-type { border-right: 0; margin-right: 0; }
+.ap-tile-row > .ap-certifs { flex: 1 1 220px; min-width: 0; align-self: center; padding-left: 22px; border-left: 1px solid rgba(247,239,230,.14); }
 .ap-certifs-bar { display: flex; gap: 3px; height: 8px; }
 .ap-certifs-bar i { flex: 1 1 0; min-width: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--d1), var(--d2)); }
 .ap-certifs-bar i[data-c="or"], .ap-discs i[data-c="or"] { --d1: #f2c14e; --d2: #a8741a; }
@@ -4706,7 +4705,10 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ap-discs i { font-style: normal; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #f7efe6; white-space: nowrap; }
 .ap-discs i em { font-style: normal; font-weight: 500; color: rgba(247,239,230,.62); margin-left: -3px; }
 .ap-discs i::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, var(--d1), var(--d2)); }
-@media (max-width: 520px) { .ap-certifs { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .ap-tile-row > .ap-certifs { flex-basis: 100%; padding-left: 0; border-left: 0; }
+  .ap-tile-row > p:last-of-type { padding-right: 0; }
+}
 .ap-now { margin-top: 18px; align-self: flex-start; max-width: 100%; display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border-radius: 999px; background: rgba(247,239,230,.1); border: 1px solid rgba(247,239,230,.16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #f7efe6; transition: background .2s; }
 .ap-now:hover { background: rgba(247,239,230,.18); }
 .ap-now img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
@@ -4726,3 +4728,21 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ap .artist-hero-body .ap-back { position: static; align-self: flex-start; margin: 0 0 auto; }
 .ap .artist-hero-body .artist-hero-name { margin-top: 28px; }
 @media (max-width: 899px) { .ap .artist-hero-body { padding-top: 20px; } }
+
+/* Le fil : un article ouvert sur place. D'abord la suite sur DailyRap, puis la source, citée et discrète. */
+.fil-more { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.fil-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #f7efe6; background: rgba(247,239,230,.1); border: 1px solid rgba(247,239,230,.14); transition: background .2s; }
+.fil-more a:hover { background: rgba(247,239,230,.18); }
+.fil-more a[data-main] { background: var(--red, #f0001c); border-color: transparent; color: #fff; }
+.fil-more a[data-src] { background: none; border-color: transparent; padding: 0 4px; font-weight: 500; color: rgba(247,239,230,.62); }
+.fil-more a[data-src]:hover { color: #f7efe6; background: none; }
+@media (max-width: 560px) {
+  /* Tuiles plus compactes sur téléphone, pour que le bouton Jouer reste visible sans défiler. */
+  .ap-tiles { gap: 8px; margin-top: 16px; }
+  .ap-tile { padding: 11px 13px 12px; border-radius: 16px; flex-basis: 130px; }
+  .ap-tile h3 { margin-bottom: 8px; font-size: 11px; }
+  .ap-tile b { font-size: 27px; }
+  .ap-tile p > span { margin-top: 4px; font-size: 12px; }
+  .ap-tile-row > p { flex: 0 1 auto; min-width: 0; padding-right: 16px; margin-right: 16px; }
+  .ap-now { margin-top: 12px; }
+}
