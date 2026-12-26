@@ -210,22 +210,29 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <h1 className="artist-hero-name">{a.name}</h1>
           {/* Les chiffres en grand, lisibles d'un coup d'œil ; le titre du moment en pastille avec sa pochette. */}
           <ul className="ap-stats" aria-label={`${a.name} en chiffres`}>
-            {artist?.nb_fan ? <li><Num v={formatFans(artist.nb_fan)} /><span>fans Deezer</span></li> : null}
-            {fullAlbums.length ? <li><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></li> : null}
-            {yt ? <li><Num v={big(yt.views)} /><span>vues YouTube</span></li> : null}
-            {yt?.subs ? <li><Num v={big(yt.subs)} /><span>abonnés YouTube</span></li> : null}
-            {insta ? <li><Num v={big(insta)} /><span>abonnés Instagram</span></li> : null}
-            {certifs ? (
-              <li>
-                <Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</span>
-                <span className="ap-discs">
-                  {certifs.diamant ? <i data-c="diamant" title="Diamant">{certifs.diamant}<em> diamant</em></i> : null}
-                  {certifs.platine ? <i data-c="platine" title="Platine">{certifs.platine}<em> platine</em></i> : null}
-                  {certifs.or ? <i data-c="or" title="Or">{certifs.or}<em> or</em></i> : null}
-                </span>
-              </li>
-            ) : null}
+            {artist?.nb_fan ? <li><Num v={formatFans(artist.nb_fan)} /><strong>Deezer</strong><span>fans</span></li> : null}
+            {yt?.subs ? <li><Num v={big(yt.subs)} /><strong>YouTube</strong><span>abonnés</span></li> : null}
+            {insta ? <li><Num v={big(insta)} /><strong>Instagram</strong><span>abonnés</span></li> : null}
+            {yt ? <li><Num v={big(yt.views)} /><strong>YouTube</strong><span>vues</span></li> : null}
+            {fullAlbums.length ? <li><Num v={String(fullAlbums.length)} /><strong>Album{fullAlbums.length > 1 ? "s" : ""}</strong><span>{firstYear ? `depuis ${firstYear}` : "au catalogue"}</span></li> : null}
           </ul>
+          {certifs ? (
+            <div className="ap-certifs">
+              <p><Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</span></p>
+              <div>
+                <span className="ap-certifs-bar" aria-hidden="true">
+                  {certifs.diamant ? <i data-c="diamant" style={{ flexGrow: certifs.diamant }} /> : null}
+                  {certifs.platine ? <i data-c="platine" style={{ flexGrow: certifs.platine }} /> : null}
+                  {certifs.or ? <i data-c="or" style={{ flexGrow: certifs.or }} /> : null}
+                </span>
+                <span className="ap-discs">
+                  {certifs.diamant ? <i data-c="diamant">{certifs.diamant}<em> diamant</em></i> : null}
+                  {certifs.platine ? <i data-c="platine">{certifs.platine}<em> platine</em></i> : null}
+                  {certifs.or ? <i data-c="or">{certifs.or}<em> or</em></i> : null}
+                </span>
+              </div>
+            </div>
+          ) : null}
           {tracks[0] ? (
             <a href="#musique" className="ap-now">
               {tracks[0].cover && <img src={tracks[0].cover} alt="" width={44} height={44} />}
