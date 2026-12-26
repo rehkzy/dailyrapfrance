@@ -115,8 +115,18 @@ export const MODE_LANDINGS: Landing[] = [
   },
 ];
 
+/*
+ * Adresse de la page « blind test » d'un thème. Pour un artiste c'est son nom complet, celui que
+ * les gens tapent : /blindtest/aya-nakamura et pas /blindtest/aya. Les anciennes adresses courtes
+ * redirigent vers les nouvelles (voir next.config.mjs — garder les deux listes identiques).
+ */
+export const ARTIST_URL: Record<string, string> = {
+  aya: "aya-nakamura", freeze: "freeze-corleone", rvfleuze: "la-rvfleuze", didine: "didine-canon-16", algerino: "l-algerino",
+};
 export function themeSlug(t: ThemeOption): string {
-  return t.id.startsWith("artist-") ? t.id.slice("artist-".length) : t.id;
+  if (!t.id.startsWith("artist-")) return t.id;
+  const short = t.id.slice("artist-".length);
+  return ARTIST_URL[short] ?? short;
 }
 
 export function themeLanding(t: ThemeOption): Landing {
@@ -128,15 +138,20 @@ export function themeLanding(t: ThemeOption): Landing {
     kind: "theme",
     theme: t,
     title,
-    metaTitle: `${title} — Gratuit, en Ligne, Compte en 10 Secondes | DailyRapFrance`,
-    description: `${title} : ${t.text}. Joue gratuitement en solo, entre amis sur un téléphone, à distance avec un code ou en soirée sur la TV. Extraits Deezer, nouveaux à chaque partie.`,
+    metaTitle: isArtist ? `Blind Test ${subject} : reconnais ses sons en 30 secondes (gratuit) | DailyRapFrance` : `${title} — Gratuit, en Ligne, Compte en 10 Secondes | DailyRapFrance`,
+    description: isArtist ? `Blind test ${subject} gratuit et sans application : 10 extraits de 30 secondes tirés de toute sa discographie. Joue seul, entre amis sur un téléphone, à distance ou en soirée sur la TV.` : `${title} : ${t.text}. Joue gratuitement en solo, entre amis sur un téléphone, à distance avec un code ou en soirée sur la TV. Extraits Deezer, nouveaux à chaque partie.`,
     intro: isArtist
       ? `Que des sons de ${subject}. Reconnais le titre le plus vite possible — et le featuring s'il y en a un — sur des extraits tirés de toute la discographie, renouvelés à chaque partie.`
       : `${t.text}. Reconnais l'artiste, le titre et le featuring sur des extraits de 30 secondes, en solo pour le classement ou à plusieurs pour la soirée.`,
     playHref: `/jouer?mode=solo&theme=${t.id}`,
     playLabel: `Jouer : ${subject}`,
     faq: [
-      { q: `Comment jouer au ${title.toLowerCase()} ?`, a: `Ouvre dailyrapfrance.best, choisis le thème « ${t.label} », lance la partie. Un extrait démarre, tu réponds en touchant la bonne proposition (mode facile) ou en écrivant la réponse (mode difficile). Titre et artiste rapportent un point chacun, un featuring deux points, la rapidité un bonus.` },
+      { q: `Comment jouer au ${isArtist ? `blind test ${subject}` : title.toLowerCase()} ?`, a: `Ouvre dailyrapfrance.best, choisis le thème « ${t.label} », lance la partie. Un extrait démarre, tu réponds en touchant la bonne proposition (mode facile) ou en écrivant la réponse (mode difficile). Titre et artiste rapportent un point chacun, un featuring deux points, la rapidité un bonus.` },
+      ...(isArtist ? [
+        { q: `Le blind test ${subject} est-il gratuit ?`, a: `Oui. Le blind test ${subject} est gratuit, sans application à installer et sans inscription obligatoire : il se joue directement dans le navigateur, sur téléphone, ordinateur ou TV. Un compte gratuit sert seulement à garder tes scores et à apparaître au classement.` },
+        { q: `Quels sons tombent dans le blind test ${subject} ?`, a: `Des extraits de 30 secondes tirés de toute la discographie de ${subject} : les titres les plus écoutés, les sons d'album et les featurings. La liste est renouvelée à chaque partie, deux blind tests de suite ne donnent pas les mêmes morceaux.` },
+        { q: `Peut-on faire le blind test ${subject} à plusieurs ?`, a: `Oui : sur un seul téléphone qu'on se passe, à distance avec un code de salon à partager, ou en soirée avec l'écran sur la TV et les téléphones comme manettes. Jusqu'à 8 joueurs.` },
+      ] : []),
       ...COMMON_FAQ,
     ],
   };

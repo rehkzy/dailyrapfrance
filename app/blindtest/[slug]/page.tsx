@@ -7,7 +7,11 @@ import { ALL_LANDINGS, MODE_LANDINGS, THEME_LANDINGS, findLanding, SITE } from "
 import { THEME_CATEGORIES } from "@/lib/themes";
 import BrandMark from "@/components/BrandMark";
 import { AppStoreCallout } from "@/components/AppComingSoon";
-import { resolveArtist, artistTopTracks } from "@/lib/deezerArtist";
+import { resolveArtist, artistTopTracks, artistAlbums, artistRelated } from "@/lib/deezerArtist";
+import { getWiki, bioSentences } from "@/lib/artistWiki";
+import { brandPhoto } from "@/lib/brandPhotos";
+import { ARTISTS } from "@/lib/artists";
+import { themeSlug } from "@/lib/seo";
 import { artworkAt } from "@/lib/artworkSize";
 import { getDailyTheme } from "@/lib/themes";
 import { weeklyNumber } from "@/lib/dailyStreak";
@@ -31,12 +35,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = findLanding(slug);
   if (!l) return {};
   const url = `${SITE}/blindtest/${l.slug}`;
+  // Artiste : on cite ses titres phares dans la description (ce que les gens espèrent retrouver).
+  let description = l.description;
+  if (l.kind === "theme" && l.theme?.category === "Artistes") {
+    const name = l.theme.label.replace(/^Blind Test /i, "");
+    const a = await resolveArtist(name).catch(() => null);
+    const top = a ? await artistTopTracks(a.id, 3).catch(() => []) : [];
+    if (top.length >= 2) description = `Blind test ${name} gratuit : ${top.map((t) => t.title.replace(/\s*\(.*$/, "")).join(", ")}… 10 extraits de 30 secondes tirés de toute sa discographie. Seul, entre amis ou en soirée, sans application.`;
+  }
   return {
     title: l.metaTitle,
-    description: l.description,
+    description,
     alternates: { canonical: url },
-    openGraph: { title: l.metaTitle, description: l.description, url, type: "website", images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title: l.metaTitle, description: l.description, images: [`${url}/opengraph-image`] },
+    openGraph: { title: l.metaTitle, description, url, type: "website", images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title: l.metaTitle, description, images: [`${url}/opengraph-image`] },
   };
 }
 
@@ -58,6 +70,17 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   const artistName = isArtist ? l.theme!.label.replace(/^Blind Test /i, "") : null;
   const artist = artistName ? await resolveArtist(artistName) : null;
   const topTracks = artist ? await artistTopTracks(artist.id, 6) : [];
+  // Contenu propre à l'artiste : qui il est, ses albums, les blind tests des artistes proches.
+  const idSlug = isArtist ? l.theme!.id.slice("artist-".length) : null;
+  const wiki = idSlug ? getWiki(idSlug) : null;
+  const [albumsAll, relatedAll] = artist ? await Promise.all([artistAlbums(artist.id, 60).catch(() => []), artistRelated(artist.id, 14).catch(() => [])]) : [[], []];
+  const seenAlb = new Set<string>();
+  const albums = albumsAll.filter((al) => al.type === "album" && al.releaseDate).sort((x, y) => y.releaseDate.localeCompare(x.releaseDate))
+    .filter((al) => { const k = al.title.replace(/\s*[([].*$/, "").trim().toLowerCase(); if (seenAlb.has(k)) return false; seenAlb.add(k); return true; });
+  const nk = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const relatedArtists = relatedAll.map((r) => ARTISTS.find((a) => nk(a.name) === nk(r.name))).filter((a): a is (typeof ARTISTS)[number] => !!a && a.slug !== idSlug).slice(0, 8);
+  const bio = wiki && artistName ? bioSentences(artistName, wiki, {}).slice(0, 3) : [];
+  const portrait = (idSlug && brandPhoto(idSlug)) || artist?.picture_medium || null;
   const daily = getDailyTheme();
   const isWeekly = l.kind === "theme" && l.theme?.id === daily.id;
 
@@ -80,7 +103,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/InStock" },
         publisher: { "@type": "Organization", name: "DailyRapFrance", url: SITE },
         isPartOf: { "@id": `${SITE}/blindtest#game` },
-        ...(artistName ? { about: { "@type": "MusicGroup", name: artistName, ...(artist?.picture_big ? { image: artist.picture_big } : {}) } } : {}),
+        ...(artistName ? { about: { "@type": "MusicGroup", name: artistName, url: `${SITE}/artistes/${l.theme!.id.slice(7)}`, ...(artist?.picture_big ? { image: artist.picture_big } : {}) } } : {}),
       },
       {
         "@type": "FAQPage",
@@ -140,7 +163,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
             <BrandMark size={12} /> Gratuit · Sans application · Dans le navigateur
           </div>
           <div className="flex items-start gap-4">
-            {artist?.picture_medium && <img src={artist.picture_medium} alt={artistName ?? ""} width={96} height={96} className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border border-white/10" />}
+            {portrait && <img src={portrait} alt={artistName ? `${artistName}, portrait` : ""} width={96} height={96} className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border border-white/10" />}
             <div className="min-w-0">
               <h1 className="poster-title text-[2.4rem] leading-[0.95] sm:text-6xl mb-3">{l.title}</h1>
               {isWeekly && <p className="inline-flex items-center gap-1.5 text-xs font-bold text-gold mb-2">🔥 Défi de la semaine #{weeklyNumber()} — même thème pour tout le monde jusqu&apos;à dimanche.</p>}
@@ -226,7 +249,38 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ol>
-            <a href={`/artistes/${l.slug}`} className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-4">Voir le top 10 complet et la discographie de {artistName} <ArrowRight size={14} /></a>
+            <a href={`/artistes/${idSlug}`} className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-4">Voir le top 10 complet et la discographie de {artistName} <ArrowRight size={14} /></a>
+          </section>
+        )}
+
+        {isArtist && bio.length > 0 && (
+          <section className="mt-12" aria-labelledby="who-h">
+            <h2 id="who-h" className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-3">Qui est {artistName} ?</h2>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-2xl">{bio.join(" ")}</p>
+            <a href={`/artistes/${idSlug}`} className="inline-flex items-center gap-1.5 text-sm text-gold hover:text-glow mt-3">Biographie, actu et discographie de {artistName} <ArrowRight size={14} /></a>
+          </section>
+        )}
+
+        {isArtist && albums.length > 0 && (
+          <section className="mt-12" aria-labelledby="alb-h">
+            <h2 id="alb-h" className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-1">Les albums de {artistName} au programme du blind test</h2>
+            <p className="note mb-4">Les extraits sont tirés de toute la discographie, des premiers projets au dernier.</p>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-sm">
+              {albums.slice(0, 12).map((al) => (
+                <li key={al.id} className="flex items-baseline gap-2 min-w-0"><span className="text-ink-faint text-xs tabular-nums shrink-0">{al.releaseDate.slice(0, 4)}</span><span className="truncate">{al.title}</span></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {isArtist && relatedArtists.length > 0 && (
+          <section className="mt-12" aria-labelledby="rel-h">
+            <h2 id="rel-h" className="font-display text-xl sm:text-2xl font-bold tracking-tight mb-3">Tu aimes {artistName} ? Essaie ces blind tests</h2>
+            <div className="flex flex-wrap gap-2">
+              {relatedArtists.map((a) => (
+                <a key={a.slug} href={`/blindtest/${themeSlug(a.theme)}`} className="rounded-full glass px-3.5 py-2 text-sm hover:border-gold/40 transition-colors">Blind test {a.name}</a>
+              ))}
+            </div>
           </section>
         )}
 

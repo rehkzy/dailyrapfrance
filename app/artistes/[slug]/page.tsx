@@ -18,6 +18,7 @@ import { getBriefs } from "@/lib/briefs";
 import InstagramProfile from "@/components/InstagramProfile";
 import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
+import { themeSlug } from "@/lib/seo";
 
 /*
  * /artistes/[slug] — « Top sons de <artiste> » : le classement des titres les plus écoutés
@@ -246,7 +247,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
           <h2 className="font-display text-lg font-bold mb-2">Le blind test {a.name}</h2>
           <p className="text-sm text-ink-muted leading-relaxed">
             {tracks[0] ? <>Le son le plus écouté de {a.name} aujourd&apos;hui est « {tracks[0].title} »{tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}{latest ? `, dernier projet : ${latest.title}${latest.releaseDate ? ` (${latest.releaseDate.slice(0, 4)})` : ""}` : ""}. </> : null}
-            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${a.slug}`} className="text-gold font-semibold">Tout savoir sur ce blind test <ArrowRight size={12} className="inline" /></a>
+            {a.theme.text}. Un extrait démarre, tu retrouves le titre, et le featuring s&apos;il y en a un, le plus vite possible. Le classement de ce thème est séparé : ton meilleur score se compare à ceux des autres fans. <a href={`/blindtest/${themeSlug(a.theme)}`} className="text-gold font-semibold">Blind test {a.name} : tout savoir <ArrowRight size={12} className="inline" /></a>
           </p>
 
                       </section>

@@ -11,6 +11,14 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // Anciennes adresses courtes des blind tests d'artistes → adresse au nom complet (lib/seo.ts, ARTIST_URL).
+  async redirects() {
+    const moved = { aya: "aya-nakamura", freeze: "freeze-corleone", rvfleuze: "la-rvfleuze", didine: "didine-canon-16", algerino: "l-algerino" };
+    return Object.entries(moved).flatMap(([from, to]) => [
+      { source: `/blindtest/${from}`, destination: `/blindtest/${to}`, permanent: true },
+      { source: `/blindtest/${from}/opengraph-image`, destination: `/blindtest/${to}/opengraph-image`, permanent: true },
+    ]);
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
