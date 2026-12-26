@@ -211,6 +211,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             {artist?.nb_fan ? <li><Num v={formatFans(artist.nb_fan)} /><span>fans Deezer</span></li> : null}
             {fullAlbums.length ? <li><Num v={String(fullAlbums.length)} /><span>album{fullAlbums.length > 1 ? "s" : ""}{firstYear ? ` depuis ${firstYear}` : ""}</span></li> : null}
             {yt ? <li><Num v={big(yt.views)} /><span>vues YouTube</span></li> : null}
+            {yt?.subs ? <li><Num v={big(yt.subs)} /><span>abonnés YouTube</span></li> : null}
             {certifs ? (
               <li>
                 <Num v={String(certifs.total)} /><span>certification{certifs.total > 1 ? "s" : ""} SNEP{CERTIFS_SPAN ? ` ${CERTIFS_SPAN}` : ""}</span>
