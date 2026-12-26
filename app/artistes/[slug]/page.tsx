@@ -1,3 +1,5 @@
+import AlbumRail from "@/components/AlbumRail";
+import { companyOf } from "@/lib/companies";
 import HelpTip from "@/components/HelpTip";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -93,6 +95,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const news = await artistNews(a.name, 6);
   const certifs = certifsOf(a.slug);
   const labels = labelsOf(a.slug);
+  const company = labels && labels.now.kind !== "major" ? companyOf(labels.now.label) : null;
   const [clips, yt, insta] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug), instagramFollowers(wiki?.instagram)]);
   const big = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1).replace(".0", "").replace(".", ",")} Md` : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".0", "").replace(".", ",")} M` : `${Math.round(n / 1e3)} k`);
   const nameKey = a.name.toLowerCase();
@@ -101,6 +104,9 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   // Chronologie : les rééditions (« Deluxe », « Réédition »…) ne comptent pas comme un album de plus.
   const baseTitle = (t: string) => t.replace(/\s*[([].*$/, "").replace(/\s+-\s+(deluxe|r[ée][ée]dition|edition|version).*$/i, "").trim().toLowerCase();
   const seenAlbums = new Set<string>();
+  // Une même sortie existe souvent en plusieurs éditions : une seule pochette par titre dans la rangée.
+  const editionKey = (t: string) => t.replace(/\s*[(\[][^)\]]*[)\]]\s*$/, "").trim().toLowerCase();
+  const railAlbums = fullAlbums.filter((al, i, arr) => arr.findIndex((x) => editionKey(x.title) === editionKey(al.title)) === i);
   const chrono = [...fullAlbums].filter((al) => al.releaseDate).sort((x, y) => x.releaseDate.localeCompare(y.releaseDate))
     .filter((al) => { const k = baseTitle(al.title); if (seenAlbums.has(k)) return false; seenAlbums.add(k); return true; });
   const bio = wiki ? bioSentences(a.name, labels ? { ...wiki, labels: [...new Set(labels.history.map((h) => h.label))].slice(0, 3) } : wiki, {
@@ -230,7 +236,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
             ) : null}
             {certifs ? (
               <li className="ap-tile" data-full="">
-                <h3><Award size={16} aria-hidden /> Certifications SNEP <span>{certifs.span}</span></h3>
+                <h3><Award size={16} aria-hidden /> Certifications SNEP <span>{certifs.span}</span> <a className="ap-tile-help" href="/guides/certifications-or-platine-diamant">Comment ça se compte</a></h3>
                 <div className="ap-tile-row">
                   <p><Num v={String(certifs.total)} /><span>{certifs.scope === "carriere" ? `titre${certifs.total > 1 ? "s" : ""} certifié${certifs.total > 1 ? "s" : ""}` : `certification${certifs.total > 1 ? "s" : ""}`}</span></p>
                   <div className="ap-cert-split">
@@ -351,15 +357,15 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                       {fullAlbums.length > 0 && (
                         <>
                           <h2 id="disco-title" className="fiche-h">Albums de {a.name}</h2>
-            <ul className="artist-albums">
-              {fullAlbums.slice(0, 14).map((al) => (
+            <AlbumRail label={`Albums de ${a.name}`}>
+              {railAlbums.slice(0, 14).map((al) => (
                 <li key={al.id}>
                   {al.cover && <img src={al.cover} alt={`${al.title} — ${a.name}`} width={250} height={250} loading="lazy" />}
                   <p className="text-xs font-semibold mt-2 truncate">{al.title}</p>
                   {al.releaseDate && <p className="text-[11px] text-ink-faint">{al.releaseDate.slice(0, 4)}</p>}
                 </li>
               ))}
-            </ul>
+            </AlbumRail>
             {chrono.length > 1 && (
               <details className="wiki-chrono">
                 <summary>Chronologie des albums ({chrono.length})</summary>
@@ -450,6 +456,15 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                       <span>{labels.now.from === labels.now.to ? labels.now.to : `depuis ${labels.now.from}`}</span>
                     </p>
                   </div>
+                  {company && (
+                    <dl className="side-company">
+                      <dt>Société</dt>
+                      <dd>
+                        {[company.form, company.year ? `créée en ${company.year}` : null, company.city].filter(Boolean).join(" · ")}
+                        <a href={`https://annuaire-entreprises.data.gouv.fr/entreprise/${company.siren}`} target="_blank" rel="noopener noreferrer nofollow">Annuaire des entreprises</a>
+                      </dd>
+                    </dl>
+                  )}
                   {labels.history.length > 1 && (
                     <>
                       <h3>Avant</h3>
@@ -463,12 +478,14 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                       </ol>
                     </>
                   )}
+                  <a className="side-more" href="/guides/major-label-independant-distribution">Major, indépendant, distribution : comprendre <ArrowRight size={13} aria-hidden /></a>
                 </section>
               )}
               <p className="wiki-src">
               Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
               {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
               {labels && <> Labels : d&apos;après les crédits des sorties (SNEP, Deezer), pas d&apos;après les contrats, qui ne sont pas publics.</>}
+              {company && <> Société : société du même nom que le label dans l&apos;annuaire public des entreprises.</>}
               {certifs && (certifs.scope === "carriere"
                 ? <> Certifications : constats du SNEP {certifs.span}, featurings compris ; chaque titre est compté une fois, à son plus haut niveau.</>
                 : <> Certifications : constats du SNEP {CERTIFS_PERIOD}, featurings compris ; ce n&apos;est pas le total de sa carrière.</>)}

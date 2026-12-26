@@ -25,7 +25,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const a = findArticle(slug);
   if (!a) notFound();
-  const others = ARTICLES.filter((x) => x.slug !== a.slug);
+  // « À lire aussi » reste dans la même famille : industrie avec industrie, jeu et culture ensemble.
+  const isIndustrie = a.kicker === "Industrie";
+  const others = ARTICLES.filter((x) => x.slug !== a.slug && (x.kicker === "Industrie") === isIndustrie);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -55,6 +57,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <span className="inline-flex items-center gap-1"><Clock size={12} /> {a.minutes} min</span>
       </p>
       <p className="text-lg text-ink leading-relaxed mt-6">{a.intro}</p>
+      {a.note && <p className="guide-note mt-5">{a.note}</p>}
 
       <div className="mt-8 space-y-9 text-[15px] leading-[1.75] text-ink-muted">
         {a.blocks.map((b, i) => (
@@ -71,9 +74,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ))}
       </div>
 
+      {a.sources && a.sources.length > 0 && (
+        <section className="guide-sources mt-12" aria-labelledby="src-title">
+          <h2 id="src-title">Sources</h2>
+          <ul>
+            {a.sources.map((src) => (
+              <li key={src.url}><a href={src.url} target="_blank" rel="noopener noreferrer nofollow">{src.label}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <div className="card p-5 mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="text-sm text-ink-muted">Le plus simple pour retenir tout ça : jouer. C&apos;est gratuit et ça se lance en quelques secondes.</p>
-        <a href={a.cta.href} className="sticker h-12 px-6 text-sm shrink-0"><Play size={16} fill="currentColor" /> {a.cta.label}</a>
+        <p className="text-sm text-ink-muted">{isIndustrie ? "Label actuel, labels précédents, certifications : chaque fiche artiste applique ce que tu viens de lire." : "Le plus simple pour retenir tout ça : jouer. C'est gratuit et ça se lance en quelques secondes."}</p>
+        <a href={a.cta.href} className="sticker h-12 px-6 text-sm shrink-0">{isIndustrie ? <ArrowRight size={16} /> : <Play size={16} fill="currentColor" />} {a.cta.label}</a>
       </div>
 
       <h2 className="font-display text-xl font-bold tracking-tight mt-14 mb-3">À lire aussi</h2>

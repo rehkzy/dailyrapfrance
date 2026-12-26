@@ -1,9 +1,9 @@
 import { ArrowRight, Clock } from "lucide-react";
-import { ARTICLES, formatArticleDate } from "@/lib/articles";
+import { ARTICLES, INDUSTRIE_GUIDES, formatArticleDate } from "@/lib/articles";
 import { GUIDE_LANDINGS } from "@/lib/seo";
 
 export const metadata = {
-  title: "Guides : règles du blind test, culture et histoire du rap français — DailyRapFrance",
+  title: "Guides : règles du blind test, culture rap français et industrie musicale — DailyRapFrance",
   description: "Les guides de la rédaction DailyRapFrance : règles et barème du blind test, lexique du rap français, courants musicaux, repères par décennie, conseils pour organiser une soirée et progresser.",
   alternates: { canonical: "https://dailyrapfrance.best/guides" },
 };
@@ -18,7 +18,7 @@ export default function GuidesPage() {
       </p>
 
       <ul className="mt-10 space-y-3">
-        {ARTICLES.map((a) => (
+        {ARTICLES.filter((a) => a.kicker !== "Industrie").map((a) => (
           <li key={a.slug}>
             <a href={`/guides/${a.slug}`} className="card block p-5 hover:border-gold/40 transition-colors">
               <span className="text-[11px] uppercase tracking-wider text-gold font-semibold">{a.kicker}</span>
@@ -32,6 +32,23 @@ export default function GuidesPage() {
           </li>
         ))}
       </ul>
+
+      <h2 id="industrie" className="font-display text-2xl font-bold tracking-tight mt-14 mb-1 scroll-mt-24">L&apos;industrie du rap, expliquée</h2>
+      <p className="text-sm text-ink-muted mb-4">Contrats, avances, streaming, édition, masters, concerts : comment l&apos;argent circule, sans jargon. Sources citées en bas de chaque guide.</p>
+      <ol className="space-y-2">
+        {INDUSTRIE_GUIDES.map((g, i) => (
+          <li key={g.slug}>
+            <a href={`/guides/${g.slug}`} className="card p-4 flex items-center gap-4 hover:border-gold/40 transition-colors">
+              <span className="font-display text-xl font-extrabold text-ink-faint w-7 shrink-0 tabular-nums">{i + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-snug">{g.title}</span>
+                <span className="block text-xs text-ink-faint mt-1">{g.minutes} min de lecture</span>
+              </span>
+              <ArrowRight size={14} className="text-ink-faint shrink-0" />
+            </a>
+          </li>
+        ))}
+      </ol>
 
       <h2 className="font-display text-2xl font-bold tracking-tight mt-14 mb-1">Guides pratiques et comparatifs</h2>
       <p className="text-sm text-ink-muted mb-4">Des réponses courtes à des questions précises : jouer à distance, animer un anniversaire, choisir un blind test.</p>

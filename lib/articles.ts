@@ -17,9 +17,15 @@ export type Article = {
   blocks: ArticleBlock[];
   /** Bouton en fin d'article. */
   cta: { href: string; label: string };
+  /** Avertissement affiché sous l'introduction (guides « Industrie »). */
+  note?: string;
+  /** Sources citées en bas de l'article. */
+  sources?: { label: string; url: string }[];
 };
 
-export const ARTICLES: Article[] = [
+import { INDUSTRIE } from "@/lib/articlesIndustrie";
+
+const REDACTION: Article[] = [
   {
     slug: "regles-du-blind-test",
     title: "Les règles du blind test DailyRapFrance : points, modes et barème",
@@ -403,6 +409,11 @@ export function findArticle(slug: string): Article | undefined {
 export function articleWords(a: Article): number {
   return [a.intro, ...a.blocks.flatMap((b) => [b.h2 ?? "", ...(b.p ?? []), ...(b.ul ?? [])])].join(" ").split(/\s+/).length;
 }
+
+export const ARTICLES: Article[] = [...REDACTION, ...INDUSTRIE];
+
+/** Guides « Industrie », dans l'ordre de lecture. */
+export const INDUSTRIE_GUIDES = INDUSTRIE;
 
 export function formatArticleDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

@@ -3881,7 +3881,7 @@ body { overflow-x: clip; }
 .gimmick-chip { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; }
 .gimmick-chip[data-on="true"] { border-color: rgba(240, 0, 28, 0.6); background: rgba(240, 0, 28, 0.12); }
 .gimmick-chip-ic { width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; }
-.artist-albums { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.artist-albums { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; scrollbar-width: none; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
 .artist-albums::-webkit-scrollbar { display: none; }
 .artist-albums li { flex: 0 0 132px; scroll-snap-align: start; }
 .artist-albums img { width: 132px; height: 132px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.8); }
@@ -4806,3 +4806,31 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .side-timeline time { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: rgba(247,239,230,.5); font-variant-numeric: tabular-nums; }
 .side-timeline b { color: #f7efe6; font-weight: 600; }
 @media (max-width: 959px) { .side-facts > div { grid-template-columns: 112px minmax(0, 1fr); } }
+
+/* Rangée d'albums : flèches (souris/clavier), masquées au doigt où le glissement suffit */
+.album-rail { position: relative; }
+.album-rail-btn { position: absolute; top: 75px; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 999px; display: none; align-items: center; justify-content: center; background: rgba(10, 7, 7, 0.82); color: #F7EFE6; border: 1px solid rgba(247, 239, 230, 0.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity .15s, background .15s, transform .1s; z-index: 2; }
+.album-rail-btn[data-side="prev"] { left: 8px; }
+.album-rail-btn[data-side="next"] { right: 8px; }
+.album-rail-btn:hover { background: #F7EFE6; color: #0A0707; }
+.album-rail-btn:active { transform: translateY(-50%) scale(0.92); }
+.album-rail-btn:disabled { opacity: 0; pointer-events: none; }
+.album-rail-btn:focus-visible { outline: 2px solid #F7EFE6; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .album-rail-btn { display: flex; } }
+
+/* Fiche artiste : société du label, liens vers les guides */
+.side-company { display: grid; grid-template-columns: 78px 1fr; gap: 4px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(247, 239, 230, 0.08); font-size: 13px; }
+.side-company dt { color: rgba(247, 239, 230, 0.5); }
+.side-company dd { color: rgba(247, 239, 230, 0.9); }
+.side-company dd a { display: block; margin-top: 2px; font-size: 11px; color: rgba(247, 239, 230, 0.5); text-decoration: underline; text-underline-offset: 2px; }
+.side-company dd a:hover { color: #F7EFE6; }
+.side-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 12.5px; font-weight: 600; color: rgba(247, 239, 230, 0.72); }
+.side-more:hover { color: #F7EFE6; }
+.ap-tile-help { margin-left: auto; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(247, 239, 230, 0.6); text-decoration: underline; text-underline-offset: 2px; }
+.ap-tile-help:hover { color: #F7EFE6; }
+/* Guides : avertissement et sources */
+.guide-note { font-size: 13px; line-height: 1.6; color: rgba(247, 239, 230, 0.7); padding: 12px 14px; border-left: 2px solid rgba(247, 239, 230, 0.28); background: rgba(247, 239, 230, 0.04); border-radius: 0 10px 10px 0; }
+.guide-sources h2 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(247, 239, 230, 0.55); margin-bottom: 8px; }
+.guide-sources ul { display: grid; gap: 6px; font-size: 13px; }
+.guide-sources a { color: rgba(247, 239, 230, 0.78); text-decoration: underline; text-underline-offset: 2px; }
+.guide-sources a:hover { color: #F7EFE6; }

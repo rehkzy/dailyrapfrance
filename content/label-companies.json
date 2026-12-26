@@ -1,0 +1,209 @@
+{
+ "generatedAt": "2026-12-26",
+ "source": "recherche-entreprises.api.gouv.fr",
+ "labels": {
+  "D'Or et de Platine": {
+   "name": "D'OR ET DE PLATINE",
+   "form": "SAS",
+   "year": 2015,
+   "city": "Aubagne",
+   "siren": "814398038"
+  },
+  "PLR Music": {
+   "name": "PLR MUSIC",
+   "form": "SAS",
+   "year": 2021,
+   "city": "Paris",
+   "siren": "893484683"
+  },
+  "Serrure Records": {
+   "name": "SERRURE RECORDS",
+   "form": "SAS",
+   "year": 2024,
+   "city": "Paris",
+   "siren": "933521387"
+  },
+  "M3LO World": {
+   "name": "M3LO WORLD",
+   "form": "SAS",
+   "year": 2023,
+   "city": "Paris",
+   "siren": "981828320"
+  },
+  "BSB Prod": {
+   "name": "BSB PROD",
+   "form": "SAS",
+   "year": 2020,
+   "city": "Paris",
+   "siren": "888511003"
+  },
+  "Seine Zoo": {
+   "name": "SEINE ZOO",
+   "form": "SAS",
+   "year": 2013,
+   "city": "Paris",
+   "siren": "791173537"
+  },
+  "Nakamura Industrie": {
+   "name": "NAKAMURA INDUSTRIE",
+   "form": "SAS",
+   "year": 2023,
+   "city": "Paris",
+   "siren": "980084537"
+  },
+  "Nojoke Record": {
+   "name": "NOJOKE RECORD",
+   "form": "SAS",
+   "year": 2025,
+   "city": "Paris",
+   "siren": "991273962"
+  },
+  "Label Blue Sky": {
+   "name": "LABEL BLUE SKY",
+   "form": "SAS",
+   "year": 2020,
+   "city": "Paris",
+   "siren": "881632186"
+  },
+  "Boss Lady Records": {
+   "name": "BOSS LADY RECORDS",
+   "form": "SAS",
+   "year": 2024,
+   "city": "Saint-Ouen-Sur-Seine",
+   "siren": "933616831"
+  },
+  "7TH Magnitude": {
+   "name": "7TH MAGNITUDE",
+   "form": "SAS",
+   "year": 2006,
+   "city": "Paris",
+   "siren": "491599056"
+  },
+  "Only Pro": {
+   "name": "ONLY PRO",
+   "form": "SAS",
+   "year": 2004,
+   "city": "Marseille",
+   "siren": "477764328"
+  },
+  "Sideline": {
+   "name": "SIDELINE",
+   "form": "SARL",
+   "year": 2019,
+   "city": "Paris",
+   "siren": "852672138"
+  },
+  "Pinéale": {
+   "name": "PINEALE",
+   "form": "SAS",
+   "year": 2018,
+   "city": "Paris",
+   "siren": "843790148"
+  },
+  "Echelon Records": {
+   "name": "ECHELON RECORDS",
+   "form": "SAS",
+   "year": 2019,
+   "city": "Paris",
+   "siren": "878393792"
+  },
+  "Amaterasu Prod": {
+   "name": "AMATERASU PROD",
+   "form": "SAS",
+   "year": 2017,
+   "city": "Paris",
+   "siren": "829649235"
+  },
+  "Rafaelo Music": {
+   "name": "RAFAELO MUSIC",
+   "form": "SAS",
+   "year": 2021,
+   "city": "Neuilly-Plaisance",
+   "siren": "904337540"
+  },
+  "Carré Music": {
+   "name": "CARRE MUSIC",
+   "form": "SAS",
+   "year": 2016,
+   "city": "Bailly-Romainvilliers",
+   "siren": "824512388"
+  },
+  "Spktaqlr": {
+   "name": "SPKTAQLR",
+   "form": "SAS",
+   "year": 2015,
+   "city": "Paris",
+   "siren": "809560899"
+  },
+  "Blue Magic Corp": {
+   "name": "BLUE MAGIC CORP",
+   "form": "SAS",
+   "year": 2020,
+   "city": "Paris",
+   "siren": "892192816"
+  },
+  "Morning Glory Music": {
+   "name": "MORNING GLORY MUSIC",
+   "form": "SAS",
+   "year": 2017,
+   "city": "Paris",
+   "siren": "830691846"
+  },
+  "LDS Production": {
+   "name": "LDS PRODUCTION",
+   "form": "SAS",
+   "year": 2017,
+   "city": "Sevran",
+   "siren": "834782559"
+  },
+  "94 Side Publishing": {
+   "name": "94 SIDE PUBLISHING",
+   "form": "SARL",
+   "year": 2007,
+   "city": "Paris",
+   "siren": "500573902"
+  },
+  "Caliente Records": {
+   "name": "CALIENTE RECORDS",
+   "form": "SARL",
+   "year": 2020,
+   "city": "Montreuil",
+   "siren": "882768674"
+  },
+  "Self Made Records": {
+   "name": "SELF MADE RECORDS",
+   "form": "SAS",
+   "year": 2025,
+   "city": "Paris",
+   "siren": "941220485"
+  },
+  "Capricarolesque Industry": {
+   "name": "CAPRICAROLESQUE INDUSTRY",
+   "form": "SAS",
+   "year": 2019,
+   "city": "Paris",
+   "siren": "877767871"
+  },
+  "Affames Records": {
+   "name": "AFFAMES RECORDS",
+   "form": "SAS",
+   "year": 2021,
+   "city": "Marseille",
+   "siren": "903632842"
+  },
+  "Argentic Music": {
+   "name": "ARGENTIC MUSIC",
+   "form": "SAS",
+   "year": 2019,
+   "city": "Montreuil",
+   "siren": "877985416"
+  },
+  "Tplg Records": {
+   "name": "TPLG RECORDS",
+   "form": "SAS",
+   "year": 2017,
+   "city": "Paris",
+   "siren": "829125186"
+  }
+ }
+}
