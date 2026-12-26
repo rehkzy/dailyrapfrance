@@ -1,0 +1,2233 @@
+{
+ "updated": "2026-12-26",
+ "artists": {
+  "jul": {
+   "now": {
+    "label": "D'Or et de Platine",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2016,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "D'Or et de Platine",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2026
+    },
+    {
+     "label": "Liga One Industry",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2013,
+     "to": 2017
+    },
+    {
+     "label": "D'Or et de Platine",
+     "via": "Musicast",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2016
+    },
+    {
+     "label": "Liga One Industry",
+     "via": "Musicast",
+     "kind": "distribution",
+     "from": 2014,
+     "to": 2015
+    }
+   ]
+  },
+  "ninho": {
+   "now": {
+    "label": "Rec. 118",
+    "via": "Warner Music",
+    "kind": "major",
+    "from": 2016,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2026
+    },
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2025
+    },
+    {
+     "label": "Warner Music France",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2020
+    },
+    {
+     "label": "Urban Street",
+     "via": "Because Music",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2020
+    },
+    {
+     "label": "Sony Music Entertainment",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "gims": {
+   "now": {
+    "label": "Black Belt",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Black Belt",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2025
+    },
+    {
+     "label": "Play Two",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2018,
+     "to": 2020
+    },
+    {
+     "label": "Jive Epic",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "werenoi": {
+   "now": {
+    "label": "PLR Music",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2022,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "PLR Music",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "label": "Allpoints",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "label": "PGP Records",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2022
+    },
+    {
+     "label": "AWA",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2021,
+     "to": 2021
+    }
+   ]
+  },
+  "plk": {
+   "now": {
+    "label": "Panenka Music",
+    "via": "Wagram",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Panenka Music",
+     "via": "Wagram",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2026
+    },
+    {
+     "label": "Enna Music",
+     "via": "Wagram",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2026
+    }
+   ]
+  },
+  "sdm": {
+   "now": {
+    "label": "92i",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2020,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "92i",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2024
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2022,
+     "to": 2024
+    }
+   ]
+  },
+  "rvfleuze": {
+   "now": {
+    "label": "Serrure Records",
+    "via": "Warner Music",
+    "kind": "label-major",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Serrure Records",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2025,
+     "to": 2026
+    }
+   ]
+  },
+  "damso": {
+   "now": {
+    "label": "Trente-Quatre Centimes",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2024,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Trente-Quatre Centimes",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "label": "Trente-Quatre Centimes",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "label": "Carthage Music",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2016,
+     "to": 2018
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "tiakola": {
+   "now": {
+    "label": "M3LO World",
+    "via": "Warner Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "M3LO World",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "BSB Prod",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2023,
+     "to": 2023
+    },
+    {
+     "label": "Wati-B",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2022,
+     "to": 2022
+    },
+    {
+     "label": "Booska-P",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2021,
+     "to": 2021
+    }
+   ]
+  },
+  "hamza": {
+   "now": {
+    "label": "Just Woke Up",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2015,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Just Woke Up",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2015,
+     "to": 2026
+    },
+    {
+     "label": "Just Woke Up",
+     "via": "ADA (Warner)",
+     "kind": "distribution",
+     "from": 2023,
+     "to": 2023
+    },
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2019
+    }
+   ]
+  },
+  "gazo": {
+   "now": {
+    "label": "BSB Prod",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2022,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "BSB Prod",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2022,
+     "to": 2024
+    }
+   ]
+  },
+  "booba": {
+   "now": {
+    "label": "Tallac Records",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2005,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Tallac Records",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2005,
+     "to": 2026
+    }
+   ]
+  },
+  "pnl": {
+   "now": {
+    "label": "QLF Records",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2015,
+    "to": 2019
+   },
+   "history": [
+    {
+     "label": "QLF Records",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2015,
+     "to": 2019
+    },
+    {
+     "label": "PNL",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2015,
+     "to": 2015
+    }
+   ]
+  },
+  "sch": {
+   "now": {
+    "label": "Maison Baron Rouge",
+    "via": "Warner Music",
+    "kind": "label-major",
+    "from": 2021,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Maison Baron Rouge",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2021,
+     "to": 2026
+    },
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2021
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2015,
+     "to": 2017
+    }
+   ]
+  },
+  "nekfeu": {
+   "now": {
+    "label": "Seine Zoo",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2016,
+    "to": 2019
+   },
+   "history": [
+    {
+     "label": "Seine Zoo",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2016,
+     "to": 2019
+    }
+   ]
+  },
+  "aya": {
+   "now": {
+    "label": "Nakamura Industrie",
+    "via": "Warner Music",
+    "kind": "label-major",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Nakamura Industrie",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2025
+    }
+   ]
+  },
+  "lagui": {
+   "now": {
+    "label": "Play Two",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "Lagui",
+     "via": "The Orchard (Sony)",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2025
+    }
+   ]
+  },
+  "mauvais-djo": {
+   "now": {
+    "label": "Nojoke Record",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Nojoke Record",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "Nojoke Record",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "label": "Nojoke Record",
+     "via": "The Orchard (Sony)",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2025
+    }
+   ]
+  },
+  "jolagreen23": {
+   "now": {
+    "label": "Label Blue Sky",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Label Blue Sky",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "l2b": {
+   "now": {
+    "label": "O-Vnee Music - 172 Record",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2023,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "O-Vnee Music - 172 Record",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "label": "O-Vnee Music - 172 Record",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2022
+    }
+   ]
+  },
+  "theodora": {
+   "now": {
+    "label": "Boss Lady Records",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Boss Lady Records",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Boss Lady Records",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Nbfd",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2024
+    }
+   ]
+  },
+  "orelsan": {
+   "now": {
+    "label": "7TH Magnitude",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2009,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "7TH Magnitude",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2009,
+     "to": 2025
+    },
+    {
+     "label": "3eme Bureau",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2021,
+     "to": 2021
+    },
+    {
+     "label": "3eme Bureau",
+     "via": "Wagram",
+     "kind": "distribution",
+     "from": 2017,
+     "to": 2017
+    }
+   ]
+  },
+  "bigflo-oli": {
+   "now": {
+    "label": "Universal Music Distributed Deals",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Universal Music Distributed Deals",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "alonzo": {
+   "now": {
+    "label": "Only Pro",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Only Pro",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Island Def Jam",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2019
+    }
+   ]
+  },
+  "la-fouine": {
+   "now": {
+    "label": "Play Two",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Banlieue Sale",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2025
+    },
+    {
+     "label": "Jive Epic",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2007,
+     "to": 2007
+    }
+   ]
+  },
+  "gradur": {
+   "now": {
+    "label": "Millenium",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2015,
+    "to": 2015
+   },
+   "history": [
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2015,
+     "to": 2015
+    }
+   ]
+  },
+  "kaaris": {
+   "now": {
+    "label": "Virgin Music France",
+    "via": "Virgin Music (Universal)",
+    "kind": "distribution",
+    "from": 2016,
+    "to": 2021
+   },
+   "history": [
+    {
+     "label": "Virgin Music France",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2021
+    },
+    {
+     "label": "Virgin Records France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2019
+    }
+   ]
+  },
+  "josman": {
+   "now": {
+    "label": "Sideline",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2020,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Sideline",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2026
+    },
+    {
+     "label": "Choke Industry",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2018
+    },
+    {
+     "label": "Choke Industry",
+     "via": "Wagram",
+     "kind": "distribution",
+     "from": 2017,
+     "to": 2017
+    }
+   ]
+  },
+  "freeze": {
+   "now": {
+    "label": "MMS Corp",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2023,
+    "to": 2023
+   },
+   "history": [
+    {
+     "label": "MMS Corp",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2023,
+     "to": 2023
+    },
+    {
+     "label": "Mangemort Squad",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "ziak": {
+   "now": {
+    "label": "Millenium",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2021,
+    "to": 2021
+   },
+   "history": [
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2021,
+     "to": 2021
+    },
+    {
+     "label": "I.S.",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "laylow": {
+   "now": {
+    "label": "Digital Mundo",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2021,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Digital Mundo",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2021,
+     "to": 2026
+    },
+    {
+     "label": "Digital Mundo",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "lomepal": {
+   "now": {
+    "label": "Pinéale",
+    "via": "IDOL",
+    "kind": "distribution",
+    "from": 2019,
+    "to": 2022
+   },
+   "history": [
+    {
+     "label": "Pinéale",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2019,
+     "to": 2022
+    }
+   ]
+  },
+  "vald": {
+   "now": {
+    "label": "Echelon Records",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2022,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Echelon Records",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2022,
+     "to": 2025
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2019
+    }
+   ]
+  },
+  "niska": {
+   "now": {
+    "label": "Charo Inc",
+    "via": "The Orchard (Sony)",
+    "kind": "distribution",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Charo Inc",
+     "via": "The Orchard (Sony)",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2021
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "zkr": {
+   "now": {
+    "label": "All Road",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "All Road",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2026
+    },
+    {
+     "label": "Morning Glory Music",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2022
+    }
+   ]
+  },
+  "soprano": {
+   "now": {
+    "label": "Rec. 118",
+    "via": "Warner Music",
+    "kind": "major",
+    "from": 2016,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2024
+    }
+   ]
+  },
+  "dadju": {
+   "now": {
+    "label": "Amaterasu Prod",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2017,
+    "to": 2022
+   },
+   "history": [
+    {
+     "label": "Amaterasu Prod",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2017,
+     "to": 2022
+    }
+   ]
+  },
+  "badara": {
+   "now": {
+    "label": "Rafaelo Music",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Rafaelo Music",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "benef": {
+   "now": {
+    "label": "Cga Records",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2025,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Cga Records",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2025,
+     "to": 2025
+    }
+   ]
+  },
+  "djadja-dinaz": {
+   "now": {
+    "label": "Carré Music",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Carré Music",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "bouss": {
+   "now": {
+    "label": "Le Grand",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Le Grand",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "Le Grand Carré",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2023,
+     "to": 2025
+    },
+    {
+     "label": "Level Up",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2025
+    }
+   ]
+  },
+  "maes": {
+   "now": {
+    "label": "Omerta 47 Records",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2023,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Omerta 47 Records",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2023,
+     "to": 2024
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2021
+    },
+    {
+     "label": "LDS Production",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "algerino": {
+   "now": {
+    "label": "Capitol Music France",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2021,
+    "to": 2021
+   },
+   "history": [
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2021,
+     "to": 2021
+    },
+    {
+     "label": "Only Pro",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2018,
+     "to": 2018
+    },
+    {
+     "label": "Only Pro",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "niro": {
+   "now": {
+    "label": "Ambition Music",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2019,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Ambition Music",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2019,
+     "to": 2026
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    },
+    {
+     "label": "Az",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2016,
+     "to": 2017
+    },
+    {
+     "label": "Ambition Music",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2017,
+     "to": 2017
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "stormy": {
+   "now": {
+    "label": "Austora",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Austora",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "soolking": {
+   "now": {
+    "label": "Laoban International",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Laoban International",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2022
+    },
+    {
+     "label": "Urban",
+     "via": "[PIAS]",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "koba-lad": {
+   "now": {
+    "label": "Millenium",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2018,
+    "to": 2019
+   },
+   "history": [
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2019
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2019
+    }
+   ]
+  },
+  "zola": {
+   "now": {
+    "label": "AWA",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2019,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "AWA",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2019,
+     "to": 2026
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "leto": {
+   "now": {
+    "label": "Winterfell Music",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Winterfell Music",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "REC118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2024
+    }
+   ]
+  },
+  "dinos": {
+   "now": {
+    "label": "Spktaqlr",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2024,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Spktaqlr",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2024
+    },
+    {
+     "label": "Spktaqlr",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2022
+    },
+    {
+     "label": "Spktaqlr",
+     "via": "Because Music",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "rim-k": {
+   "now": {
+    "label": "Frenesik",
+    "via": "Virgin Music (Universal)",
+    "kind": "distribution",
+    "from": 2017,
+    "to": 2017
+   },
+   "history": [
+    {
+     "label": "Frenesik",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2017,
+     "to": 2017
+    },
+    {
+     "label": "Virgin Records France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "lacrim": {
+   "now": {
+    "label": "Plata o Plomo Records",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Plata o Plomo Records",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Plata o Plomo Records",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2021
+    },
+    {
+     "label": "Universal Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2021,
+     "to": 2021
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2019
+    }
+   ]
+  },
+  "guy2bezbar": {
+   "now": {
+    "label": "Blue Magic Corp",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2021,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Blue Magic Corp",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2021,
+     "to": 2026
+    }
+   ]
+  },
+  "fave": {
+   "now": {
+    "label": "Morning Glory Music",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2022,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Morning Glory Music",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2026
+    },
+    {
+     "label": "109 Record",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2023,
+     "to": 2023
+    }
+   ]
+  },
+  "luther": {
+   "now": {
+    "label": "Sublime",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2022,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Sublime",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2022,
+     "to": 2026
+    }
+   ]
+  },
+  "zed": {
+   "now": {
+    "label": "LDS Production",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2022,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "LDS Production",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2026
+    }
+   ]
+  },
+  "youssoupha": {
+   "now": {
+    "label": "99 Revolution",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2025,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "99 Revolution",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2025,
+     "to": 2025
+    },
+    {
+     "label": "Allpoints",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "kery-james": {
+   "now": {
+    "label": "94 Side Publishing",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2024,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "94 Side Publishing",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2024,
+     "to": 2025
+    }
+   ]
+  },
+  "sexion-d-assaut": {
+   "now": {
+    "label": "Jive Epic",
+    "via": "Sony Music",
+    "kind": "major",
+    "from": 2012,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Jive Epic",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2012,
+     "to": 2024
+    }
+   ]
+  },
+  "lefa": {
+   "now": {
+    "label": "Jive Epic",
+    "via": "Sony Music",
+    "kind": "major",
+    "from": 2016,
+    "to": 2016
+   },
+   "history": [
+    {
+     "label": "Jive Epic",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "rohff": {
+   "now": {
+    "label": "Legend Alive",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Legend Alive",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "iam": {
+   "now": {
+    "label": "Parlophone (france)",
+    "via": "Warner Music",
+    "kind": "major",
+    "from": 2025,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Parlophone (france)",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2025,
+     "to": 2025
+    }
+   ]
+  },
+  "oxmo-puccino": {
+   "now": {
+    "label": "Believe",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2018
+   },
+   "history": [
+    {
+     "label": "Believe",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "disiz": {
+   "now": {
+    "label": "Carré Bleu Production",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Carré Bleu Production",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2025,
+     "to": 2026
+    },
+    {
+     "label": "Polydor",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2017
+    }
+   ]
+  },
+  "hatik": {
+   "now": {
+    "label": "Play Two",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2021,
+    "to": 2021
+   },
+   "history": [
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2021,
+     "to": 2021
+    },
+    {
+     "label": "Low Wood",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "bosh": {
+   "now": {
+    "label": "Arista France",
+    "via": "Sony Music",
+    "kind": "major",
+    "from": 2020,
+    "to": 2020
+   },
+   "history": [
+    {
+     "label": "Arista France",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "timal": {
+   "now": {
+    "label": "Caliente Records",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Caliente Records",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "Argentic Music",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2025
+    },
+    {
+     "label": "Elektra France",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2020
+    },
+    {
+     "label": "Elek",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2020,
+     "to": 2020
+    }
+   ]
+  },
+  "kalash-criminel": {
+   "now": {
+    "label": "Sale Sonorité Records",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2020,
+    "to": 2020
+   },
+   "history": [
+    {
+     "label": "Sale Sonorité Records",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2020
+    },
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "gambi": {
+   "now": {
+    "label": "Self Made Records",
+    "via": "Warner Music",
+    "kind": "label-major",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Self Made Records",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2026,
+     "to": 2026
+    },
+    {
+     "label": "Rec. 118",
+     "via": "Warner Music",
+     "kind": "major",
+     "from": 2020,
+     "to": 2023
+    }
+   ]
+  },
+  "naza": {
+   "now": {
+    "label": "Capricarolesque Industry",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Capricarolesque Industry",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "Mukongo Business",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "dosseh": {
+   "now": {
+    "label": "Capitol Music France",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2018,
+    "to": 2018
+   },
+   "history": [
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "kekra": {
+   "now": {
+    "label": "VRL",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2021,
+    "to": 2021
+   },
+   "history": [
+    {
+     "label": "VRL",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2021,
+     "to": 2021
+    }
+   ]
+  },
+  "alpha-wann": {
+   "now": {
+    "label": "Don Dada Records",
+    "via": "Virgin Music (Universal)",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Don Dada Records",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2026
+    },
+    {
+     "label": "IDOL",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2020
+    },
+    {
+     "label": "Virgin Records France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2019,
+     "to": 2019
+    },
+    {
+     "label": "Don Dada Records",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "yvnnis": {
+   "now": {
+    "label": "Filigrane & Plus 262",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2025,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Filigrane & Plus 262",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2025,
+     "to": 2026
+    }
+   ]
+  },
+  "zamdane": {
+   "now": {
+    "label": "Affames Records",
+    "via": "Universal Music",
+    "kind": "label-major",
+    "from": 2024,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Affames Records",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2024,
+     "to": 2024
+    },
+    {
+     "label": "Black Palladium Music",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2022,
+     "to": 2022
+    }
+   ]
+  },
+  "sadek": {
+   "now": {
+    "label": "Argentic Music",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2023,
+    "to": 2023
+   },
+   "history": [
+    {
+     "label": "Argentic Music",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2023,
+     "to": 2023
+    }
+   ]
+  },
+  "keblack": {
+   "now": {
+    "label": "Motema Records",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2016,
+    "to": 2025
+   },
+   "history": [
+    {
+     "label": "Motema Records",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2025
+    }
+   ]
+  },
+  "franglish": {
+   "now": {
+    "label": "Capitol Music France",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2021,
+    "to": 2024
+   },
+   "history": [
+    {
+     "label": "Capitol Music France",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2021,
+     "to": 2024
+    }
+   ]
+  },
+  "jok-air": {
+   "now": {
+    "label": "Play Two",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2026
+    },
+    {
+     "label": "Play Two",
+     "via": "Warner Music",
+     "kind": "label-major",
+     "from": 2019,
+     "to": 2019
+    },
+    {
+     "label": "Arista France",
+     "via": "Sony Music",
+     "kind": "major",
+     "from": 2017,
+     "to": 2017
+    }
+   ]
+  },
+  "vegedream": {
+   "now": {
+    "label": "Island Def Jam",
+    "via": "Universal Music",
+    "kind": "major",
+    "from": 2018,
+    "to": 2018
+   },
+   "history": [
+    {
+     "label": "Island Def Jam",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "seth-gueko": {
+   "now": {
+    "label": "Demain",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Demain",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  },
+  "jazzy-bazz": {
+   "now": {
+    "label": "IDOL",
+    "via": "IDOL",
+    "kind": "distribution",
+    "from": 2018,
+    "to": 2018
+   },
+   "history": [
+    {
+     "label": "IDOL",
+     "via": "IDOL",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "luv-resval": {
+   "now": {
+    "label": "AWA",
+    "via": "Sony Music",
+    "kind": "label-major",
+    "from": 2019,
+    "to": 2023
+   },
+   "history": [
+    {
+     "label": "AWA",
+     "via": "Sony Music",
+     "kind": "label-major",
+     "from": 2019,
+     "to": 2023
+    }
+   ]
+  },
+  "tayc": {
+   "now": {
+    "label": "Play Two",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2020,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Play Two",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2026
+    },
+    {
+     "label": "H24",
+     "via": "Universal Music",
+     "kind": "label-major",
+     "from": 2019,
+     "to": 2019
+    }
+   ]
+  },
+  "mmz": {
+   "now": {
+    "label": "Tplg Records",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2017,
+    "to": 2019
+   },
+   "history": [
+    {
+     "label": "Tplg Records",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2017,
+     "to": 2019
+    },
+    {
+     "label": "MMZ Music",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2016,
+     "to": 2016
+    }
+   ]
+  },
+  "sofiane": {
+   "now": {
+    "label": "88 Touches",
+    "via": "[PIAS]",
+    "kind": "distribution",
+    "from": 2022,
+    "to": 2023
+   },
+   "history": [
+    {
+     "label": "88 Touches",
+     "via": "[PIAS]",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2023
+    },
+    {
+     "label": "88 Touches",
+     "via": "Virgin Music (Universal)",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2022
+    },
+    {
+     "label": "Millenium",
+     "via": "Universal Music",
+     "kind": "major",
+     "from": 2018,
+     "to": 2018
+    }
+   ]
+  },
+  "heuss-lenfoire": {
+   "now": {
+    "label": "Verdansk",
+    "via": "Believe",
+    "kind": "distribution",
+    "from": 2024,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "Verdansk",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2024,
+     "to": 2026
+    },
+    {
+     "label": "150 Prod",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2022,
+     "to": 2022
+    },
+    {
+     "label": "Midi Midi Production",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2020,
+     "to": 2020
+    },
+    {
+     "label": "Allpoints",
+     "via": "Believe",
+     "kind": "distribution",
+     "from": 2018,
+     "to": 2019
+    }
+   ]
+  },
+  "didine": {
+   "now": {
+    "label": "TCE Production",
+    "via": null,
+    "kind": "inconnu",
+    "from": 2026,
+    "to": 2026
+   },
+   "history": [
+    {
+     "label": "TCE Production",
+     "via": null,
+     "kind": "inconnu",
+     "from": 2026,
+     "to": 2026
+    }
+   ]
+  }
+ }
+}

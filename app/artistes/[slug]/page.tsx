@@ -20,6 +20,7 @@ import Tabs from "@/components/Tabs";
 import { brandPhoto } from "@/lib/brandPhotos";
 import { themeSlug } from "@/lib/seo";
 import Feed from "@/components/Feed";
+import { labelsOf, STATUS, labelLine, years } from "@/lib/labels";
 import RELEASE from "@/content/release-links.json";
 import { instagramFollowers } from "@/lib/instagramStats";
 import { certifsOf, certifsDetail, CERTIFS_PERIOD, CERTIFS_SPAN } from "@/lib/certifs";
@@ -89,6 +90,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const wiki = getWiki(a.slug);
   const news = await artistNews(a.name, 6);
   const certifs = certifsOf(a.slug);
+  const labels = labelsOf(a.slug);
   const [clips, yt, insta] = await Promise.all([artistClips(a.slug, 6), channelStats(a.slug), instagramFollowers(wiki?.instagram)]);
   const big = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(1).replace(".0", "").replace(".", ",")} Md` : n >= 1e6 ? `${(n / 1e6).toFixed(1).replace(".0", "").replace(".", ",")} M` : `${Math.round(n / 1e3)} k`);
   const nameKey = a.name.toLowerCase();
@@ -99,7 +101,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
   const seenAlbums = new Set<string>();
   const chrono = [...fullAlbums].filter((al) => al.releaseDate).sort((x, y) => x.releaseDate.localeCompare(y.releaseDate))
     .filter((al) => { const k = baseTitle(al.title); if (seenAlbums.has(k)) return false; seenAlbums.add(k); return true; });
-  const bio = wiki ? bioSentences(a.name, wiki, {
+  const bio = wiki ? bioSentences(a.name, labels ? { ...wiki, labels: [...new Set(labels.history.map((h) => h.label))].slice(0, 3) } : wiki, {
     fans: artist?.nb_fan, topTrack: tracks[0]?.title ?? null, albums: chrono.length,
     firstAlbum: chrono[0] ? { title: chrono[0].title, year: chrono[0].releaseDate.slice(0, 4) } : null,
     lastAlbum: chrono.length ? { title: chrono[chrono.length - 1].title, year: chrono[chrono.length - 1].releaseDate.slice(0, 4) } : null,
@@ -115,7 +117,10 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     ["Pays", wiki.countries.join(", ")],
     ["Actif depuis", yearOf(wiki.activeFrom) ? String(yearOf(wiki.activeFrom)) : firstYear],
     ["Genres", genres.join(", ")],
-    ["Labels", wiki.labels.slice(0, 4).join(", ")],
+    ["Label actuel", labels ? `${labelLine(labels.now)} (${years(labels.now)})` : null],
+    ["Situation", labels ? STATUS[labels.now.kind] : null],
+    ["Labels précédents", labels && labels.history.length > 1 ? labels.history.slice(1).map((h) => `${years(h)} : ${labelLine(h)}`).join("\n") : null],
+    ["Labels", labels ? null : wiki.labels.slice(0, 4).join(", ")],
     ["Albums", chrono.length ? String(chrono.length) : null],
     ["Fans Deezer", artist?.nb_fan ? formatFans(artist.nb_fan) : null],
     [certifs?.scope === "carriere" ? "Titres certifiés SNEP" : "Certifications SNEP", certifs ? `${certifs.total} ${certifs.span} (${certifsDetail(certifs)})` : null],
@@ -443,6 +448,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
               <p className="wiki-src">
               Fiche établie à partir de <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> (relevé du {new Date(WIKI_DATE).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}) et des chiffres Deezer.
               {wiki.wikipedia && <> Pour aller plus loin : <a href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.wikipedia.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer nofollow">{a.name} sur Wikipédia</a>.</>}
+              {labels && <> Labels : d&apos;après les crédits des sorties (SNEP, Deezer), pas d&apos;après les contrats, qui ne sont pas publics.</>}
               {certifs && (certifs.scope === "carriere"
                 ? <> Certifications : constats du SNEP {certifs.span}, featurings compris ; chaque titre est compté une fois, à son plus haut niveau.</>
                 : <> Certifications : constats du SNEP {CERTIFS_PERIOD}, featurings compris ; ce n&apos;est pas le total de sa carrière.</>)}

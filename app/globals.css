@@ -4776,3 +4776,4 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .ap-now[data-release] i { background: var(--red, #f0001c); color: #fff; }
 .ap-now[data-release] small { color: var(--red-glow, #ff3b4e); }
 @media (min-width: 900px) { .ap-chips { max-width: 660px; } }
+.wiki-box dd { white-space: pre-line; }
