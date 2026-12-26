@@ -4669,3 +4669,13 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 /* Champ de message : zone éditable (pas de barre de formulaire Safari au-dessus du clavier) */
 .dm-input-ce { min-height: 42px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; cursor: text; -webkit-user-select: text; user-select: text; -webkit-user-modify: read-write-plaintext-only; line-height: 22px; }
 .dm-input-ce:empty::before { content: attr(data-placeholder); color: rgba(245, 232, 232, 0.4); pointer-events: none; }
+
+/* ───────── Top DailyRap : rang + progression ───────── */
+.chart-rank { flex: none; width: 34px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.chart-rank b { font-family: var(--font-display, inherit); font-weight: 800; font-size: 15px; line-height: 1; }
+.chart-move { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: rgba(247,239,230,.4); }
+.chart-move i { font-style: normal; font-size: 7px; }
+.chart-move[data-m="up"] { color: #3ddc84; }
+.chart-move[data-m="down"] { color: #ff5a6a; }
+.chart-move[data-m="new"] { color: #fff; background: var(--red, #f0001c); padding: 2px 4px; border-radius: 4px; font-size: 8px; letter-spacing: .04em; text-transform: uppercase; }
+.chart-on { color: rgba(247,239,230,.38); }

@@ -1,0 +1,21 @@
+name: Relevé quotidien du Top DailyRap
+on:
+  schedule:
+    - cron: "23 4 * * *" # tous les matins (5 h 23 ou 6 h 23 à Paris)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/snapshot-chart.mjs
+      - run: |
+          git config user.name "DailyRap Charts"
+          git config user.email "charts@dailyrapfrance.best"
+          git add content/chart-history.json
+          git diff --cached --quiet || (git commit -m "Top DailyRap : relevé du jour" && git pull --rebase origin main && git push)

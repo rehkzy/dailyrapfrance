@@ -1,7 +1,8 @@
 import { Flame, Newspaper, Disc3, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { BrandTile } from "@/components/BrandMark";
-import { getTrending, getNewReleases } from "@/lib/trending";
+import { getNewReleases } from "@/lib/trending";
+import { getChart, CHART_HISTORY_DAYS } from "@/lib/charts";
 import { getBriefs } from "@/lib/briefs";
 import { getWiki } from "@/lib/artistWiki";
 import { InstagramStories, type IgArtist } from "@/components/InstagramWall";
@@ -14,7 +15,7 @@ import { getNews } from "@/lib/news";
 import TrendingList from "@/components/TrendingList";
 
 const META: Record<string, { title: string; description: string }> = {
-  tendances: { title: "Tendances rap français : les sons du moment — DailyRapFrance", description: "Le top des écoutes rap français et tout genre, mis à jour toutes les 30 minutes. Écoute les extraits, puis lance un blind test sur l'artiste." },
+  tendances: { title: "Top rap français : le classement des sons du moment — DailyRapFrance", description: "Le classement des sons rap français du moment, toutes plateformes croisées (Deezer, Apple Music, YouTube), avec les hausses, baisses et entrées du jour. Écoute les extraits, puis lance un blind test sur l'artiste." },
   sorties: { title: "Nouveautés rap français : les dernières sorties — DailyRapFrance", description: "Les derniers titres rap FR sortis, du plus récent au plus ancien, avec extraits. Teste-toi dessus en blind test." },
   actu: { title: "Actu rap français du jour : infos, clips, sorties — DailyRapFrance", description: "Toute l'actu du rap français dans un seul fil : les brèves, les titres de la presse et les derniers clips, du plus récent au plus ancien, avec la fiche de chaque artiste." },
   dailyrap: { title: "DailyRap : nos derniers posts — DailyRapFrance", description: "Les derniers posts de DailyRapFrance : interviews, freestyles, découvertes, coulisses — Instagram, TikTok, YouTube." },
@@ -53,7 +54,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
 
   const briefs = tab === "actu" ? await withPhotos(getBriefs(12)) : [];
   const [tracks, releases, news, posts] = await Promise.all([
-    tab === "tendances" ? getTrending(genre, 30) : Promise.resolve([]),
+    tab === "tendances" ? getChart(genre, 30) : Promise.resolve([]),
     tab === "sorties" ? getNewReleases(18) : Promise.resolve([]),
     tab === "actu" ? getNews(30) : Promise.resolve([]),
     tab === "dailyrap" ? (async () => { try { const sb = await createClient(); const { data } = await sb.from("media_posts").select("id,title,url,image,kind,body,pinned,created_at").eq("published", true).order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(40); return (data ?? []) as Post[]; } catch { return [] as Post[]; } })() : Promise.resolve([] as Post[]),
@@ -87,6 +88,7 @@ export default async function ActuPage({ searchParams }: { searchParams: Promise
               <a key={g.id} href={`/actu?onglet=tendances&genre=${g.id}`} aria-current={genre === g.id ? "page" : undefined} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors ${genre === g.id ? "bg-white text-black border-white" : "bg-white/6 border-white/10 text-ink-muted hover:text-ink"}`}>{g.label}</a>
             ))}
           </div>
+          <p className="text-xs text-ink-faint mb-3">Le Top DailyRap croise les écoutes de plusieurs plateformes ({[...new Set(tracks.flatMap((t) => t.on))].join(", ")}) : un titre fort partout passe devant. {CHART_HISTORY_DAYS > 0 ? "La flèche indique les places gagnées ou perdues depuis hier." : "Les hausses et baisses s'afficheront dès demain."}</p>
           <TrendingList tracks={tracks} />
         </>
       )}
