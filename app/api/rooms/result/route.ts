@@ -51,6 +51,10 @@ export async function POST(req: NextRequest) {
     room_id: room.id, code: room.code, theme: room.theme, format: room.format ?? null, is_public: !!room.is_public,
     rounds: room.rounds ?? 0, players: rows, winner_ids: winners,
   });
-  if (error && !/duplicate/i.test(error.message)) return NextResponse.json({ error: "db_error" }, { status: 500 });
+  if (error && !/duplicate/i.test(error.message)) {
+    // Code Postgres renvoyé pour le diagnostic (42P01 = la table room_results n'existe pas : migration non lancée).
+    console.error("[rooms/result]", error.code, error.message);
+    return NextResponse.json({ error: "db_error", code: error.code ?? null }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
 }

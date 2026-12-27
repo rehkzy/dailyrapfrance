@@ -448,8 +448,21 @@ function BlindTestRoom({
     void quickMatch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoQuickMatch]);
-  const readyCount = players.filter((p) => p.ready).length;
-  const allReady = players.length > 0 && readyCount === players.length;
+  // L'hôte n'a pas à se déclarer prêt : c'est lui qui lance. On compte donc les autres joueurs.
+  const others = players.filter((p) => p.user_id !== room?.host_id);
+  const waiting = others.filter((p) => !p.ready);
+  const readyCount = others.length - waiting.length;
+  const allReady = players.length > 0 && waiting.length === 0;
+  // Si quelqu'un n'est pas prêt, le premier appui sur « Démarrer » prévient l'hôte ; le second lance quand même.
+  // (Un joueur qui n'a touché à rien démarre sans le son : le navigateur exige un premier geste.)
+  const [confirmStart, setConfirmStart] = useState(false);
+  useEffect(() => { if (waiting.length === 0) setConfirmStart(false); }, [waiting.length]);
+  function onStart() {
+    if (!room?.is_party && waiting.length > 0 && !confirmStart) { unlockAudio(); sfx.click(); setConfirmStart(true); return; }
+    setConfirmStart(false);
+    void startGame();
+  }
+  const waitingNames = waiting.map((p) => p.display_name).slice(0, 3).join(", ") + (waiting.length > 3 ? "…" : "");
 
   /*
    * Matchmaking — compte à rebours partagé. L'hôte pose `starts_at` dans le salon dès qu'il
@@ -1419,7 +1432,7 @@ function BlindTestRoom({
                 </span>
               ))}
             </div>
-            <p className="text-xs text-ink-faint mt-3">{readyCount} / {players.length} prêt{readyCount > 1 ? "s" : ""}</p>
+            <p className="text-xs text-ink-faint mt-3">{others.length === 0 ? "En attente des autres joueurs" : `${readyCount} / ${others.length} prêt${readyCount > 1 ? "s" : ""}`}</p>
           </div>
 
           <div id="lobby-chat"><LobbyChat roomId={room.id} userId={user.id} name={me?.display_name ?? displayName} avatarUrl={avatarUrl} /></div>
@@ -1448,9 +1461,16 @@ function BlindTestRoom({
               <p className="text-sm text-ink-faint">{players.length < (room.format === "royale" || !room.format ? 2 : FORMAT_CAPACITY[room.format]) ? "La partie démarre toute seule dès que les joueurs sont trouvés." : "Ça démarre…"}</p>
             </div>
           ) : isHost ? (
-            <button type="button" onClick={startGame} disabled={busy || players.length < 1} className={`sticker w-full h-16 text-lg disabled:opacity-50 ${allReady ? "cta-glow" : ""}`}>
-              <Icon icon="game-icons:play-button" width={20} /> {busy ? "Chargement…" : allReady ? "Tout le monde est prêt — Démarrer" : `Démarrer (${readyCount}/${players.length} prêts)`}
-            </button>
+            <>
+              <button type="button" onClick={onStart} disabled={busy || players.length < 1} className={`sticker w-full h-16 text-lg disabled:opacity-50 ${allReady ? "cta-glow" : ""}`}>
+                <Icon icon="game-icons:play-button" width={20} /> {busy ? "Chargement…" : others.length === 0 ? "Démarrer" : allReady ? "Tout le monde est prêt — Démarrer" : confirmStart ? "Lancer sans attendre" : `Démarrer (${readyCount}/${others.length} prêts)`}
+              </button>
+              {confirmStart && waiting.length > 0 && (
+                <p className="text-xs text-ink-muted mt-2 text-center">
+                  {waitingNames} {waiting.length > 1 ? "n'ont" : "n'a"} pas encore appuyé sur « Je suis prêt » et démarrera sans le son. Appuie encore pour lancer quand même.
+                </p>
+              )}
+            </>
           ) : (
             <div className="flex items-center justify-center gap-3 py-1">
               <BrandLoader size="sm" />
@@ -1471,8 +1491,8 @@ function BlindTestRoom({
           {room.is_public ? (
             <span className="lobby-bar-status"><BrandLoader size="sm" /> Recherche…</span>
           ) : isHost ? (
-            <button type="button" onClick={startGame} disabled={busy || players.length < 1} className={`sticker h-12 flex-1 text-sm disabled:opacity-50 ${allReady ? "cta-glow" : ""}`}>
-              <Icon icon="game-icons:play-button" width={16} /> {busy ? "…" : `Démarrer ${readyCount}/${players.length}`}
+            <button type="button" onClick={onStart} disabled={busy || players.length < 1} className={`sticker h-12 flex-1 text-sm disabled:opacity-50 ${allReady ? "cta-glow" : ""}`}>
+              <Icon icon="game-icons:play-button" width={16} /> {busy ? "…" : others.length === 0 ? "Démarrer" : confirmStart ? "Lancer quand même" : `Démarrer ${readyCount}/${others.length}`}
             </button>
           ) : (
             <button type="button" onClick={toggleReady} aria-pressed={!!me?.ready} className={`h-12 flex-1 text-sm ${me?.ready ? "sticker sticker-ghost" : "sticker"}`}>
