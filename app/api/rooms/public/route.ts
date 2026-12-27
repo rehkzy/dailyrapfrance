@@ -136,6 +136,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "code" }, { status: 500 });
   }
 
+  // « bot-ids » ne concerne aucun salon précis : avant, il était refusé ici (400), donc le badge ⚡ des
+  // joueurs automatiques ne s'affichait jamais et ils étaient proposés comme amis en fin de partie.
+  if (body.action === "bot-ids") {
+    const bots = await botIds();
+    return NextResponse.json({ ids: [...bots.keys()] });
+  }
   if (!body.roomId) return NextResponse.json({ error: "roomId manquant" }, { status: 400 });
 
   if (body.action === "leave") {

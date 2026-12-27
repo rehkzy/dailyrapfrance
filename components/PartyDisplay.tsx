@@ -79,8 +79,22 @@ export default function PartyDisplay({ code }: { code: string }) {
     supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null)).catch(() => {});
     supabase.from("rooms").select("*").eq("code", code.toUpperCase()).maybeSingle().then(({ data }) => { if (!data) setNotFound(true); else setRoom(data as RoomRow); });
     const ch = supabase.channel(`display:${code}:${Math.random().toString(36).slice(2)}`)
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: `code=eq.${code.toUpperCase()}` }, (p) => setRoom(p.new as RoomRow))
-      .on("postgres_changes", { event: "DELETE", schema: "public", table: "rooms" }, () => { setRoom(null); setNotFound(true); })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "rooms", filter: `code=eq.${code.toUpperCase()}` }, (p) => {
+        // La mise à jour en direct n'envoie pas les grosses colonnes inchangées (la liste des extraits) :
+        // on garde celles qu'on a déjà. Avant, la TV perdait les extraits dès la 2e manche — plus de son,
+        // plus de pochette à la révélation, alors que les téléphones sont muets en mode soirée.
+        const n = p.new as Partial<RoomRow>;
+        setRoom((prev) => ({ ...(prev ?? {}), ...n, tracks: n.tracks ?? prev?.tracks ?? [] }) as RoomRow);
+        // Nouvelle partie (revanche) : on relit le salon entier pour être sûr d'avoir les nouveaux extraits.
+        if (n.status === "playing" && n.current_round === 0) {
+          void supabase.from("rooms").select("*").eq("code", code.toUpperCase()).maybeSingle().then(({ data }) => { if (data) setRoom(data as RoomRow); });
+        }
+      })
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "rooms" }, (p) => {
+        // Seulement si c'est CE salon qui est fermé (avant : la fermeture de n'importe quel salon du site éteignait la TV).
+        const gone = (p.old as { id?: string } | null)?.id;
+        if (!gone || gone === roomRef.current?.id) { setRoom(null); setNotFound(true); }
+      })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
   }, [code]);
@@ -220,7 +234,8 @@ export default function PartyDisplay({ code }: { code: string }) {
 
   /* ── Dérivés ── */
   const scoreFor = (uid: string) => solves.filter((s) => s.user_id === uid).reduce((sum, s) => sum + (POINTS[s.field] ?? 0) + (s.bonus ?? 0), 0);
-  const ranked = [...players].sort((a, b) => scoreFor(b.user_id) - scoreFor(a.user_id));
+  // Même départage que sur les téléphones (pseudo) : même classement et même perdant partout.
+  const ranked = [...players].sort((a, b) => scoreFor(b.user_id) - scoreFor(a.user_id) || a.display_name.localeCompare(b.display_name));
   const themeOption = useMemo(() => THEME_OPTIONS.find((t) => t.id === room?.theme), [room?.theme]);
   const themeLabel = room?.custom_title ?? themeOption?.label.replace(/^Blind Test /i, "") ?? room?.theme ?? "";
   const roundSolves = useMemo(() => solves.filter((s) => s.round_index === room?.current_round), [solves, room?.current_round]);
