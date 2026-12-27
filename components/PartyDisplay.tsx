@@ -163,6 +163,14 @@ export default function PartyDisplay({ code }: { code: string }) {
       const offset = Math.max(0, (serverNow() - startedAt) / 1000) % 30;
       const go = () => { try { a.currentTime = offset; } catch {} void a.play().catch(() => {}); };
       if (a.readyState >= 2) go(); else a.addEventListener("canplay", go, { once: true });
+      // Filet de sécurité : si l'extrait n'a pas démarré au bout de 3 s (chargement raté ou trop lent),
+      // on redemande une adresse fraîche et on relance — la TV est la seule source de son de la soirée.
+      setTimeout(async () => {
+        if (cancelled || !a.paused) return;
+        try { const r2 = await fetch(`/api/blindtest/preview?id=${track.id}`, { cache: "no-store" }); if (r2.ok) { const u = ((await r2.json()) as { previewUrl?: string }).previewUrl; if (u && !cancelled) a.src = u; } } catch {}
+        if (cancelled) return;
+        a.load(); a.addEventListener("canplay", go, { once: true });
+      }, 3000);
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
