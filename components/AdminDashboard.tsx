@@ -46,7 +46,7 @@ type Stats = {
 
 export type AdminUser = {
   id: string; email: string; provider: string; createdAt: string; lastSignInAt: string | null;
-  displayName: string | null; username: string | null; avatarUrl?: string | null; games: number; soloGames?: number; onlineGames?: number; lastGameAt?: string | null; isOnline: boolean;
+  displayName: string | null; username: string | null; avatarUrl?: string | null; games: number; soloGames?: number; onlineGames?: number; localGames?: number; unfinishedGames?: number; unsavedSolo?: number; lastGameAt?: string | null; isOnline: boolean;
   lastSeenAt?: string | null; verified: boolean; verificationRequestedAt: string | null;
   isAdmin?: boolean; referrals?: number; customs?: number;
 };
@@ -588,6 +588,14 @@ export function VisitsTab() {
 
 // ── Utilisateurs ──────────────────────────────────────────────────────────
 
+const MODE_LABEL: Record<string, string> = { solo: "solo", local: "entre potes", online: "en ligne", party: "soirée TV" };
+/** Détail lisible d'une partie dans le parcours : mode, thème, et points à la fin. */
+function gameDetail(e: { event_type: string; meta: Record<string, unknown> | null }) {
+  const m = e.meta ?? {}; const mode = MODE_LABEL[String(m.mode)] ?? (m.mode ? String(m.mode) : "");
+  const parts = [mode, m.theme ? String(m.theme) : "", e.event_type === "game_end" && typeof m.points === "number" && m.mode === "solo" ? `${m.points} pts` : ""].filter(Boolean);
+  return parts.join(" · ");
+}
+
 function eventLabel(type: string) {
   const labels: Record<string, string> = {
     page_view: "Page vue",
@@ -596,6 +604,8 @@ function eventLabel(type: string) {
     click_x: "X",
     share: "Partage",
     heartbeat: "Actif",
+    game_start: "Partie lancée",
+    game_end: "Partie terminée",
   };
   return labels[type] ?? type;
 }
@@ -615,6 +625,10 @@ function EventIcon({ type }: { type: string }) {
       return <Share2 {...props} className="shrink-0 text-gold" />;
     case "heartbeat":
       return <Radio {...props} className="shrink-0 text-emerald-400" />;
+    case "game_start":
+      return <Gamepad {...props} className="shrink-0 text-ink-muted" />;
+    case "game_end":
+      return <Gamepad {...props} className="shrink-0 text-gold" />;
     default:
       return <Clock {...props} className="shrink-0 text-ink-faint" />;
   }
@@ -719,6 +733,9 @@ export function UserActivityModal({ user, onClose }: { user: AdminUser; onClose:
                 <div className="card p-3">
                   <p className="text-[10px] text-ink-faint flex items-center gap-1 mb-1"><Gamepad size={11} /> Parties</p>
                   <p className="font-display text-xl font-bold">{user.games}</p>
+                  <p className="text-[10px] text-ink-faint leading-snug mt-1">
+                    solo {user.soloGames ?? 0} · en ligne {user.onlineGames ?? 0} · entre potes {user.localGames ?? 0}
+                  </p>
                 </div>
                 <div className="card p-3">
                   <p className="text-[10px] text-ink-faint flex items-center gap-1 mb-1"><Eye size={11} /> Pages vues</p>
@@ -749,6 +766,18 @@ export function UserActivityModal({ user, onClose }: { user: AdminUser; onClose:
                 <p className="text-xs text-ink-faint">Ne joue pas en ce moment.</p>
               )}
 
+              {/* Pourquoi le parcours et le compteur peuvent différer */}
+              {((user.unfinishedGames ?? 0) > 0 || (user.unsavedSolo ?? 0) > 0) && (
+                <div className="card p-3 text-xs text-ink-muted space-y-1">
+                  {(user.unfinishedGames ?? 0) > 0 && (
+                    <p>{user.unfinishedGames} partie{(user.unfinishedGames ?? 0) > 1 ? "s" : ""} lancée{(user.unfinishedGames ?? 0) > 1 ? "s" : ""} puis quittée{(user.unfinishedGames ?? 0) > 1 ? "s" : ""} avant la fin : seules les parties terminées sont comptées.</p>
+                  )}
+                  {(user.unsavedSolo ?? 0) > 0 && (
+                    <p className="text-riseNeg">{user.unsavedSolo} partie{(user.unsavedSolo ?? 0) > 1 ? "s" : ""} solo terminée{(user.unsavedSolo ?? 0) > 1 ? "s" : ""} sans score enregistré : à signaler, ce n&apos;est pas normal.</p>
+                  )}
+                </div>
+              )}
+
               {/* Timeline */}
               <div>
                 <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint mb-3 flex items-center gap-1.5">
@@ -766,7 +795,9 @@ export function UserActivityModal({ user, onClose }: { user: AdminUser; onClose:
                             <div key={i} className="flex items-center gap-2.5 text-xs py-1">
                               <EventIcon type={e.event_type} />
                               <span className="font-medium shrink-0">{eventLabel(e.event_type)}</span>
-                              {e.path && <span className="text-ink-faint font-mono truncate">{e.path}</span>}
+                              {(e.event_type === "game_start" || e.event_type === "game_end") ? (
+                                <span className="text-ink-faint truncate">{gameDetail(e)}</span>
+                              ) : e.path && <span className="text-ink-faint font-mono truncate">{e.path}</span>}
                               <span className="text-ink-faint font-mono ml-auto shrink-0 pl-2">
                                 {new Date(e.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                               </span>

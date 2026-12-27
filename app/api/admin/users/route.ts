@@ -20,8 +20,12 @@ export const dynamic = "force-dynamic";
 export type AdminUserRow = {
   id: string; email: string; provider: string; createdAt: string; lastSignInAt: string | null;
   displayName: string | null; username: string | null; avatarUrl: string | null;
-  /** Total des parties : solo (scores enregistrés) + salons en ligne / soirées terminés. */
-  games: number; soloGames: number; onlineGames: number; lastGameAt: string | null;
+  /** Total des parties terminées : solo (scores enregistrés) + salons en ligne / soirées + entre potes sur un même téléphone. */
+  games: number; soloGames: number; onlineGames: number; localGames: number; lastGameAt: string | null;
+  /** Parties lancées puis quittées avant la fin (aucune partie comptée). */
+  unfinishedGames: number;
+  /** Parties solo allées jusqu'au bout mais dont le score n'a pas été enregistré : ne devrait pas arriver. */
+  unsavedSolo: number;
   isOnline: boolean; lastSeenAt: string | null; verified: boolean; verificationRequestedAt: string | null;
   isAdmin: boolean; referrals: number; customs: number;
 };
@@ -41,13 +45,16 @@ async function loadAll(): Promise<AdminUserRow[]> {
   // Tout est lu par pages : un select simple est plafonné à 1000 lignes, ce qui faisait
   // disparaître les parties (et les profils) les plus récents dès que le site a grossi.
   type P = { id: string; display_name: string | null; username: string | null; avatar_url: string | null; last_seen_at: string | null; verified: boolean | null; verification_requested_at: string | null };
-  const [profiles, scores, refs, customs, results] = await Promise.all([
+  type Ev = { user_id: string; event_type: string; meta: { mode?: string } | null; created_at: string };
+  const [profiles, scores, refs, customs, results, gameEvents] = await Promise.all([
     selectAll<P>(() => db.from("profiles").select("id, display_name, username, avatar_url, last_seen_at, verified, verification_requested_at").order("id")),
     selectAll<{ user_id: string; created_at: string }>(() => db.from("blindtest_scores").select("user_id, created_at").order("created_at").order("id")),
     selectAll<{ referrer_id: string }>(() => db.from("referrals").select("referrer_id").order("id")),
     selectAll<{ user_id: string }>(() => db.from("custom_blindtests").select("user_id").order("id")),
     // Parties en salon (en ligne, matchmaking, soirée TV) : une ligne par partie terminée.
     selectAll<{ players: { user_id?: string | null }[] | null; finished_at: string }>(() => db.from("room_results").select("players, finished_at").order("finished_at").order("room_id")).catch(() => []),
+    // Parcours de jeu (partie lancée / terminée), tous modes : sert à compter l'entre-potes et les abandons.
+    selectAll<Ev>(() => db.from("user_events").select("user_id, event_type, meta, created_at").in("event_type", ["game_start", "game_end"]).order("created_at").order("id")).catch(() => [] as Ev[]),
   ]);
   const onlineGames = new Map<string, number>(), lastGame = new Map<string, string>();
   const seen = (id: string, at: string) => { const cur = lastGame.get(id); if (!cur || at > cur) lastGame.set(id, at); };
@@ -57,6 +64,19 @@ async function loadAll(): Promise<AdminUserRow[]> {
     onlineGames.set(pl.user_id, (onlineGames.get(pl.user_id) ?? 0) + 1);
     seen(pl.user_id, r.finished_at);
   }
+  // Le suivi « partie lancée / terminée » est plus récent que les scores : on ne compare que depuis le premier événement du joueur.
+  const starts = new Map<string, number>(), ends = new Map<string, number>(), localEnds = new Map<string, number>(), soloEnds = new Map<string, number>(), firstEnd = new Map<string, string>();
+  const bump = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+  for (const e of gameEvents) {
+    if (!e.user_id) continue;
+    if (e.event_type === "game_start") { bump(starts, e.user_id); continue; }
+    bump(ends, e.user_id);
+    if (!firstEnd.has(e.user_id)) firstEnd.set(e.user_id, e.created_at);
+    if (e.meta?.mode === "local") { bump(localEnds, e.user_id); seen(e.user_id, e.created_at); }
+    else if (e.meta?.mode === "solo") bump(soloEnds, e.user_id);
+  }
+  const savedSince = new Map<string, number>();
+  for (const sc of scores) { const f = sc.user_id && firstEnd.get(sc.user_id); if (f && sc.created_at >= new Date(new Date(f).getTime() - 60_000).toISOString()) bump(savedSince, sc.user_id); }
   const count = (rows: { [k: string]: unknown }[] | null, key: string) => {
     const m = new Map<string, number>();
     for (const r of rows ?? []) { const k = r[key] as string; m.set(k, (m.get(k) ?? 0) + 1); }
@@ -78,9 +98,12 @@ async function loadAll(): Promise<AdminUserRow[]> {
       displayName: p?.display_name ?? u.user_metadata?.full_name ?? null,
       username: p?.username ?? null,
       avatarUrl: p?.avatar_url ?? null,
-      games: (games.get(u.id) ?? 0) + (onlineGames.get(u.id) ?? 0),
+      games: (games.get(u.id) ?? 0) + (onlineGames.get(u.id) ?? 0) + (localEnds.get(u.id) ?? 0),
       soloGames: games.get(u.id) ?? 0,
       onlineGames: onlineGames.get(u.id) ?? 0,
+      localGames: localEnds.get(u.id) ?? 0,
+      unfinishedGames: Math.max(0, (starts.get(u.id) ?? 0) - (ends.get(u.id) ?? 0)),
+      unsavedSolo: Math.max(0, (soloEnds.get(u.id) ?? 0) - (savedSince.get(u.id) ?? 0)),
       lastGameAt: lastGame.get(u.id) ?? null,
       isOnline: lastSeenAt ? now - new Date(lastSeenAt).getTime() < 60_000 : false,
       lastSeenAt,
