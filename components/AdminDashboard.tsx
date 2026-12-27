@@ -57,6 +57,8 @@ type UserActivity = {
   currentRoom: { code: string; theme: string; players: string[] } | null;
   events: { event_type: string; path: string | null; meta: Record<string, unknown> | null; created_at: string }[];
   counts: { pageViews: number; instagramClicks: number; shares: number };
+  visits?: { from: string; to: string; path: string | null; minutes: number }[];
+  rooms?: { code: string; theme: string; state: string; round: number; rounds: number; at: string; with: string[]; score: number | null; won: boolean | null }[];
 };
 
 type AdminRoom = {
@@ -592,7 +594,8 @@ const MODE_LABEL: Record<string, string> = { solo: "solo", local: "entre potes",
 /** Détail lisible d'une partie dans le parcours : mode, thème, et points à la fin. */
 function gameDetail(e: { event_type: string; meta: Record<string, unknown> | null }) {
   const m = e.meta ?? {}; const mode = MODE_LABEL[String(m.mode)] ?? (m.mode ? String(m.mode) : "");
-  const parts = [mode, m.theme ? String(m.theme) : "", e.event_type === "game_end" && typeof m.points === "number" && m.mode === "solo" ? `${m.points} pts` : ""].filter(Boolean);
+  const withP = Array.isArray(m.players) && m.players.length ? `avec ${(m.players as unknown[]).map(String).join(", ")}` : "";
+  const parts = [mode, m.room ? `salon ${String(m.room)}` : "", m.theme ? String(m.theme) : "", e.event_type === "game_end" && typeof m.points === "number" && m.mode === "solo" ? `${m.points} pts` : "", withP].filter(Boolean);
   return parts.join(" · ");
 }
 
@@ -606,6 +609,7 @@ function eventLabel(type: string) {
     heartbeat: "Actif",
     game_start: "Partie lancée",
     game_end: "Partie terminée",
+    click_tiktok_bio: "TikTok",
   };
   return labels[type] ?? type;
 }
@@ -764,6 +768,46 @@ export function UserActivityModal({ user, onClose }: { user: AdminUser; onClose:
                 </div>
               ) : (
                 <p className="text-xs text-ink-faint">Ne joue pas en ce moment.</p>
+              )}
+
+              {/* Salons : avec qui il a joué, et si la partie est allée au bout */}
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint mb-2 flex items-center gap-1.5"><Gamepad size={12} /> Salons</p>
+                {(activity.rooms ?? []).length === 0 ? (
+                  <p className="text-xs text-ink-faint">Aucun salon enregistré. Un salon quitté avant la fin est effacé au bout de quelques heures.</p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {(activity.rooms ?? []).map((r, i) => (
+                      <div key={i} className="card p-3 text-xs">
+                        <p className="font-medium">
+                          {r.state === "finished" ? "Partie terminée" : r.state === "playing" ? `En partie, manche ${r.round}/${r.rounds}` : "Salon d'attente (partie pas lancée)"}
+                          <span className="text-ink-faint font-mono"> · {r.code} · {dayGroupLabel(r.at)} {new Date(r.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>
+                        </p>
+                        <p className="text-ink-muted mt-0.5">
+                          {themeLabel(r.theme)}{r.score !== null ? ` · ${r.score} pts${r.won ? " · gagnée" : ""}` : ""}
+                        </p>
+                        <p className="text-ink-faint mt-0.5">Avec : {r.with.filter(Boolean).join(", ") || "personne d'autre"}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Visites reconstituées à partir des signaux de présence */}
+              {(activity.visits ?? []).length > 0 && (
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint mb-2 flex items-center gap-1.5"><Radio size={12} /> Présence (7 derniers jours)</p>
+                  <div className="space-y-1 border-l border-white/8 pl-3.5">
+                    {(activity.visits ?? []).map((v, i) => (
+                      <div key={i} className="flex items-center gap-2.5 text-xs py-0.5">
+                        <span className="text-ink-faint shrink-0">{dayGroupLabel(v.from)}</span>
+                        <span className="font-mono shrink-0">{new Date(v.from).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} → {new Date(v.to).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>
+                        <span className="text-ink-faint font-mono truncate">{v.path}</span>
+                        <span className="text-ink-faint ml-auto shrink-0 pl-2">{v.minutes} min</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
 
               {/* Pourquoi le parcours et le compteur peuvent différer */}

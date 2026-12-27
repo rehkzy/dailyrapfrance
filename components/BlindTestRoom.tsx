@@ -16,7 +16,7 @@ import { isSoundbiteTheme } from "@/lib/gimmicks";
 import { randomGage } from "@/lib/gages";
 import { speedBonus } from "@/lib/scoring";
 import { onPresenceCount } from "@/lib/presenceStore";
-import { trackEvent } from "@/lib/track";
+import { trackEvent, track as trackEv } from "@/lib/track";
 import { qcmStageOrder, qcmStageOptions, qcmIsCorrect, type QcmField } from "@/lib/qcmStages";
 import ThemePicker from "@/components/ThemePicker";
 import BrandLoader from "@/components/BrandLoader";
@@ -358,11 +358,14 @@ function BlindTestRoom({
       // de l'ancienne partie, donc plus aucun champ ni bouton QCM ne s'affichait — juste le
       // décompte qui tournait dans le vide.
       if (room.current_round === 0) { setSolves([]); sfx.newGame(); }
+      // Parcours du joueur (back-office) : une partie en salon démarre, avec qui.
+      if (room.current_round === 0) trackEv("game_start", { mode: room.is_party ? "party" : "online", theme: room.theme, room: room.code, rounds: room.rounds, players: players.filter((p) => !p.spectator).map((p) => p.display_name).slice(0, 12) });
       sfx.nextRound();
     } else if (room.status === "finished") {
       sfx.tag();
       // Mémoire de la partie (rivaux, duos) : le serveur recalcule depuis la base.
       void fetch("/api/rooms/result", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId: room.id }) }).catch(() => {});
+      trackEv("game_end", { mode: room.is_party ? "party" : "online", theme: room.theme, room: room.code, rounds: room.rounds, players: players.filter((p) => !p.spectator).map((p) => p.display_name).slice(0, 12) });
       // Score final relu en base : tous les téléphones affichent le même classement, même si
       // l'un d'eux a raté une réponse en temps réel.
       supabase.from("room_round_solves").select("*").eq("room_id", room.id).then(({ data }) => { if (data) setSolves(data as SolveRow[]); });
