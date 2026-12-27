@@ -116,8 +116,17 @@ export default function ResultTicket({
 
           {podium && podium.length > 0 ? (
             <div className="mb-2">
-              <p className="stage-title mb-1">{podium[0].name}</p>
-              <p className="text-ink-muted text-sm">gagne avec {podium[0].score} pts</p>
+              {podium.length > 1 && podium[0].score === podium[1].score ? (
+                <>
+                  <p className="stage-title mb-1">Égalité</p>
+                  <p className="text-ink-muted text-sm">{podium[0].score} pts partout en tête</p>
+                </>
+              ) : (
+                <>
+                  <p className="stage-title mb-1">{podium[0].name}</p>
+                  <p className="text-ink-muted text-sm">gagne avec {podium[0].score} pts</p>
+                </>
+              )}
             </div>
           ) : (
             <div className="flex items-end gap-3 mb-1">

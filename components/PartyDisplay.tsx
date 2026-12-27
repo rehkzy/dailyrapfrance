@@ -226,7 +226,7 @@ export default function PartyDisplay({ code }: { code: string }) {
   const roundSolves = useMemo(() => solves.filter((s) => s.round_index === room?.current_round), [solves, room?.current_round]);
   const applicable = track ? fieldsFor(room?.theme, track) : [];
   const findersFor = (f: FieldKey) => roundSolves.filter((s) => s.field === f).map((s) => players.find((p) => p.user_id === s.user_id)?.display_name).filter((n): n is string => !!n);
-  const gageText = useMemo(() => (room?.gages_enabled ? randomGage(room.gages_intensity) : ""), [room?.status, room?.gages_enabled]); // eslint-disable-line react-hooks/exhaustive-deps
+  const gageText = useMemo(() => (room?.gages_enabled ? randomGage(room.gages_intensity, `${room.id}:${room.tracks?.[0]?.id ?? ""}:${room.tracks?.length ?? 0}`) : ""), [room?.status, room?.gages_enabled]); // eslint-disable-line react-hooks/exhaustive-deps
   const last = ranked.length > 1 ? ranked[ranked.length - 1] : null;
   const progress = room?.status === "playing" ? Math.max(0, Math.min(1, 1 - remaining / roundSecs)) : 0;
 

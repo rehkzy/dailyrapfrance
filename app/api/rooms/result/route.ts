@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/adminAuth";
+import { createHash } from "crypto";
 
 export const dynamic = "force-dynamic";
 
@@ -21,12 +22,19 @@ export async function POST(req: NextRequest) {
 
   const db = adminClient();
   const [{ data: room }, { data: players }, { data: solves }, { data: existing }] = await Promise.all([
-    db.from("rooms").select("id, code, theme, format, is_public, rounds, status").eq("id", roomId).maybeSingle(),
+    db.from("rooms").select("id, code, theme, format, is_public, rounds, status, tracks, round_started_at").eq("id", roomId).maybeSingle(),
     db.from("room_players").select("user_id, display_name, team, spectator").eq("room_id", roomId),
     db.from("room_round_solves").select("user_id, field, bonus").eq("room_id", roomId),
-    db.from("room_results").select("room_id").eq("room_id", roomId).maybeSingle(),
+    Promise.resolve({ data: null }),
   ]);
-  if (existing) return NextResponse.json({ ok: true, already: true });
+  void existing;
+  // Une ligne par PARTIE, pas par salon : la clé est dérivée du salon, de ses extraits et de l'heure de la dernière manche. Avant, la clé
+  // était le salon lui-même, donc une revanche dans le même salon n'était jamais enregistrée.
+  const trackIds = Array.isArray(room?.tracks) ? (room!.tracks as { id?: string | number }[]).map((t) => String(t?.id ?? "")).join(",") : "";
+  const h = createHash("sha1").update(`${roomId}:${trackIds}:${(room as { round_started_at?: string | null } | null)?.round_started_at ?? ""}`).digest("hex");
+  const gameId = `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+  const { data: already } = await db.from("room_results").select("room_id").eq("room_id", gameId).maybeSingle();
+  if (already) return NextResponse.json({ ok: true, already: true });
   if (!room || room.status !== "finished") return NextResponse.json({ error: "not_finished" }, { status: 409 });
   const active = (players ?? []).filter((p) => !p.spectator);
   if (!active.some((p) => p.user_id === user.id)) return NextResponse.json({ error: "not_member" }, { status: 403 });
@@ -48,7 +56,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { error } = await db.from("room_results").insert({
-    room_id: room.id, code: room.code, theme: room.theme, format: room.format ?? null, is_public: !!room.is_public,
+    room_id: gameId, code: room.code, theme: room.theme, format: room.format ?? null, is_public: !!room.is_public,
     rounds: room.rounds ?? 0, players: rows, winner_ids: winners,
   });
   if (error && !/duplicate/i.test(error.message)) {

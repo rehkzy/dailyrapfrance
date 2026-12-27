@@ -76,6 +76,11 @@ const FORMAT_CAPACITY: Record<MatchFormat, number> = { "1v1": 2, "2v2": 4, royal
 const FORMAT_LABEL: Record<MatchFormat, string> = { "1v1": "Duel 1 contre 1", "2v2": "2 contre 2", royale: "Battle royale" };
 type SolveRow = { room_id: string; round_index: number; field: FieldKey; user_id: string; bonus?: number | null };
 
+/** Identifie une partie précise d'un salon (les extraits changent à chaque partie). */
+function seatKey(r: { id: string; tracks?: { id?: string | number }[] | null }): string {
+  return `${r.id}:${r.tracks?.[0]?.id ?? ""}:${r.tracks?.length ?? 0}`;
+}
+
 export type RoomCustom = { title: string; ids: number[]; secs?: number; answer?: "qcm" | "text" };
 export default function BlindTestRoomWrapper(props: {
   user: User;
@@ -146,6 +151,14 @@ function BlindTestRoom({
   const players = useMemo(() => allRows.filter((p) => !p.spectator), [allRows]);
   const spectators = useMemo(() => allRows.filter((p) => !!p.spectator), [allRows]);
   const isSpectator = !!allRows.find((p) => p.user_id === user.id)?.spectator;
+  // Tant qu'on joue (pas en spectateur), on note sa place pour la retrouver après un rechargement.
+  useEffect(() => {
+    if (!room || room.status !== "playing") return;
+    const mine = allRows.find((p) => p.user_id === user.id);
+    if (!mine || mine.spectator) return;
+    try { localStorage.setItem("drf-seat", JSON.stringify({ k: seatKey(room), team: mine.team ?? null })); } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [room?.id, room?.status, room?.current_round, allRows.length]);
   // Comptes certifiés parmi les joueurs (badge à côté du pseudo, comme partout ailleurs)
   const [verifiedIds, setVerifiedIds] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -817,12 +830,19 @@ function BlindTestRoom({
     const already = (existingPlayers ?? []).find((p) => p.user_id === user.id);
     // Partie déjà lancée : on entre en spectateur (classement en direct, chat, réactions),
     // et on joue à la partie suivante. Si on y était déjà joueur, on reprend sa place.
-    const spectator = r.status !== "lobby" && !(already && !already.spectator);
+    // Sa place dans CETTE partie, mémorisée sur l'appareil : un rechargement de page (ou un onglet rouvert
+    // par le téléphone) retirait le joueur du salon, et il revenait en simple spectateur, points perdus.
+    let seat: { k?: string; team?: number | null } | null = null;
+    try { seat = JSON.parse(localStorage.getItem("drf-seat") || "null"); } catch {}
+    const hadSeat = !!seat && seat.k === seatKey(r as RoomRow);
+    const spectator = r.status !== "lobby" && !(already && !already.spectator) && !hadSeat;
     // La colonne `spectator` n'est envoyée que pour un spectateur : si la migration n'est
     // pas passée, les entrées normales (lobby) continuent de marcher.
     const { error: upErr } = await supabase
       .from("room_players")
-      .upsert(spectator ? { room_id: r.id, user_id: user.id, display_name: displayName, spectator: true } : { room_id: r.id, user_id: user.id, display_name: displayName });
+      .upsert(spectator ? { room_id: r.id, user_id: user.id, display_name: displayName, spectator: true }
+        : hadSeat && !already && seat?.team ? { room_id: r.id, user_id: user.id, display_name: displayName, team: seat.team }
+        : { room_id: r.id, user_id: user.id, display_name: displayName });
     if (upErr) {
       setError(spectator ? "Cette partie a déjà commencé." : "Impossible d'entrer dans le salon — réessaie.");
       setBusy(false);
@@ -1230,7 +1250,7 @@ function BlindTestRoom({
 
   const gageText = useMemo(() => {
     if (!room?.gages_enabled) return "";
-    return randomGage(room.gages_intensity);
+    return randomGage(room.gages_intensity, `${room.id}:${room.tracks?.[0]?.id ?? ""}:${room.tracks?.length ?? 0}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [room?.status]);
 

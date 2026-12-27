@@ -26,7 +26,10 @@ export const GAGES_HARD: string[] = [
   "Le groupe choisit ta prochaine réplique de film à réciter.",
 ];
 
-export function randomGage(intensity: "soft" | "hard"): string {
+export function randomGage(intensity: "soft" | "hard", seed?: string): string {
   const pool = intensity === "hard" ? [...GAGES_SOFT, ...GAGES_HARD] : GAGES_SOFT;
+  // Avec une graine (le salon et sa partie), tous les téléphones et la TV tirent LE MÊME gage.
+  // Avant, chaque écran tirait le sien : le perdant avait un gage différent selon le téléphone.
+  if (seed) { let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); } return pool[(h >>> 0) % pool.length]; }
   return pool[Math.floor(Math.random() * pool.length)];
 }
