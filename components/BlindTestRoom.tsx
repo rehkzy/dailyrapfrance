@@ -1518,16 +1518,20 @@ function BlindTestRoom({
         />
       );
     }
-    const ranked = [...players].sort((a, b) => scoreFor(b.user_id) - scoreFor(a.user_id));
+    // À score égal, on classe par pseudo : tous les téléphones affichent le même ordre.
+    const ranked = [...players].sort((a, b) => scoreFor(b.user_id) - scoreFor(a.user_id) || a.display_name.localeCompare(b.display_name));
+    // Égalité en tête : personne ne « gagne » (avant, chaque téléphone annonçait un vainqueur différent).
+    const tieTop = ranked.length > 1 && scoreFor(ranked[0].user_id) === scoreFor(ranked[1].user_id);
     const lastPlace = ranked.length > 1 ? ranked[ranked.length - 1] : null;
     const teamA = players.filter((p) => p.team !== 2).reduce((s, p) => s + scoreFor(p.user_id), 0);
     const teamB = players.filter((p) => p.team === 2).reduce((s, p) => s + scoreFor(p.user_id), 0);
     const myTeam = me?.team === 2 ? 2 : 1;
     const myScore = scoreFor(user.id);
-    const iWon = ranked[0]?.user_id === user.id;
+    const iWon = !tieTop && ranked[0]?.user_id === user.id;
     const won2v2 = room.format === "2v2" && teamA !== teamB && (teamA > teamB ? 1 : 2) === myTeam;
     const headlineTitle =
-      room.format === "1v1" && ranked[0] ? (iWon ? "Tu as gagné le duel." : `${ranked[0].display_name} remporte le duel.`)
+      room.format !== "2v2" && tieTop ? "Égalité."
+      : room.format === "1v1" && ranked[0] ? (iWon ? "Tu as gagné le duel." : `${ranked[0].display_name} remporte le duel.`)
       : room.format === "2v2" ? (teamA === teamB ? "Égalité." : won2v2 ? "Ton équipe a gagné." : "L'autre équipe l'emporte.")
       : iWon ? "Tu gagnes." : `${ranked[0]?.display_name ?? "Quelqu'un"} gagne.`;
     const outcomes: RoundOutcome[] = room.tracks.map((t, i) => {
@@ -1540,7 +1544,7 @@ function BlindTestRoom({
     if (isSpectator) chips.push({ label: "👀 Tu as regardé — tu joues à la prochaine", strong: true });
     else chips.push({ label: `${ranked.findIndex((p) => p.user_id === user.id) + 1}e sur ${ranked.length}`, strong: iWon });
     if (ranked[1] && iWon) chips.push({ label: `${myScore - scoreFor(ranked[1].user_id)} pts d'avance sur ${ranked[1].display_name}` });
-    if (!iWon && ranked[0]) chips.push({ label: `${scoreFor(ranked[0].user_id) - myScore} pts derrière ${ranked[0].display_name}` });
+    if (!iWon && ranked[0] && !(tieTop && myScore === scoreFor(ranked[0].user_id))) chips.push({ label: `${scoreFor(ranked[0].user_id) - myScore} pts derrière ${ranked[0].display_name}` });
     const themeLabelFinal = THEME_OPTIONS.find((t) => t.id === room.theme)?.label.replace(/^Blind Test /i, "") ?? room.theme;
     return (
       <div className="max-w-lg mx-auto">
