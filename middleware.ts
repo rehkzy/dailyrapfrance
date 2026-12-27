@@ -50,6 +50,16 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 
   let response = NextResponse.next({ request });
 
+  // Visiteur sans session (la grande majorité du trafic) : rien à rafraîchir, donc aucun
+  // appel à Supabase. On garde seulement le parrainage et le journal de visite.
+  const hasSession = request.cookies.getAll().some((c) => /^sb-.*-auth-token/.test(c.name));
+  if (!hasSession) {
+    const refOnly = captureReferral(request, event);
+    if (refOnly) response.cookies.set(refOnly);
+    event.waitUntil(logVisit(request));
+    return response;
+  }
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -81,5 +91,9 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.svg$).*)"],
+  // Ne passent PAS par ce code : les appels /api (chaque route vérifie elle-même la session),
+  // les fichiers de Next et tous les fichiers statiques (images, polices, scripts…). Avant, chaque
+  // image d'une page le déclenchait : c'est ce qui consommait le plus de temps de calcul.
+  // /audio/* y passe toujours (protection contre le téléchargement direct).
+  matcher: ["/((?!api/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp|avif|gif|ico|woff|woff2|ttf|otf|css|js|map|txt|xml|json|webmanifest)$).*)"],
 };

@@ -14,7 +14,19 @@
  * `keepalive: true` garantit l'envoi même si l'utilisateur quitte la page juste après
  * le clic (ex. clic sur un lien externe comme Instagram).
  */
+/** Un joueur connecté a un cookie de session Supabase ; sans lui le serveur ignorerait l'appel de toute façon. */
+function hasSession(): boolean {
+  try {
+    if (/(?:^|;\s*)sb-[^=;]*-auth-token/.test(document.cookie)) return true;
+    for (let i = 0; i < localStorage.length; i++) if (/^sb-.*-auth-token/.test(localStorage.key(i) ?? "")) return true;
+  } catch {}
+  return false;
+}
+
 export function track(eventType: string, meta?: Record<string, unknown>) {
+  // Visiteur non connecté : aucun appel. Avant, chaque visiteur anonyme appelait le serveur
+  // à chaque page et toutes les 25 s pour rien, ce qui consommait du temps de calcul.
+  if (!hasSession()) return;
   try {
     fetch("/api/track", {
       method: "POST",

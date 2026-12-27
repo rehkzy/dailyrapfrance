@@ -50,7 +50,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   for (const v of visits) v.minutes = Math.max(1, Math.round((new Date(v.to).getTime() - new Date(v.from).getTime()) / 60_000));
 
   const lastSeenAt = profile?.last_seen_at ?? null;
-  const isOnline = lastSeenAt ? Date.now() - new Date(lastSeenAt).getTime() < 60_000 : false;
+  const isOnline = lastSeenAt ? Date.now() - new Date(lastSeenAt).getTime() < 130_000 : false;
 
   return NextResponse.json({
     isOnline,

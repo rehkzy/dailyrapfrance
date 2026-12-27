@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Les blind tests créés par les joueurs et rendus publics : anniversaires, soirées, spécial artiste… Joue-les gratuitement, ou crée le tien.",
   alternates: { canonical: "https://dailyrapfrance.best/blindtests" },
 };
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function CommunityPage() {
   const supabase = await createClient();

@@ -14,7 +14,7 @@ export const metadata = {
   alternates: { canonical: "https://dailyrapfrance.best/blindtest/defi" },
 };
 
-export const revalidate = 30;
+export const revalidate = 120;
 
 function isWeekKey(v: string | undefined): v is string {
   return !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);

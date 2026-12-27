@@ -20,7 +20,7 @@ import HelpTip from "@/components/HelpTip";
 import ShareProfileCard from "@/components/ShareProfileCard";
 import { configToSearch, DEFAULT_CONFIG } from "@/lib/presets";
 
-export const revalidate = 30;
+export const revalidate = 120;
 
 export async function generateMetadata({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;

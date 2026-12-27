@@ -13,9 +13,9 @@ import { track } from "@/lib/track";
  *   <ActivityTracker />
  *
  * - Envoie un événement "page_view" à chaque changement de page.
- * - Envoie un "heartbeat" toutes les 25 secondes tant que l'onglet reste ouvert,
+ * - Envoie un "heartbeat" toutes les 60 secondes tant que l'onglet est à l'écran,
  *   ce qui permet au back-office de savoir qui est "en ligne maintenant" (dernière
- *   activité de moins de ~1 minute).
+ *   activité de moins de ~2 minutes).
  * - Ne fait rien si personne n'est connecté (géré côté serveur par /api/track).
  */
 export default function ActivityTracker() {
@@ -26,7 +26,8 @@ export default function ActivityTracker() {
   }, [pathname]);
 
   useEffect(() => {
-    const interval = setInterval(() => track("heartbeat"), 25_000);
+    // Une fois par minute, et seulement si l'onglet est à l'écran (pas en arrière-plan).
+    const interval = setInterval(() => { if (document.visibilityState === "visible") track("heartbeat"); }, 60_000);
     return () => clearInterval(interval);
   }, []);
 

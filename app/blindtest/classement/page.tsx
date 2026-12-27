@@ -26,7 +26,7 @@ export const metadata = {
   alternates: { canonical: "https://dailyrapfrance.best/blindtest/classement" },
 };
 
-export const revalidate = 60;
+export const revalidate = 180;
 
 /*
  * Classement — blind test uniquement (seul jeu du site). L'ancien sélecteur

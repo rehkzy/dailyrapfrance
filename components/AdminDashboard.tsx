@@ -115,7 +115,7 @@ export function OverviewTab() {
         <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint">Vue d&apos;ensemble</p>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <StatCard Icon={Users} label="Comptes" value={t.users} sub={`+${t.users7d} sur 7 j · +${t.users30d} sur 30 j`} />
-          <StatCard Icon={Radio} label="En ligne maintenant" value={t.onlineNow} sub="activité < 1 min" />
+          <StatCard Icon={Radio} label="En ligne maintenant" value={t.onlineNow} sub="activité < 2 min" />
           <StatCard Icon={Gamepad2} label="Parties jouées" value={t.games} sub={`+${t.games7d} sur 7 j`} />
           <StatCard Icon={Radio} label="Salons en cours" value={t.roomsActive} sub="lobby + en partie" />
           <StatCard Icon={Heart} label="Amitiés" value={t.friendships} sub={`moy. ${t.avgPoints14d} pts / partie (14 j)`} />

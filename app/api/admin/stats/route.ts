@@ -62,7 +62,7 @@ export async function GET() {
       .order("last_seen_at", { ascending: false })
       .limit(12),
     // En ligne "maintenant" au sens strict : activité dans la dernière minute.
-    db.from("profiles").select("id", { count: "exact", head: true }).gte("last_seen_at", iso(60_000)),
+    db.from("profiles").select("id", { count: "exact", head: true }).gte("last_seen_at", iso(130_000)),
     db.from("profiles").select("id", { count: "exact", head: true }).eq("verified", false).not("verification_requested_at", "is", null),
     db.from("profiles").select("id", { count: "exact", head: true }).eq("verified", true),
     db.from("custom_blindtests").select("id", { count: "exact", head: true }).eq("is_public", true),
@@ -120,7 +120,7 @@ export async function GET() {
     topScores: topScores.data ?? [],
     recentlyOnline: (recentlyOnline.data ?? []).map((u) => ({
       ...u,
-      isOnline: u.last_seen_at ? now - new Date(u.last_seen_at).getTime() < 60_000 : false,
+      isOnline: u.last_seen_at ? now - new Date(u.last_seen_at).getTime() < 130_000 : false,
     })),
   });
 }

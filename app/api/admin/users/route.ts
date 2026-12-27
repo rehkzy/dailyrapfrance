@@ -105,7 +105,7 @@ async function loadAll(): Promise<AdminUserRow[]> {
       unfinishedGames: Math.max(0, (starts.get(u.id) ?? 0) - (ends.get(u.id) ?? 0)),
       unsavedSolo: Math.max(0, (soloEnds.get(u.id) ?? 0) - (savedSince.get(u.id) ?? 0)),
       lastGameAt: lastGame.get(u.id) ?? null,
-      isOnline: lastSeenAt ? now - new Date(lastSeenAt).getTime() < 60_000 : false,
+      isOnline: lastSeenAt ? now - new Date(lastSeenAt).getTime() < 130_000 : false,
       lastSeenAt,
       verified: !!p?.verified,
       verificationRequestedAt: p?.verification_requested_at ?? null,
