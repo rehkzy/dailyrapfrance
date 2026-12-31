@@ -8,7 +8,8 @@ import { SITE } from "@/lib/seo";
 import { EXTRA_ARTIST_SLUGS } from "@/lib/themes";
 import { THEME_ARTISTS } from "@/lib/themeSources";
 import { ARTISTS, findArtist, findArtistByName, formatDuration, formatFans } from "@/lib/artists";
-import { resolveArtist, artistTopTracksFull, artistAlbums, artistRelated } from "@/lib/deezerArtist";
+import { resolveArtist, artistTopTracksFull, artistAlbums, artistRelated, albumLabel } from "@/lib/deezerArtist";
+import { artistFaq, faqKeywords } from "@/lib/artistFaq";
 import { jsonLd as toJsonLd } from "@/lib/jsonld";
 import TrackPreviewList from "@/components/TrackPreviewList";
 import ArtistTop from "@/components/ArtistTop";
@@ -53,8 +54,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!a) return {};
   const url = `${SITE}/artistes/${a.slug}`;
   const w = getWiki(a.slug);
-  const title = `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`;
-  const description = `${a.name}${w?.desc ? `, ${w.desc.replace(/\s*\([^)]*\)/g, "")}` : ""} : sa fiche (âge, origine, vrai nom), son actu récente, ses 10 titres les plus écoutés et tous ses albums. Et le blind test ${a.name}, gratuit.`;
+  // Le titre reprend les mots que les gens ajoutent au nom (« âge », « vrai nom », « label »…), seulement si la page y répond.
+  const qa = artistFaq({ name: a.name, wiki: w, labels: labelsOf(a.slug), lastLabel: null, certifs: null, fans: null, topTrack: null, albums: 0, firstAlbum: null, lastAlbum: null, firstReleaseYear: null });
+  const kw = faqKeywords(qa);
+  const title = kw.length >= 2 ? `${a.name} : ${kw.join(", ")}, biographie et meilleurs sons (${YEAR})` : `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`;
+  const pick = (k: string) => qa.find((x) => x.key === k)?.a ?? "";
+  const lb = labelsOf(a.slug);
+  const lead = [pick("age"), pick("nom").split(". ")[0] && `${pick("nom").split(". ")[0]}.`, lb && `Label : ${lb.now.label}.`].filter(Boolean).join(" ");
+  const description = lead
+    ? `${lead} Sa biographie, son actu, ses 10 titres les plus écoutés, ses albums et le blind test ${a.name}.`.slice(0, 300)
+    : `${a.name}${w?.desc ? `, ${w.desc.replace(/\s*\([^)]*\)/g, "")}` : ""} : sa fiche, son actu récente, ses 10 titres les plus écoutés et tous ses albums. Et le blind test ${a.name}, gratuit.`;
   return {
     title,
     description,
@@ -115,6 +124,16 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
     lastAlbum: chrono.length ? { title: chrono[chrono.length - 1].title, year: chrono[chrono.length - 1].releaseDate.slice(0, 4) } : null,
   }) : [];
   const genres = wiki ? cleanGenres(wiki) : [];
+  // Questions fréquentes (âge, vrai nom, origine, label…) : une réponse par fait connu, rien d'autre.
+  const lastLabelName = !labels && latest ? await albumLabel(latest.id) : null;
+  const qa = artistFaq({
+    name: a.name, wiki, labels, certifs,
+    lastLabel: lastLabelName && latest ? { label: lastLabelName, release: latest.title, year: latest.releaseDate.slice(0, 4) } : null,
+    fans: artist?.nb_fan ?? null, topTrack: tracks[0]?.title ?? null, albums: chrono.length, firstReleaseYear: firstYear,
+    firstAlbum: chrono[0] ? { title: chrono[0].title, year: chrono[0].releaseDate.slice(0, 4) } : null,
+    lastAlbum: chrono.length ? { title: chrono[chrono.length - 1].title, year: chrono[chrono.length - 1].releaseDate.slice(0, 4) } : null,
+  });
+  const headline = faqKeywords(qa).length >= 2 ? `${a.name} : ${faqKeywords(qa).join(", ")}, biographie et meilleurs sons (${YEAR})` : `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`;
   const facts: [string, string][] = wiki ? ([
     ["Nom de naissance", wiki.kind === "person" ? wiki.birthName : null],
     ["Naissance", wiki.kind === "person" ? [frDate(wiki.born), wiki.birthPlace].filter(Boolean).join(", ") : null],
@@ -172,7 +191,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
       {
         "@type": "Article",
         "@id": `${url}#article`,
-        headline: `${a.name} : biographie, actu, meilleurs sons et discographie (${YEAR})`,
+        headline,
         inLanguage: "fr-FR",
         dateModified: new Date().toISOString().slice(0, 10),
         author: { "@id": `${SITE}/#florian` },
@@ -184,6 +203,7 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
         "@type": "FAQPage",
         "@id": `${url}#faq`,
         mainEntity: [
+          ...qa.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
           { "@type": "Question", name: `Quel est le son le plus écouté de ${a.name} ?`, acceptedAnswer: { "@type": "Answer", text: tracks[0] ? `D'après les écoutes Deezer, le titre le plus populaire de ${a.name} est « ${tracks[0].title} »${tracks[0].album && tracks[0].album.toLowerCase() !== tracks[0].title.toLowerCase() ? ` (album ${tracks[0].album})` : ""}. Le classement complet des 10 sons les plus écoutés est mis à jour chaque jour sur cette page.` : `Le classement des sons les plus écoutés de ${a.name} est mis à jour chaque jour sur cette page, d'après les écoutes Deezer.` } },
           { "@type": "Question", name: `Comment jouer au blind test ${a.name} ?`, acceptedAnswer: { "@type": "Answer", text: `Sur dailyrapfrance.best, choisis le thème « Blind Test ${a.name} » : un extrait démarre, tu dois retrouver le titre (et le featuring s'il y en a un) le plus vite possible. Gratuit, en solo, entre potes ou en ligne.` } },
         ],
@@ -424,6 +444,19 @@ export default async function ArtistPage({ params }: { params: Promise<{ slug: s
                 },
               ]}
             />
+
+            {qa.length > 0 && (
+              <section id="questions" aria-labelledby="qa-title" className="fiche-qa">
+                <h2 id="qa-title" className="fiche-h">Questions fréquentes sur {a.name}</h2>
+                {qa.map((x) => (
+                  <details key={x.key}>
+                    <summary><h3>{x.q}</h3></summary>
+                    <p>{x.a}</p>
+                  </details>
+                ))}
+                {wiki && <p className="fiche-qa-src">Sources : <a href={`https://www.wikidata.org/wiki/${wiki.qid}`} target="_blank" rel="noopener noreferrer nofollow">Wikidata</a> pour l&apos;identité, crédits des sorties pour les labels, SNEP pour les certifications, Deezer pour la discographie.</p>}
+              </section>
+            )}
           </div>
 
           {/* Fiche d'identité : toujours visible à droite sur ordinateur, sous la bio sur téléphone */}

@@ -1,6 +1,42 @@
 {
  "generatedAt": "2026-12-25",
  "artists": {
+  "113": {
+   "qid": "Q170549",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "113 (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Rim'K",
+    "Mokobé",
+    "AP"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
   "jul": {
    "qid": "Q16730480",
    "kind": "person",
@@ -845,7 +881,7 @@
     "precision": 11
    },
    "died": null,
-   "birthPlace": "Hôpital privé de l'Ouest Parisien",
+   "birthPlace": null,
    "formed": null,
    "formedAt": null,
    "ended": null,
@@ -3191,6 +3227,10075 @@
    "tiktok": null,
    "youtube": null,
    "spotify": null
+  },
+  "100-blaze": {
+   "qid": "Q124074055",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "13-block": {
+   "qid": "Q85852549",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "13 Block",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "1plike140": {
+   "qid": "Q130218383",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "1PLIKÉ140",
+   "birthName": null,
+   "born": {
+    "t": "2001-04-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Clamart",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Comores"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "2-metres": {
+   "qid": "Q136789947",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "2l": {
+   "qid": "Q138491891",
+   "kind": "person",
+   "desc": "rappeuse française",
+   "wikipedia": "2L (rappeuse)",
+   "birthName": null,
+   "born": {
+    "t": "2002-12-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "2zer": {
+   "qid": "Q114805055",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "2zer Washington",
+   "birthName": null,
+   "born": {
+    "t": "1991-01-00",
+    "precision": 10
+   },
+   "died": null,
+   "birthPlace": "20e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "S-Crew"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "404billy": {
+   "qid": "Q130387835",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "404Billy",
+   "birthName": null,
+   "born": {
+    "t": "1995-01-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Seine-Maritime",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "47ter": {
+   "qid": "Q85852558",
+   "kind": "group",
+   "desc": "groupe de musique, français",
+   "wikipedia": "47Ter",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "4keus": {
+   "qid": "Q55595308",
+   "kind": "group",
+   "desc": "groupe de rap Français",
+   "wikipedia": "4Keus",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Tiakola"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "7-toun": {
+   "qid": "Q114713317",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": "عبد العليم بن رابح",
+   "born": {
+    "t": "1987-12-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "7ari": {
+   "qid": "Q118565304",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1998-04-13",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Rabat",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "7liwa": {
+   "qid": "Q54869322",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": "7liwa",
+   "birthName": null,
+   "born": {
+    "t": "1996-01-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "8ruki": {
+   "qid": "Q141446546",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "8ruki",
+   "birthName": null,
+   "born": {
+    "t": "1994-01-01",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "abou-debeing": {
+   "qid": "Q60965493",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine ivoirienne",
+   "wikipedia": "Abou Debeing",
+   "birthName": "Abou Kevin Kamara",
+   "born": {
+    "t": "1989-04-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "15e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "akhenaton": {
+   "qid": "Q417651",
+   "kind": "person",
+   "desc": "rappeur français d'origine italienne",
+   "wikipedia": "Akhenaton (rappeur)",
+   "birthName": "Philippe Fragione",
+   "born": {
+    "t": "1968-09-17",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "3e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1988-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "361 Records"
+   ],
+   "genres": [
+    "hip-hop",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "IAM"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "aladin-135": {
+   "qid": "Q124081291",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "alibi-montana": {
+   "qid": "Q2836466",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Alibi Montana",
+   "birthName": null,
+   "born": {
+    "t": "1978-01-01",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "La Courneuve",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "alkpote": {
+   "qid": "Q2829362",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Alkpote",
+   "birthName": null,
+   "born": {
+    "t": "1981-02-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "10ᵉ arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Néochrome"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Unité 2 Feu"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "alliance-ethnik": {
+   "qid": "Q847180",
+   "kind": "group",
+   "desc": "groupe de hip hop, français",
+   "wikipedia": "Alliance Ethnik",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "K-mel",
+    "Guts",
+    "Crazy B",
+    "Faster Jay"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "alpha-5-20": {
+   "qid": "Q86853877",
+   "kind": "person",
+   "desc": "rappeur et acteur sénégalais actif en France",
+   "wikipedia": "Alpha 5.20",
+   "birthName": null,
+   "born": {
+    "t": "1977-08-00",
+    "precision": 10
+   },
+   "died": null,
+   "birthPlace": "Dakar",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Sénégal"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "alrima": {
+   "qid": "Q124070003",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": null,
+   "birthName": "Faouzi Sadouki",
+   "born": {
+    "t": "1993-08-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Arpajon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "am-la-scampia": {
+   "qid": "Q124074058",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "amk": {
+   "qid": "Q127180122",
+   "kind": "person",
+   "desc": "rappeur, auteur-compositeur-interprète français",
+   "wikipedia": "AMK (rappeur)",
+   "birthName": "Joachim Amoko",
+   "born": {
+    "t": "1996-10-17",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "15e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "gangsta rap",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "antes-madzes": {
+   "qid": "Q124425483",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Antes & Madzes",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ap-du-113": {
+   "qid": "Q4653445",
+   "kind": "person",
+   "desc": "rappeur français, membre de 113",
+   "wikipedia": "AP (rappeur)",
+   "birthName": "Yohann Duport",
+   "born": {
+    "t": "1978-04-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Créteil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "113"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "arma-jackson": {
+   "qid": "Q125753319",
+   "kind": "person",
+   "desc": "rappeur et chanteur suisse",
+   "wikipedia": "Arma Jackson",
+   "birthName": null,
+   "born": {
+    "t": "1995-01-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Lausanne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "arsenik": {
+   "qid": "Q3577106",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Ärsenik",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Virgin Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Lino",
+    "Calbo"
+   ],
+   "memberOf": [
+    "Bisso Na Bisso"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ashe-22": {
+   "qid": "Q123819509",
+   "kind": "person",
+   "desc": "rappeur franco-algérien",
+   "wikipedia": "Ashe 22",
+   "birthName": null,
+   "born": {
+    "t": "1996-12-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bab El Oued",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2018-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Algérie",
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "UK drill"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "assassin": {
+   "qid": "Q957160",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Assassin (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "1985-00-00",
+    "precision": 9
+   },
+   "formedAt": "18e arrondissement de Paris",
+   "ended": null,
+   "activeFrom": {
+    "t": "1987-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Rockin' Squat",
+    "Solo",
+    "DJ Clyde",
+    "Doctor L"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ateyaba": {
+   "qid": "Q16646093",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Ateyaba",
+   "birthName": null,
+   "born": {
+    "t": "1989-10-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Narbonne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2008-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "atk": {
+   "qid": "Q2819539",
+   "kind": "group",
+   "desc": null,
+   "wikipedia": "ATK (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Cyanure",
+    "Tacteel"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "b-b-jacques": {
+   "qid": "Q131390220",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "B.B. Jacques",
+   "birthName": null,
+   "born": {
+    "t": "1998-02-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Asnières-sur-Seine",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "barack-adama": {
+   "qid": "Q2824068",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-sénégalais",
+   "wikipedia": null,
+   "birthName": "Adama Diallo",
+   "born": {
+    "t": "1985-12-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "9e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Sénégal"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop",
+    "hip-hop français",
+    "rhythm and blues",
+    "pop rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sexion d'Assaut"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "batbat": {
+   "qid": "Q136789967",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "beat-de-boul": {
+   "qid": "Q2892921",
+   "kind": "group",
+   "desc": "label discographique et collectif de hip-hop français",
+   "wikipedia": "Beat de Boul",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Sages Poètes de la Rue"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "beendo-z": {
+   "qid": "Q113660993",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Beendo Z",
+   "birthName": "Jordy Mbvoumin",
+   "born": {
+    "t": "1998-03-17",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Dunkerque",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2020-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "bekar": {
+   "qid": "Q125352862",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Bekar",
+   "birthName": null,
+   "born": {
+    "t": "1998-01-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Madrid",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Panenka Music"
+   ],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ben-plg": {
+   "qid": "Q124513009",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "BEN plg",
+   "birthName": null,
+   "born": {
+    "t": "1992-01-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villeneuve-d'Ascq",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "benab": {
+   "qid": "Q108800519",
+   "kind": "person",
+   "desc": "chanteur et rappeur français",
+   "wikipedia": "Benab",
+   "birthName": "Youness Benabdelouahed",
+   "born": {
+    "t": "1995-08-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villepinte",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "benash": {
+   "qid": "Q36696820",
+   "kind": "person",
+   "desc": "rappeur et chanteur camerounais",
+   "wikipedia": "Benash",
+   "birthName": null,
+   "born": {
+    "t": "1994-02-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Douala",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Cameroun"
+   ],
+   "labels": [
+    "92I"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "benjamin-epps": {
+   "qid": "Q107301426",
+   "kind": "person",
+   "desc": "rappeur gabonais actif en France",
+   "wikipedia": "Benjamin Epps",
+   "birthName": null,
+   "born": {
+    "t": "1996-04-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Libreville",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Gabon"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "bilouki": {
+   "qid": "Q136789931",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "biwai": {
+   "qid": "Q135112289",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Échirolles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "black-kent": {
+   "qid": "Q127214",
+   "kind": "person",
+   "desc": "musicien ivoirien",
+   "wikipedia": "Black Kent",
+   "birthName": null,
+   "born": {
+    "t": "1985-05-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Abidjan",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Côte d'Ivoire"
+   ],
+   "labels": [
+    "Warner Music France"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "black-m": {
+   "qid": "Q2905414",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-guinéen",
+   "wikipedia": "Black M",
+   "birthName": null,
+   "born": {
+    "t": "1984-12-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Guinée"
+   ],
+   "labels": [
+    "TF1 Musique",
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sexion d'Assaut"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "bolemvn": {
+   "qid": "Q107719099",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Bolémvn",
+   "birthName": null,
+   "born": {
+    "t": "1996-11-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Mantes-la-Jolie",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "brasco": {
+   "qid": "Q2923917",
+   "kind": "person",
+   "desc": "chanteur français",
+   "wikipedia": "Brasco",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Guadeloupe",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2005-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "brav": {
+   "qid": "Q22248765",
+   "kind": "person",
+   "desc": "rappeur et chanteur français originaire du quartier Mont-Gaillard au Havre",
+   "wikipedia": "Brav",
+   "birthName": null,
+   "born": {
+    "t": "1982-08-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Havre",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Din Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "brulux": {
+   "qid": "Q127033698",
+   "kind": "person",
+   "desc": "rappeur franco-tunisien",
+   "wikipedia": "Brulux",
+   "birthName": "Hedi Chabar",
+   "born": {
+    "t": "1985-10-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Tunisie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "bu-hi": {
+   "qid": "Q124893773",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Bushi (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "2000-02-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Lyon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "busta-flex": {
+   "qid": "Q2928775",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Busta Flex",
+   "birthName": "Valéry François",
+   "born": {
+    "t": "1977-09-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Soisy-sous-Montmorency",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "caballero": {
+   "qid": "Q30731393",
+   "kind": "person",
+   "desc": "rappeur et chanteur espagnol",
+   "wikipedia": "Caballero (rappeur)",
+   "birthName": "Caballero Artur Mañas",
+   "born": {
+    "t": "1988-11-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Barcelone",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2007-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Espagne"
+   ],
+   "labels": [
+    "Polydor Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Caballero & JeanJass"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "caballero-jeanjass": {
+   "qid": "Q120979702",
+   "kind": "group",
+   "desc": "duo de rappeurs",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [
+    "Caballero",
+    "JeanJass"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "canardo": {
+   "qid": "Q2936160",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Canardo (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1984-09-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Trappes",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "carbonne": {
+   "qid": "Q125906282",
+   "kind": "person",
+   "desc": "chanteur et rappeur français",
+   "wikipedia": "Carbonne (chanteur)",
+   "birthName": null,
+   "born": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Montpellier",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "casus-belli": {
+   "qid": "Q60690989",
+   "kind": "person",
+   "desc": "auteur-compositeur-interprète français",
+   "wikipedia": "Sylvain Hagopian",
+   "birthName": null,
+   "born": {
+    "t": "1979-05-18",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Clermont-Ferrand",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "cheu-b": {
+   "qid": "Q131728012",
+   "kind": "person",
+   "desc": "rappeur français d'origine ivoirienne",
+   "wikipedia": "Cheu-B",
+   "birthName": null,
+   "born": {
+    "t": "1995-10-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "chicaille-argente": {
+   "qid": "Q137778825",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "2005-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "chiens-de-paille": {
+   "qid": "Q1072475",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Chiens de paille (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "361 Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "chilla": {
+   "qid": "Q55078052",
+   "kind": "person",
+   "desc": "chanteuse de rap franco-malgache",
+   "wikipedia": "Chilla (chanteuse)",
+   "birthName": "Maréva Ranarivelo",
+   "born": {
+    "t": "1994-04-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Genolier",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2016-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Madagascar"
+   ],
+   "labels": [
+    "Capitol Music France"
+   ],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "cinco": {
+   "qid": "Q131137004",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Cinco (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1997-01-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Choisy-le-Roi",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "columbine": {
+   "qid": "Q30232600",
+   "kind": "group",
+   "desc": "collectif de rap français rennais",
+   "wikipedia": "Columbine (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Universal Music Group"
+   ],
+   "genres": [
+    "hip-hop français",
+    "cloud rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "coyote-jo-bastard": {
+   "qid": "Q131579843",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Coyote Jo Bastard",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "cyclope-l-heritier": {
+   "qid": "Q131415877",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2024-08-27",
+    "precision": 11
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "d-ace": {
+   "qid": "Q42349707",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1993-11-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Brest",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap",
+    "hip-hop",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "da-uzi": {
+   "qid": "Q86735855",
+   "kind": "person",
+   "desc": "rappeur français d'origine kino-congolaise",
+   "wikipedia": "Da Uzi",
+   "birthName": "Davy Ngoma Di Malonda",
+   "born": {
+    "t": "1992-08-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Angers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dabs": {
+   "qid": "Q124081300",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dadinho": {
+   "qid": "Q124074069",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "danyl": {
+   "qid": "Q126597870",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-algérien",
+   "wikipedia": "Danyl",
+   "birthName": null,
+   "born": {
+    "t": "1998-10-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Maurice",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "deen-burbigo": {
+   "qid": "Q30114613",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Deen Burbigo",
+   "birthName": null,
+   "born": {
+    "t": "1987-07-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "L'Entourage"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "demi-portion": {
+   "qid": "Q24578944",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Demi Portion",
+   "birthName": "Rachid Daif",
+   "born": {
+    "t": "1983-09-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Sète",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap politique"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "demon-one": {
+   "qid": "Q2205546",
+   "kind": "person",
+   "desc": "rappeur et acteur franco-algérien",
+   "wikipedia": "Demon One",
+   "birthName": "Hakim Sid",
+   "born": {
+    "t": "1975-07-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Choisy-le-Roi",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Intouchable"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "denzo": {
+   "qid": "Q124081303",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "despo-rutti": {
+   "qid": "Q3024562",
+   "kind": "person",
+   "desc": "rappeur congolais",
+   "wikipedia": "Despo Rutti",
+   "birthName": null,
+   "born": {
+    "t": "1982-06-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1999-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "République démocratique du Congo"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "di-meh": {
+   "qid": "Q85709225",
+   "kind": "person",
+   "desc": "rappeur suisse",
+   "wikipedia": "Di-Meh",
+   "birthName": null,
+   "born": {
+    "t": "1995-06-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Genève",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "diam-s": {
+   "qid": "Q242005",
+   "kind": "person",
+   "desc": "rappeuse et chanteuse française",
+   "wikipedia": "Diam's",
+   "birthName": "Μελανί Γεωργιάδης",
+   "born": {
+    "t": "1980-07-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Nicosie",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "EMI"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dibson": {
+   "qid": "Q124081307",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "diddi-trix": {
+   "qid": "Q131579819",
+   "kind": "person",
+   "desc": "rappeur français d'origine congolaise",
+   "wikipedia": "Diddi Trix",
+   "birthName": null,
+   "born": {
+    "t": "1997-01-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Arras",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dika": {
+   "qid": "Q124081311",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dinor-rdt": {
+   "qid": "Q124070019",
+   "kind": "person",
+   "desc": "rappeur et footballeur franco-marocain",
+   "wikipedia": "Dinor Rdt",
+   "birthName": null,
+   "born": {
+    "t": "2002-02-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "14e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dj-kayz": {
+   "qid": "Q18066876",
+   "kind": "person",
+   "desc": "disc-jockey franco-algérien",
+   "wikipedia": "DJ Kayz",
+   "birthName": null,
+   "born": {
+    "t": "1979-10-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Dreux",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "doc-gyneco": {
+   "qid": "Q1233700",
+   "kind": "person",
+   "desc": "rappeur, chanteur et auteur-compositeur-interprète français",
+   "wikipedia": "Doc Gynéco",
+   "birthName": null,
+   "born": {
+    "t": "1974-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Clichy-sous-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Virgin France S.A.",
+    "Archambault",
+    "Mercury Records"
+   ],
+   "genres": [
+    "hip-hop français",
+    "gangsta funk",
+    "soul",
+    "reggae"
+   ],
+   "members": [],
+   "memberOf": [
+    "Secteur Ä",
+    "Ministère A.M.E.R.",
+    "La Clinique"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "don-bigg": {
+   "qid": "Q3035728",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": "Don Bigg",
+   "birthName": null,
+   "born": {
+    "t": "1983-10-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "don-choa": {
+   "qid": "Q3035752",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Don Choa",
+   "birthName": null,
+   "born": {
+    "t": "1974-08-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Toulouse",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Fonky Family"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "doria": {
+   "qid": "Q109154744",
+   "kind": "person",
+   "desc": "rappeuse française",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1996-01-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Nanterre",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "dr-yaro-la-folie": {
+   "qid": "Q131148683",
+   "kind": "group",
+   "desc": "duo de chanteurs français",
+   "wikipedia": "Dr. Yaro & La Folie",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2018-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Play Two"
+   ],
+   "genres": [
+    "rap"
+   ],
+   "members": [
+    "Dr. Yaro"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "driks": {
+   "qid": "Q116810580",
+   "kind": "person",
+   "desc": "chanteur et rappeur français",
+   "wikipedia": "Driks",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "La Courneuve",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Rec. 118"
+   ],
+   "genres": [
+    "pop",
+    "rhythm and blues"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "dtf": {
+   "qid": "Q85853058",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "DTF (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "edge": {
+   "qid": "Q113835338",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Edge (rappeur)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "el-matador": {
+   "qid": "Q3050055",
+   "kind": "person",
+   "desc": "rappeur français d'origine algérienne",
+   "wikipedia": "El Matador (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1982-06-17",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Reims",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "elams": {
+   "qid": "Q109007308",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-comorien",
+   "wikipedia": "Elams",
+   "birthName": null,
+   "born": {
+    "t": "1994-01-18",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "14e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Comores"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "elh-kmer": {
+   "qid": "Q22918912",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Elh Kmer",
+   "birthName": null,
+   "born": {
+    "t": "1995-11-12",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Yaoundé",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "empty7": {
+   "qid": "Q125850515",
+   "kind": "group",
+   "desc": "rappeur et compositeur suisse",
+   "wikipedia": "Empty7",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "fababy": {
+   "qid": "Q16232096",
+   "kind": "person",
+   "desc": "rappeur franco-ivoirien",
+   "wikipedia": "Fababy",
+   "birthName": null,
+   "born": {
+    "t": "1988-01-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Banlieue Sale",
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Team BS"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "fabe": {
+   "qid": "Q3063503",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Fabe",
+   "birthName": null,
+   "born": {
+    "t": "1971-05-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Scred Connexion"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "faf-larage": {
+   "qid": "Q345777",
+   "kind": "person",
+   "desc": "rappeur et acteur français",
+   "wikipedia": "Faf Larage",
+   "birthName": "Raphaël Mussard",
+   "born": {
+    "t": "1971-03-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1987-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Gomez et Dubois"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "flynt": {
+   "qid": "Q3074644",
+   "kind": "person",
+   "desc": "rappeur et producteur français",
+   "wikipedia": "Flynt (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1977-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "18e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "fonky-family": {
+   "qid": "Q339863",
+   "kind": "group",
+   "desc": "groupe de hip hop français",
+   "wikipedia": "Fonky Family",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": "Marseille",
+   "ended": null,
+   "activeFrom": {
+    "t": "1994-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Epic Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Le Rat Luciano",
+    "Sat l'Artificier",
+    "Don Choa",
+    "Menzo",
+    "Pone"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "frenetik": {
+   "qid": "Q119296092",
+   "kind": "person",
+   "desc": "rappeur belge",
+   "wikipedia": "Frenetik",
+   "birthName": null,
+   "born": {
+    "t": "1998-12-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Evere",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "fresh-ladouille": {
+   "qid": "Q124081315",
+   "kind": "person",
+   "desc": "rappeur franco-malien",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1999-04-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Ivry-sur-Seine",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Mali"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "gambino": {
+   "qid": "Q134378953",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine algéro-tunisienne",
+   "wikipedia": "Gambino (rappeur)",
+   "birthName": "Mehdi",
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "gambino-la-mg": {
+   "qid": "Q124081317",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Gambino La MG",
+   "birthName": "Pierre Warren Mbala",
+   "born": {
+    "t": "1999-08-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Juvisy-sur-Orge",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Columbia Records",
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop français",
+    "drill",
+    "Afro Trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "gaulois": {
+   "qid": "Q130218361",
+   "kind": "person",
+   "desc": null,
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "genezio": {
+   "qid": "Q126392340",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Genezio",
+   "birthName": null,
+   "born": {
+    "t": "2003-06-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Chesnay",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "georgio": {
+   "qid": "Q36695463",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Georgio",
+   "birthName": null,
+   "born": {
+    "t": "1993-01-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Les Lilas",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2007-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ghetto-phenomene": {
+   "qid": "Q124024847",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Ghetto Phénomène",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2000-00-00",
+    "precision": 8
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "rap"
+   ],
+   "members": [
+    "Houari",
+    "Veazy",
+    "Friz",
+    "Bil-K"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "gotti-maras": {
+   "qid": "Q20972409",
+   "kind": "person",
+   "desc": "rappeur belgo-congolais",
+   "wikipedia": "Gotti Maras",
+   "birthName": "Josias Roulez Matari",
+   "born": {
+    "t": "1996-12-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bruxelles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Belgique",
+    "République démocratique du Congo"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "drill",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "graya": {
+   "qid": "Q124074074",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1992-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "green-montana": {
+   "qid": "Q104632488",
+   "kind": "person",
+   "desc": "rappeur et chanteur belge d'origine congolaise",
+   "wikipedia": "Green Montana",
+   "birthName": null,
+   "born": {
+    "t": "1993-06-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Verviers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "gringe": {
+   "qid": "Q18744760",
+   "kind": "person",
+   "desc": "rappeur, acteur et écrivain français",
+   "wikipedia": "Gringe",
+   "birthName": "Guillaume Pierre Yvon Tranchant",
+   "born": {
+    "t": "1980-02-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Poitiers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2004-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Casseurs Flowters"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "grodash": {
+   "qid": "Q123989175",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "guizmo": {
+   "qid": "Q3120713",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Guizmo (rappeur)",
+   "birthName": "Lamine Diakité",
+   "born": {
+    "t": "1991-01-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villeneuve-la-Garenne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Because Music"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "h-jeunecrack": {
+   "qid": "Q134539011",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "H JeuneCrack",
+   "birthName": "Achille Henry",
+   "born": {
+    "t": "2001-11-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Lille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2020-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "h-magnum": {
+   "qid": "Q17386004",
+   "kind": "person",
+   "desc": "rappeur et chanteur ivoirien",
+   "wikipedia": "H Magnum",
+   "birthName": "Guy-Hervé Imboua",
+   "born": {
+    "t": "1984-12-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Yopougon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1998-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Côte d'Ivoire"
+   ],
+   "labels": [
+    "Play Two",
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "hache-p": {
+   "qid": "Q124081320",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Hache-P",
+   "birthName": "Yomy Ange-Patrick",
+   "born": {
+    "t": "1992-09-03",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "La Tronche",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "hayce-lemsi": {
+   "qid": "Q17629798",
+   "kind": "person",
+   "desc": "rappeur franco-algérien",
+   "wikipedia": "Hayce Lemsi",
+   "birthName": null,
+   "born": {
+    "t": "1987-12-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Hassi Messaoud",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "hooss": {
+   "qid": "Q136789909",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "hornet-la-frappe": {
+   "qid": "Q42165021",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine algérienne",
+   "wikipedia": "Hornet La Frappe",
+   "birthName": "Mounir Ben Chettouh",
+   "born": {
+    "t": "1991-12-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Argenteuil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "hip-hop alternatif",
+    "trap",
+    "pop rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "hos-copperfield": {
+   "qid": "Q124081323",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "houari": {
+   "qid": "Q109007316",
+   "kind": "person",
+   "desc": "rappeur français d'origine algérienne",
+   "wikipedia": "Houari (rappeur)",
+   "birthName": "Houari Mohamed Arif",
+   "born": {
+    "t": "1990-08-13",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "8e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Ghetto Phénomène"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "houdi": {
+   "qid": "Q125895689",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Houdi",
+   "birthName": null,
+   "born": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Seine-et-Marne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ichon": {
+   "qid": "Q99486388",
+   "kind": "person",
+   "desc": "chanteur français",
+   "wikipedia": null,
+   "birthName": "Yann Wilfried Bella Ola",
+   "born": {
+    "t": "1990-09-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Montreuil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ideal-j": {
+   "qid": "Q3147794",
+   "kind": "group",
+   "desc": "groupe de hip-hop, français",
+   "wikipedia": "Ideal J",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Kery James",
+    "Teddy Corona",
+    "DJ Mehdi"
+   ],
+   "memberOf": [
+    "Mafia K'1 Fry"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ino-casablanca": {
+   "qid": "Q138007309",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-marocain",
+   "wikipedia": "Ino Casablanca",
+   "birthName": "Adam Kechi Chichoua",
+   "born": {
+    "t": "2000-08-00",
+    "precision": 10
+   },
+   "died": null,
+   "birthPlace": "Vilafranca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2022-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc",
+    "Espagne"
+   ],
+   "labels": [
+    "LCS RECORDZ"
+   ],
+   "genres": [
+    "urban",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "intouchable": {
+   "qid": "Q3153678",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Intouchable (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Demon One",
+    "Dry"
+   ],
+   "memberOf": [
+    "Mafia K'1 Fry"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "iron-sy": {
+   "qid": "Q3154537",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Iron Sy",
+   "birthName": null,
+   "born": {
+    "t": "1979-01-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "isha": {
+   "qid": "Q89044968",
+   "kind": "person",
+   "desc": "rappeur belge d'origine congolaise",
+   "wikipedia": "Isha (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1986-06-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Woluwe-Saint-Lambert",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "rap",
+    "hip-hop",
+    "trap",
+    "trip hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "isk": {
+   "qid": "Q124081326",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "ISK (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "2003-03-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Montréal",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "j9ueve": {
+   "qid": "Q118949367",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "J9ueve",
+   "birthName": null,
+   "born": {
+    "t": "2002-08-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "jarod": {
+   "qid": "Q111209556",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Jarod (rappeur)",
+   "birthName": "Karim Abada",
+   "born": {
+    "t": "1987-03-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "8e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2004-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jeanjass": {
+   "qid": "Q20973361",
+   "kind": "person",
+   "desc": "rappeur belge d'origine belgo-marocaine",
+   "wikipedia": "JeanJass",
+   "birthName": null,
+   "born": {
+    "t": "1988-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [
+    "Polydor Records"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "Caballero & JeanJass"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jeff-le-nerf": {
+   "qid": "Q3176526",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Jeff Le Nerf",
+   "birthName": null,
+   "born": {
+    "t": "1982-03-17",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Grenoble",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "IV My People"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jeune-lion": {
+   "qid": "Q140314043",
+   "kind": "person",
+   "desc": "rappeur franco-ivoirien",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Marcory",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Côte d'Ivoire"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jeune-morty": {
+   "qid": "Q139900060",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Daoukro",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Côte d'Ivoire"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "jey-brownie": {
+   "qid": "Q131389825",
+   "kind": "person",
+   "desc": "chanteur et rappeur congolais",
+   "wikipedia": "Jey Brownie",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Kinshasa",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "République démocratique du Congo"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jnr-slice": {
+   "qid": "Q111395801",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "JNR Slice",
+   "birthName": "Junior Aimé Bongo",
+   "born": {
+    "t": "2000-01-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Lille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2016-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Capitol Records"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "joeystarr": {
+   "qid": "Q762906",
+   "kind": "person",
+   "desc": "rappeur et acteur français",
+   "wikipedia": "JoeyStarr",
+   "birthName": "Didier Morville",
+   "born": {
+    "t": "1967-10-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "10ᵉ arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Epic Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Suprême NTM"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jrk-19": {
+   "qid": "Q130163150",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "jwles": {
+   "qid": "Q131390183",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Jwles",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kalif-hardcore": {
+   "qid": "Q124024864",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Kalif Hardcore",
+   "birthName": "Kamel Kasmi",
+   "born": {
+    "t": "1981-02-07",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Besançon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2003-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "Black Marché"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kamelancien": {
+   "qid": "Q1722909",
+   "kind": "person",
+   "desc": "rappeur et vidéaste franco-marocain",
+   "wikipedia": "Kamelancien",
+   "birthName": null,
+   "born": {
+    "t": "1978-01-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Kremlin-Bicêtre",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kamikaz": {
+   "qid": "Q108394935",
+   "kind": "person",
+   "desc": "rappeur franco-marocain originaire de Marseille",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1989-10-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Arles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kanoe": {
+   "qid": "Q124081334",
+   "kind": "person",
+   "desc": "rappeur franco-belge",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kayna-samet": {
+   "qid": "Q3194408",
+   "kind": "person",
+   "desc": "chanteuse et rappeuse française d'origine algérienne",
+   "wikipedia": "Kayna Samet",
+   "birthName": null,
+   "born": {
+    "t": "1980-09-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Nice",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1999-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Six-O-Nine"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kaza": {
+   "qid": "Q104874844",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Kaza (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "2000-12-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Fontenay-sous-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2018-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "cloud rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kdd": {
+   "qid": "Q3191347",
+   "kind": "group",
+   "desc": "groupe de hip hop français",
+   "wikipedia": "KDD",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [
+    "Columbia Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "kemmler": {
+   "qid": "Q109850601",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Kemmler (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1990-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "pop rap",
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "kerchak": {
+   "qid": "Q121616975",
+   "kind": "person",
+   "desc": "rappeur français d'origine ivoirienne",
+   "wikipedia": "Kerchak",
+   "birthName": null,
+   "born": {
+    "t": "2004-02-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Soisy-sous-Montmorency",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "khali": {
+   "qid": "Q118954942",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-marocain",
+   "wikipedia": "Khali (rappeur)",
+   "birthName": "Khalil Lakbir",
+   "born": {
+    "t": "1999-11-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Lyon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kheops": {
+   "qid": "Q3196161",
+   "kind": "person",
+   "desc": "DJ et producteur discographique français",
+   "wikipedia": "Kheops (DJ)",
+   "birthName": null,
+   "born": {
+    "t": "1966-05-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "IAM"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kls": {
+   "qid": "Q124081338",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kodes": {
+   "qid": "Q108084574",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Kodes (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1997-12-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Lamentin",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kofs": {
+   "qid": "Q69609087",
+   "kind": "person",
+   "desc": "rappeur franco-algérien",
+   "wikipedia": "Kofs",
+   "birthName": null,
+   "born": {
+    "t": "1990-08-18",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "8e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "kool-shen": {
+   "qid": "Q246518",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Kool Shen",
+   "birthName": "Bruno Lopes",
+   "born": {
+    "t": "1966-02-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Denis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1989-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Epic Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Suprême NTM"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "krisy": {
+   "qid": "Q130004515",
+   "kind": "person",
+   "desc": "rappeur, chanteur, lyriciste et ingénieur du son belge",
+   "wikipedia": "Krisy",
+   "birthName": null,
+   "born": {
+    "t": "1993-01-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Saint-Josse-ten-Noode",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "l-allemand": {
+   "qid": "Q131390219",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine algérienne (né 1995)",
+   "wikipedia": "L'Allemand (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1995-01-01",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Vénissieux",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "l-entourage": {
+   "qid": "Q17163483",
+   "kind": "group",
+   "desc": "collectif de hip-hop français",
+   "wikipedia": "L'Entourage",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [
+    "Nekfeu",
+    "Alpha Wann",
+    "Doums",
+    "Guizmo",
+    "2zer",
+    "Jazzy Bazz",
+    "Sneazzy",
+    "Mekra"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "l-or-du-commun": {
+   "qid": "Q59851816",
+   "kind": "group",
+   "desc": "groupe de rap belge",
+   "wikipedia": "L'Or du commun",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [
+    "Swing",
+    "Félé Flingue",
+    "Primero",
+    "Loxley"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "l-skadrille": {
+   "qid": "Q3204778",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "L'Skadrille",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-brigade": {
+   "qid": "Q3206883",
+   "kind": "group",
+   "desc": null,
+   "wikipedia": "La Brigade (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-cliqua": {
+   "qid": "Q3207526",
+   "kind": "group",
+   "desc": null,
+   "wikipedia": "La Cliqua",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1993-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Daddy Lord C"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-crapule": {
+   "qid": "Q134481178",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-famax": {
+   "qid": "Q140638541",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": null,
+   "birthName": "Billal Benachour",
+   "born": {
+    "t": "1993-04-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "2e arrondissement de Lyon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-mano-1-9": {
+   "qid": "Q131467162",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "La Mano 1.9",
+   "birthName": null,
+   "born": {
+    "t": "2001-08-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2020-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "la-rumeur": {
+   "qid": "Q3212543",
+   "kind": "group",
+   "desc": "groupe français de hip-hop",
+   "wikipedia": "La Rumeur (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Ékoué"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lacraps": {
+   "qid": "Q136095300",
+   "kind": "person",
+   "desc": "rappeur franco-algérien",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1985-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Roubaix",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "lamatrix": {
+   "qid": "Q125845834",
+   "kind": "person",
+   "desc": "rappeur franco-congolais",
+   "wikipedia": "Lamatrix",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "landy": {
+   "qid": "Q123002927",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Landy (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1996-02-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "19e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "pop rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lartiste": {
+   "qid": "Q20011526",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-marocain",
+   "wikipedia": "Lartiste",
+   "birthName": "Youssef Akdim",
+   "born": {
+    "t": "1985-07-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Marrakech",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2006-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [
+    "Purple Money",
+    "Because Music"
+   ],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lbenj": {
+   "qid": "Q111210138",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1993-03-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "le-3eme-il": {
+   "qid": "Q124081339",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "le-motif": {
+   "qid": "Q110092992",
+   "kind": "person",
+   "desc": "producteur, chanteur et auteur belge",
+   "wikipedia": "Le Motif (chanteur)",
+   "birthName": "Olivier Lesnicki",
+   "born": {
+    "t": "1989-04-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Ixelles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "leck": {
+   "qid": "Q3228744",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Leck (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1988-12-31",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Vitry-sur-Seine",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lemon-haze": {
+   "qid": "Q124081346",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "les-sages-poetes-de-la-rue": {
+   "qid": "Q3461390",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Sages Poètes de la rue",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Zoxea"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lesram": {
+   "qid": "Q118240570",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Lesram",
+   "birthName": null,
+   "born": {
+    "t": "1996-11-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "20e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lferda": {
+   "qid": "Q123554895",
+   "kind": "person",
+   "desc": "rappeur et chanteur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1991-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "lim": {
+   "qid": "Q1618130",
+   "kind": "person",
+   "desc": "musicien français",
+   "wikipedia": "LIM (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1979-07-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Boulogne-Billancourt",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Mo'vez Lang"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "limsa-d-aulnay": {
+   "qid": "Q124536108",
+   "kind": "person",
+   "desc": "rappeur français d'origine algérienne",
+   "wikipedia": "Limsa d'Aulnay",
+   "birthName": null,
+   "born": {
+    "t": "1986-12-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Aulnay-sous-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lonepsi": {
+   "qid": "Q65151363",
+   "kind": "person",
+   "desc": "auteur-compositeur-interprète français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1994-08-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "cloud rap",
+    "chanson française",
+    "slam"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lorage": {
+   "qid": "Q106419806",
+   "kind": "person",
+   "desc": "rappeur et coach suisse",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1993-01-15",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "lord-esperanza": {
+   "qid": "Q56318840",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Lord Esperanza",
+   "birthName": null,
+   "born": {
+    "t": "1996-09-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lossa": {
+   "qid": "Q125658192",
+   "kind": "person",
+   "desc": "chanteur français",
+   "wikipedia": "Lossa",
+   "birthName": null,
+   "born": {
+    "t": "2004-02-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Limoges",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2022-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "luidji": {
+   "qid": "Q111210370",
+   "kind": "person",
+   "desc": "chanteur et rappeur français d'origine haïtienne",
+   "wikipedia": "Luidji",
+   "birthName": null,
+   "born": {
+    "t": "1991-01-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villiers-le-Bel",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "RnB contemporain",
+    "soul"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lujipeka": {
+   "qid": "Q99693668",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Lujipeka",
+   "birthName": null,
+   "born": {
+    "t": "1995-09-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Rennes",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lycos": {
+   "qid": "Q105436438",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "2000-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2018-08-00",
+    "precision": 10
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "lyna-mahyem": {
+   "qid": "Q116753233",
+   "kind": "person",
+   "desc": "chanteuse franco-algérienne",
+   "wikipedia": "Lyna Mahyem",
+   "birthName": null,
+   "born": {
+    "t": "1995-06-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "12e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2017-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings",
+    "TuneCore",
+    "BMG Rights Management",
+    "The Orchard"
+   ],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain français",
+    "pop urbaine",
+    "pop française"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mac-tyer": {
+   "qid": "Q1304138",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine camerounaise",
+   "wikipedia": "Mac Tyer",
+   "birthName": "Socrate Petnga",
+   "born": {
+    "t": "1979-04-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Aubervilliers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Def Jam Recordings"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Tandem"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "madeinparis": {
+   "qid": "Q125550361",
+   "kind": "person",
+   "desc": "chanteur et rappeur français",
+   "wikipedia": "MadeInParis",
+   "birthName": null,
+   "born": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Saint-Martin",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "RnB contemporain",
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "mafia-k-1-fry": {
+   "qid": "Q1568465",
+   "kind": "group",
+   "desc": "collectif de rap français",
+   "wikipedia": "Mafia K'1 Fry",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [
+    "Idéal J",
+    "113",
+    "Intouchable"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mairo": {
+   "qid": "Q125732073",
+   "kind": "person",
+   "desc": "rappeur suisse",
+   "wikipedia": "Mairo",
+   "birthName": null,
+   "born": {
+    "t": "1995-07-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Neuchâtel",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "maska": {
+   "qid": "Q3297278",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Maska",
+   "birthName": null,
+   "born": {
+    "t": "1985-05-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sexion d'Assaut"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mc-jean-gab-1": {
+   "qid": "Q3272811",
+   "kind": "person",
+   "desc": "rappeur, comédien et romancier français",
+   "wikipedia": "MC Jean Gab'1",
+   "birthName": null,
+   "born": {
+    "t": "1967-01-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "medine": {
+   "qid": "Q3332672",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Médine (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1983-02-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Havre",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Din Records"
+   ],
+   "genres": [
+    "hip-hop français",
+    "rap hardcore",
+    "rap politique",
+    "leftist music"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mehdi-yz": {
+   "qid": "Q142176773",
+   "kind": "person",
+   "desc": null,
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1994-03-07",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "5e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "menelik": {
+   "qid": "Q1957717",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Ménélik (rappeur)",
+   "birthName": "Albert Tjamag",
+   "born": {
+    "t": "1970-09-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Yaoundé",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Posse 501"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "mhd": {
+   "qid": "Q23820256",
+   "kind": "person",
+   "desc": "rappeur et acteur français",
+   "wikipedia": "MHD (rappeur)",
+   "birthName": "Mohamed Sylla",
+   "born": {
+    "t": "1994-09-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "La Roche-sur-Yon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "Afro Trap",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "michel": {
+   "qid": "Q107143669",
+   "kind": "person",
+   "desc": "artiste français",
+   "wikipedia": "Michel (artiste)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Condé-sur-l'Escaut",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ministere-a-m-e-r": {
+   "qid": "Q3315172",
+   "kind": "group",
+   "desc": "groupe de hip-hop, français",
+   "wikipedia": "Ministère A.M.E.R.",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1990-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Musidisc"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Passi",
+    "Stomy Bugsy",
+    "DJ Ghetch",
+    "Doc Gynéco",
+    "Hamed Daye",
+    "Kenzy"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mister-v": {
+   "qid": "Q23816443",
+   "kind": "person",
+   "desc": "vidéaste et rappeur français",
+   "wikipedia": "Mister V",
+   "birthName": "Yvick Letexier",
+   "born": {
+    "t": "1993-08-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Grenoble",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "Le Woop"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mister-you": {
+   "qid": "Q3316975",
+   "kind": "person",
+   "desc": "rappeur franco-marocain",
+   "wikipedia": "Mister You",
+   "birthName": null,
+   "born": {
+    "t": "1984-02-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2003-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mo-vez-lang": {
+   "qid": "Q3317533",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Mo'vez Lang",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "LIM"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "moha-k": {
+   "qid": "Q107212107",
+   "kind": "person",
+   "desc": "chanteur marocain naturalisé français",
+   "wikipedia": "Moha K",
+   "birthName": null,
+   "born": {
+    "t": "2002-02-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Agadir",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "moha-mmz": {
+   "qid": "Q121634878",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine algéro-marocaine",
+   "wikipedia": "Moha MMZ",
+   "birthName": "Mohamed Lakmale",
+   "born": {
+    "t": "1998-01-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Villeneuve-Saint-Georges",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "moji-x-sboy": {
+   "qid": "Q131252940",
+   "kind": "group",
+   "desc": "groupe de rap belge",
+   "wikipedia": "Moji x Sboy",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "lo-fi",
+    "rap emo",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mokless": {
+   "qid": "Q135103377",
+   "kind": "person",
+   "desc": "rappeur franco-tunisien",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1977-01-01",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "18e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1993-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Tunisie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Scred Connexion"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "moubarak": {
+   "qid": "Q124024867",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "D'or et de platine"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mr-crazy": {
+   "qid": "Q60220967",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1997-05-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Maroc",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "myth-syzer": {
+   "qid": "Q48749872",
+   "kind": "person",
+   "desc": "compositeur français",
+   "wikipedia": "Myth Syzer",
+   "birthName": null,
+   "born": {
+    "t": "1989-11-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "La Roche-sur-Yon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "mz": {
+   "qid": "Q30093109",
+   "kind": "group",
+   "desc": "groupe de rap",
+   "wikipedia": "MZ (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": {
+    "t": "2007-00-00",
+    "precision": 9
+   },
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [
+    "Jok'Air"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "nahir": {
+   "qid": "Q124081357",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Nahir",
+   "birthName": "Rihan Packa",
+   "born": {
+    "t": "1998-06-02",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Le Blanc-Mesnil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2009-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "nelick": {
+   "qid": "Q65154180",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Nelick",
+   "birthName": null,
+   "born": {
+    "t": "1997-02-27",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Champigny-sur-Marne",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "nepal": {
+   "qid": "Q48746134",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Népal (rappeur)",
+   "birthName": "Clément Enzo Florian Di Fiore",
+   "born": {
+    "t": "1990-10-12",
+    "precision": 11
+   },
+   "died": {
+    "t": "2019-11-09",
+    "precision": 11
+   },
+   "birthPlace": "14e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2011-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "nessbeal": {
+   "qid": "Q290264",
+   "kind": "person",
+   "desc": "rappeur français d'origine marocaine",
+   "wikipedia": "Nessbeal",
+   "birthName": null,
+   "born": {
+    "t": "1978-08-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Boulogne-Billancourt",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "7th Magnitude"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Dicidens"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "niaks": {
+   "qid": "Q124081360",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1991-12-23",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "norsacce-berlusconi": {
+   "qid": "Q117353771",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-sénégalais",
+   "wikipedia": "Norsacce Berlusconi",
+   "birthName": null,
+   "born": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Val-d'Oise",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "667"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "nysay": {
+   "qid": "Q3346714",
+   "kind": "group",
+   "desc": "groupe de hip-hop français",
+   "wikipedia": "Nysay",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Salif"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "oboy": {
+   "qid": "Q85713571",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Oboy",
+   "birthName": "Mihaja Ramiarinarivo",
+   "born": {
+    "t": "1997-01-06",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Antananarivo",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "mumble rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "okis": {
+   "qid": "Q125550577",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Okis",
+   "birthName": null,
+   "born": {
+    "t": "1998-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Monplaisir",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2022-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap",
+    "boom bap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "ol-kainry": {
+   "qid": "Q3350127",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Ol Kainry",
+   "birthName": null,
+   "born": {
+    "t": "1980-03-28",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Évry",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Barclay"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "oldpee": {
+   "qid": "Q123643696",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "13 Block"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "osirus-jack": {
+   "qid": "Q111210909",
+   "kind": "person",
+   "desc": "rappeur franco-sénégalais",
+   "wikipedia": "Osirus Jack",
+   "birthName": null,
+   "born": {
+    "t": "1995-07-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Angers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Sénégal",
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [
+    "667"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "panama-bende": {
+   "qid": "Q65150549",
+   "kind": "group",
+   "desc": "collectif de hip-hop parisien",
+   "wikipedia": "Panama Bende",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "PLK"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "passi": {
+   "qid": "Q1395502",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-congolais",
+   "wikipedia": "Passi",
+   "birthName": null,
+   "born": {
+    "t": "1972-12-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Brazzaville",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1992-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "V2 Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Ministère A.M.E.R.",
+    "Bisso Na Bisso",
+    "Secteur Ä"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "pit-baccardi": {
+   "qid": "Q3389313",
+   "kind": "person",
+   "desc": "rappeur et chanteur camerounais",
+   "wikipedia": "Pit Baccardi",
+   "birthName": "Guillaume N'Goumou",
+   "born": {
+    "t": "1978-06-09",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Yaoundé",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Cameroun"
+   ],
+   "labels": [
+    "Première Classe"
+   ],
+   "genres": [
+    "hip-hop",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Secteur Ä",
+    "Noyau Dur"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "prime": {
+   "qid": "Q105834802",
+   "kind": "person",
+   "desc": "entrepreneur, rappeur et vidéaste web français",
+   "wikipedia": "Prime (vidéaste)",
+   "birthName": null,
+   "born": {
+    "t": "1992-09-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Aubervilliers",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Prime Corp Productions"
+   ],
+   "genres": [
+    "pop rap",
+    "urban"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "primero": {
+   "qid": "Q59944186",
+   "kind": "person",
+   "desc": "rappeur belge",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1901-00-00",
+    "precision": 7
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "L'Or du Commun"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "prince-waly": {
+   "qid": "Q67983309",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Prince Waly",
+   "birthName": "Moussa Magassa",
+   "born": {
+    "t": "1991-12-24",
+    "precision": 11
+   },
+   "died": {
+    "t": "2026-10-04",
+    "precision": 11
+   },
+   "birthPlace": "Montreuil",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "princess-anies": {
+   "qid": "Q3403435",
+   "kind": "person",
+   "desc": "rappeuse française",
+   "wikipedia": "Princess Aniès",
+   "birthName": null,
+   "born": {
+    "t": "1953-01-01",
+    "precision": 7
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Les Spécialistes"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "pso-thug": {
+   "qid": "Q24286868",
+   "kind": "group",
+   "desc": "duo de hip-hop français",
+   "wikipedia": "PSO Thug",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": "17e arrondissement de Paris",
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "psy-4-de-la-rime": {
+   "qid": "Q531961",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Psy 4 de la rime",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2001-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "361 Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Sya Styles",
+    "Soprano",
+    "Alonzo",
+    "Vincenzo"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "r-e-d-k": {
+   "qid": "Q124070055",
+   "kind": "person",
+   "desc": "artiste",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "retro-x": {
+   "qid": "Q113503144",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Retro X",
+   "birthName": "Bryan Masunda",
+   "born": {
+    "t": "1993-11-24",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Gonesse",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Because Music"
+   ],
+   "genres": [
+    "hip-hop",
+    "trap",
+    "rap emo",
+    "pop rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "roce": {
+   "qid": "Q3438057",
+   "kind": "person",
+   "desc": "rappeur algérien actif en France",
+   "wikipedia": "Rocé (rappeur)",
+   "birthName": "José Youcef Lamine Kaminsky",
+   "born": {
+    "t": "1977-01-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bab El Oued",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Algérie"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "rockin-squat": {
+   "qid": "Q3437974",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Rockin' Squat",
+   "birthName": "Mathias Crochon",
+   "born": {
+    "t": "1969-09-07",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1985-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Assassin"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "romeo-elvis": {
+   "qid": "Q30333843",
+   "kind": "person",
+   "desc": "rappeur belge",
+   "wikipedia": "Roméo Elvis",
+   "birthName": "Roméo Johnny Elvis Kiki Van Laeken",
+   "born": {
+    "t": "1992-12-13",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Uccle",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [
+    "Barclay"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "rounhaa": {
+   "qid": "Q108864996",
+   "kind": "person",
+   "desc": "rappeur franco-suisse",
+   "wikipedia": "Rounhaa",
+   "birthName": null,
+   "born": {
+    "t": "2000-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Lille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse",
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "rsko": {
+   "qid": "Q124721144",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine congolaise",
+   "wikipedia": "Rsko",
+   "birthName": "Mabiala Bienvenu Dianzenza",
+   "born": {
+    "t": "2003-12-25",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "13e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2020-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "s-crew": {
+   "qid": "Q16674556",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "S-Crew",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Nekfeu",
+    "2zer",
+    "Mekra",
+    "Framal"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "s-pion": {
+   "qid": "Q104860456",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": "Edgard Doamo",
+   "born": {
+    "t": "1991-08-16",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "s-pri-noir": {
+   "qid": "Q60832390",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d'origine sénégalaise et bissaoguinéenne",
+   "wikipedia": "S.Pri Noir",
+   "birthName": "Malick Mendosa",
+   "born": {
+    "t": "1986-09-18",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "14e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "rap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "saamou": {
+   "qid": "Q136789923",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "saian-supa-crew": {
+   "qid": "Q1075782",
+   "kind": "group",
+   "desc": "groupe de musique français",
+   "wikipedia": "Saïan Supa Crew",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1997-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Virgin Records"
+   ],
+   "genres": [
+    "hip-hop français",
+    "funk",
+    "dance hall"
+   ],
+   "members": [
+    "Féfé"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "salif": {
+   "qid": "Q3469754",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Salif",
+   "birthName": null,
+   "born": {
+    "t": "1981-03-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Clamart",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "AZ"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Nysay"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sam-s": {
+   "qid": "Q124070059",
+   "kind": "person",
+   "desc": "artiste",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sameer-ahmad": {
+   "qid": "Q140517609",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Sameer Ahmad",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "savage-toddy": {
+   "qid": "Q130892039",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Savage Toddy",
+   "birthName": null,
+   "born": {
+    "t": "2000-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sazamyzy": {
+   "qid": "Q133280782",
+   "kind": "person",
+   "desc": "rappeur français d'origine algérienne",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "scred-connexion": {
+   "qid": "Q369108",
+   "kind": "group",
+   "desc": "groupe rap français",
+   "wikipedia": "Scred Connexion",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Fabe"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "scylla": {
+   "qid": "Q19629308",
+   "kind": "person",
+   "desc": "rappeur et slameur belge",
+   "wikipedia": "Scylla (rappeur)",
+   "birthName": "Gilles Alpen",
+   "born": {
+    "t": "1980-10-14",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Bruxelles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2002-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [
+    "rap",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "OPAK"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sefyu": {
+   "qid": "Q2035152",
+   "kind": "person",
+   "desc": "rappeur franco-sénégalais",
+   "wikipedia": "Sefyu",
+   "birthName": "Youssef Soukouna",
+   "born": {
+    "t": "1981-04-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2000-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Sénégal"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sens-unik": {
+   "qid": "Q366165",
+   "kind": "group",
+   "desc": "groupe de musique suisse",
+   "wikipedia": "Sens Unik",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [
+    "Four Music"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "serane": {
+   "qid": "Q124250887",
+   "kind": "person",
+   "desc": "rappeur franco-argentin",
+   "wikipedia": "Serane",
+   "birthName": null,
+   "born": {
+    "t": "1999-01-29",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "shurik-n": {
+   "qid": "Q3482680",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Shurik'n",
+   "birthName": "Geoffroy Mussard",
+   "born": {
+    "t": "1966-03-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Miramas",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1986-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "hip-hop français",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "IAM"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "siboy": {
+   "qid": "Q36696806",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Siboy",
+   "birthName": "Joanault Theffic Babela Bely",
+   "born": {
+    "t": "1991-05-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Brazzaville",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "92I"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "sinik": {
+   "qid": "Q945150",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Sinik",
+   "birthName": null,
+   "born": {
+    "t": "1980-06-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "4e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Six-O-Nine"
+   ],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "slimka": {
+   "qid": "Q87436387",
+   "kind": "person",
+   "desc": "rappeur suisse",
+   "wikipedia": "Slimka",
+   "birthName": null,
+   "born": {
+    "t": "1994-04-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Genève",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Suisse"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "smeels": {
+   "qid": "Q125591076",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Smeels",
+   "birthName": null,
+   "born": {
+    "t": "1997-11-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sneazzy": {
+   "qid": "Q81655239",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Sneazzy",
+   "birthName": null,
+   "born": {
+    "t": "1992-01-12",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2008-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "1995"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "so-la-lune": {
+   "qid": "Q115265423",
+   "kind": "person",
+   "desc": "rappeur et chanteur franco-comorien",
+   "wikipedia": "So La Lune",
+   "birthName": null,
+   "born": {
+    "t": "1997-02-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Vénissieux",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sopico": {
+   "qid": "Q59286669",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Sopico",
+   "birthName": "Sofiane Limsa",
+   "born": {
+    "t": "1901-00-00",
+    "precision": 7
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "soso-maness": {
+   "qid": "Q89872556",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Soso Maness",
+   "birthName": "Sofiane Hakim Manessour",
+   "born": {
+    "t": "1987-03-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "3e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "pop urbaine",
+    "gangsta rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "spider-zed": {
+   "qid": "Q62581512",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1996-04-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "stavo": {
+   "qid": "Q131142621",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Stavo (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1992-09-01",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "still-fresh": {
+   "qid": "Q16236571",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Still Fresh",
+   "birthName": "Sekou Niare",
+   "born": {
+    "t": "1993-09-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Les Lilas",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2010-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "stomy-bugsy": {
+   "qid": "Q3499698",
+   "kind": "person",
+   "desc": "rappeur franco-capverdien",
+   "wikipedia": "Stomy Bugsy",
+   "birthName": "Gilles Duarte",
+   "born": {
+    "t": "1972-05-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "9e arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1991-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France",
+    "Cap-Vert"
+   ],
+   "labels": [
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Ministère A.M.E.R."
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "sully-sefil": {
+   "qid": "Q115044965",
+   "kind": "person",
+   "desc": null,
+   "wikipedia": "Sully Sefil",
+   "birthName": "Sully Dominique Sefil",
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "tagne": {
+   "qid": "Q112537827",
+   "kind": "person",
+   "desc": "rappeur maroco-camerounais",
+   "wikipedia": "Ilies Tagne",
+   "birthName": null,
+   "born": {
+    "t": "1997-07-13",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Casablanca",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc",
+    "Cameroun"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "tandem": {
+   "qid": "Q2151991",
+   "kind": "group",
+   "desc": "groupe de hip-hop, français",
+   "wikipedia": "Tandem (groupe)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Because Music"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Mac Tyer"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "team-bs": {
+   "qid": "Q18058499",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": "Team BS",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [
+    "La Fouine",
+    "Fababy",
+    "Sultan",
+    "Sindy"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "tflow": {
+   "qid": "Q110874495",
+   "kind": "person",
+   "desc": "rappeur marocain",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1994-10-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Taounate",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Maroc"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "thabiti": {
+   "qid": "Q124074090",
+   "kind": "person",
+   "desc": "rappeur et chanteur français d’origine comorienne",
+   "wikipedia": "Thabiti",
+   "birthName": "Thabiti Ibrahima",
+   "born": {
+    "t": "1997-12-22",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "5e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2016-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "rhythm and blues",
+    "rap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "the-shin-sekai": {
+   "qid": "Q7497220",
+   "kind": "group",
+   "desc": "groupe français de hip hop",
+   "wikipedia": "The Shin Sekaï",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2012-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Wati B"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [
+    "Dadju"
+   ],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "triplego": {
+   "qid": "Q138547784",
+   "kind": "group",
+   "desc": "duo de cloud rap montreuillois",
+   "wikipedia": "Triplego",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "cloud rap",
+    "hip-hop alternatif",
+    "trap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "tuerie": {
+   "qid": "Q126684020",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Tuerie (rappeur)",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Yaoundé",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "tunisiano": {
+   "qid": "Q2374721",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Tunisiano",
+   "birthName": null,
+   "born": {
+    "t": "1979-05-19",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Montmorency",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Columbia Records"
+   ],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sniper"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "twinsmatic": {
+   "qid": "Q123989321",
+   "kind": "group",
+   "desc": "groupe de rap français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "usky": {
+   "qid": "Q55600119",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": "Usky",
+   "birthName": "Marwen Alexandre Zaibat",
+   "born": {
+    "t": "1994-01-30",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2014-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "uzi": {
+   "qid": "Q104872246",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Uzi (rappeur)",
+   "birthName": "Mervin Mvulu Bundu",
+   "born": {
+    "t": "1999-09-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Fontainebleau",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2015-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "vacra": {
+   "qid": "Q123154277",
+   "kind": "person",
+   "desc": "chanteur de RnB français",
+   "wikipedia": "Vacra",
+   "birthName": null,
+   "born": {
+    "t": "1995-05-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Fontainebleau",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Universal Music France"
+   ],
+   "genres": [
+    "rap",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "vin-s": {
+   "qid": "Q113231992",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Vin's",
+   "birthName": null,
+   "born": {
+    "t": "1992-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": "Avignon",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2013-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Universal Music France",
+    "Capitol Music France"
+   ],
+   "genres": [
+    "rap politique",
+    "hip-hop progressif"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "wallace-cleaver": {
+   "qid": "Q127474118",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Wallace Cleaver",
+   "birthName": null,
+   "born": {
+    "t": "1998-03-31",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Blois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "winnterzuko": {
+   "qid": "Q122927291",
+   "kind": "person",
+   "desc": "rappeur hyperpop actif en France",
+   "wikipedia": "Winnterzuko",
+   "birthName": null,
+   "born": {
+    "t": "1998-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [],
+   "labels": [],
+   "genres": [
+    "hyperpop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "yanns": {
+   "qid": "Q115747225",
+   "kind": "person",
+   "desc": "chanteur français",
+   "wikipedia": "Yanns",
+   "birthName": "Yannick Schweitzer",
+   "born": {
+    "t": "1998-08-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Metz",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2021-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Believe"
+   ],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "yaro": {
+   "qid": "Q124081377",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Yaro (rappeur)",
+   "birthName": null,
+   "born": {
+    "t": "1996-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "yg-pablo": {
+   "qid": "Q124050999",
+   "kind": "person",
+   "desc": "rappeur et chanteur belge",
+   "wikipedia": "YG Pablo",
+   "birthName": null,
+   "born": {
+    "t": "2000-05-20",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Ixelles",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "younes": {
+   "qid": "Q111698964",
+   "kind": "person",
+   "desc": "rappeur, réalisateur et acteur français",
+   "wikipedia": "Younès Boucif",
+   "birthName": null,
+   "born": {
+    "t": "1995-00-00",
+    "precision": 9
+   },
+   "died": null,
+   "birthPlace": null,
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "youri": {
+   "qid": "Q124050911",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Morges",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "youssef-swatt-s": {
+   "qid": "Q116524734",
+   "kind": "person",
+   "desc": "rappeur belgo-algérien",
+   "wikipedia": "Youssef Swatt's",
+   "birthName": "Youssef Reziki",
+   "born": {
+    "t": "1998-02-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Tournai",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "Belgique"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "yuzmv": {
+   "qid": "Q126306492",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Yuzmv",
+   "birthName": null,
+   "born": {
+    "t": "1997-11-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Perpignan",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "zaho": {
+   "qid": "Q144166",
+   "kind": "person",
+   "desc": "chanteuse algéro-canadienne",
+   "wikipedia": "Zaho",
+   "birthName": "Zehira Darabid",
+   "born": {
+    "t": "1980-05-10",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Alger",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2005-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "Canada",
+    "Algérie"
+   ],
+   "labels": [
+    "Parlophone",
+    "Sony Music"
+   ],
+   "genres": [
+    "RnB contemporain",
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "zesau": {
+   "qid": "Q3575304",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Zesau",
+   "birthName": null,
+   "born": {
+    "t": "1981-01-08",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "zikxo": {
+   "qid": "Q124081381",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "1995-01-26",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Seine-Saint-Denis",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "zokush": {
+   "qid": "Q136914532",
+   "kind": "person",
+   "desc": "rappeur et chanteur français",
+   "wikipedia": null,
+   "birthName": null,
+   "born": {
+    "t": "2002-05-04",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Sainte-Geneviève-des-Bois",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "2019-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop",
+    "gangsta rap",
+    "drill",
+    "RnB contemporain"
+   ],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "nom"
+  },
+  "zoxea": {
+   "qid": "Q3576193",
+   "kind": "person",
+   "desc": "auteur-compositeur-interprète français",
+   "wikipedia": "Zoxea",
+   "birthName": null,
+   "born": {
+    "t": "1974-11-11",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Sèvres",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": {
+    "t": "1993-00-00",
+    "precision": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop français"
+   ],
+   "members": [],
+   "memberOf": [
+    "Sages Poètes de la Rue"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "zuukou-mayzie": {
+   "qid": "Q117883966",
+   "kind": "person",
+   "desc": "rappeur franco-sénégalais",
+   "wikipedia": "Zuukou Mayzie",
+   "birthName": null,
+   "born": null,
+   "died": null,
+   "birthPlace": "Île-de-France",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France",
+    "Sénégal"
+   ],
+   "labels": [],
+   "genres": [
+    "hip-hop"
+   ],
+   "members": [],
+   "memberOf": [
+    "667"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "le-rat-luciano": {
+   "qid": "Q2142661",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Le Rat Luciano",
+   "birthName": null,
+   "born": {
+    "t": "1976-04-21",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "2e arrondissement de Marseille",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [
+    "Sony Music"
+   ],
+   "genres": [
+    "hip-hop",
+    "rap"
+   ],
+   "members": [],
+   "memberOf": [
+    "Fonky Family"
+   ],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "nono-la-grinta": {
+   "qid": "Q135426298",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Nono La Grinta",
+   "birthName": null,
+   "born": {
+    "t": "2006-02-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "10ᵉ arrondissement de Paris",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
+  },
+  "youv-dee": {
+   "qid": "Q105320313",
+   "kind": "person",
+   "desc": "rappeur français",
+   "wikipedia": "Youv Dee",
+   "birthName": "Jamal Thioune",
+   "born": {
+    "t": "1996-03-05",
+    "precision": 11
+   },
+   "died": null,
+   "birthPlace": "Gonesse",
+   "formed": null,
+   "formedAt": null,
+   "ended": null,
+   "activeFrom": null,
+   "countries": [
+    "France"
+   ],
+   "labels": [],
+   "genres": [],
+   "members": [],
+   "memberOf": [],
+   "website": null,
+   "instagram": null,
+   "x": null,
+   "tiktok": null,
+   "youtube": null,
+   "spotify": null,
+   "match": "id"
   }
  }
 }

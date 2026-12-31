@@ -106,3 +106,14 @@ export async function artistRelated(artistId: number, limit = 8): Promise<Artist
     return [];
   }
 }
+
+/** Label crédité sur un album (fiche Deezer de la sortie). */
+export async function albumLabel(albumId: number): Promise<string | null> {
+  try {
+    const res = await deezerFetch<{ label?: string }>(`/album/${albumId}`);
+    const l = (res.label ?? "").trim();
+    return l && l.length <= 60 ? l : null;
+  } catch {
+    return null;
+  }
+}

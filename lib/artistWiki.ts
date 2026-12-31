@@ -33,6 +33,9 @@ function ageAt(born: WDate, at: Date | WDate): number | null {
   const [by, bm, bd] = born.t.split("-").map(Number); const [ey, em, ed] = end.split("-").map(Number);
   return ey - by - (em < bm || (em === bm && ed < bd) ? 1 : 0);
 }
+const PLACE_PREP: Record<string, string> = { "Seine-Maritime": "en Seine-Maritime", "Seine-Saint-Denis": "en Seine-Saint-Denis", "Seine-et-Marne": "en Seine-et-Marne", "Île-de-France": "en Île-de-France", Guadeloupe: "en Guadeloupe", Martinique: "en Martinique", "Val-d'Oise": "dans le Val-d'Oise", "Val-de-Marne": "dans le Val-de-Marne", Essonne: "dans l'Essonne", Yvelines: "dans les Yvelines", "Hauts-de-Seine": "dans les Hauts-de-Seine", Maroc: "au Maroc", "Algérie": "en Algérie", Tunisie: "en Tunisie", France: "en France", Belgique: "en Belgique", Suisse: "en Suisse" };
+/** « à Melun », « dans le 5e arrondissement de Marseille », « au Havre », « en Seine-Maritime ». */
+export const placeAt = (place: string) => PLACE_PREP[place] ?? (/^\d+(er|e|ᵉ) arrondissement/i.test(place) ? `dans le ${place}` : /^Le /.test(place) ? `au ${place.slice(3)}` : /^Les /.test(place) ? `aux ${place.slice(4)}` : `à ${place}`);
 const GENRE_OK = /rap|hip|trap|drill|r&b|rnb|pop|afro|cloud|raï|rai|zouk|soul|reggae|dancehall|variété/i;
 export const cleanGenres = (w: ArtistWiki) => w.genres.filter((g) => GENRE_OK.test(g)).slice(0, 3);
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} et ${xs[xs.length - 1]}`);
@@ -50,13 +53,13 @@ export function bioSentences(name: string, w: ArtistWiki, deezer: { fans?: numbe
     if (b) {
       const dead = !!w.died;
       const age = dead ? null : ageAt(w.born, new Date());
-      out.push(`${il} est ${fem ? "née" : "né"} ${w.born!.precision >= 11 ? "le" : "en"} ${b}${w.birthPlace ? ` à ${w.birthPlace}` : ""}${age ? ` et a ${age} ans` : ""}.`);
-    } else if (w.birthPlace) out.push(`${il} est ${fem ? "née" : "né"} à ${w.birthPlace}.`);
+      out.push(`${il} est ${fem ? "née" : "né"} ${w.born!.precision >= 11 ? "le" : "en"} ${b}${w.birthPlace ? ` ${placeAt(w.birthPlace)}` : ""}${age ? ` et a ${age} ans` : ""}.`);
+    } else if (w.birthPlace) out.push(`${il} est ${fem ? "née" : "né"} ${placeAt(w.birthPlace)}.`);
     if (w.died) { const a = ageAt(w.born, w.died); out.push(`${il} est ${fem ? "décédée" : "décédé"} le ${frDate(w.died)}${a ? `, à ${a} ans` : ""}.`); }
     if (w.memberOf.length) out.push(`${il} est aussi ${fem ? "connue" : "connu"} comme membre de ${list(w.memberOf)}.`);
   } else {
     const f = frDate(w.formed);
-    if (f || w.formedAt) out.push(`Le groupe s'est formé${f ? ` en ${yearOf(w.formed)}` : ""}${w.formedAt ? ` à ${w.formedAt}` : ""}.`);
+    if (f || w.formedAt) out.push(`Le groupe s'est formé${f ? ` en ${yearOf(w.formed)}` : ""}${w.formedAt ? ` ${placeAt(w.formedAt)}` : ""}.`);
     if (w.members.length) out.push(`Il réunit ${list(w.members)}.`);
     if (w.ended) out.push(`Le groupe s'est séparé en ${yearOf(w.ended)}.`);
   }

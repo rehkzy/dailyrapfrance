@@ -4834,3 +4834,17 @@ span.x-ava.own { background: var(--red) !important; color: #fff !important; }
 .guide-sources ul { display: grid; gap: 6px; font-size: 13px; }
 .guide-sources a { color: rgba(247, 239, 230, 0.78); text-decoration: underline; text-underline-offset: 2px; }
 .guide-sources a:hover { color: #F7EFE6; }
+
+/* Questions fréquentes d'une fiche artiste */
+.fiche-qa { margin-top: 40px; }
+.fiche-qa details { border-top: 1px solid rgba(247,239,230,.1); }
+.fiche-qa details:last-of-type { border-bottom: 1px solid rgba(247,239,230,.1); }
+.fiche-qa summary { list-style: none; cursor: pointer; padding: 14px 28px 14px 0; position: relative; }
+.fiche-qa summary::-webkit-details-marker { display: none; }
+.fiche-qa summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; color: rgba(247,239,230,.5); }
+.fiche-qa details[open] summary::after { content: "–"; }
+.fiche-qa summary h3 { display: inline; font-size: 15px; font-weight: 600; color: #f7efe6; }
+.fiche-qa summary:focus-visible { outline: 2px solid #f7efe6; outline-offset: 2px; border-radius: 6px; }
+.fiche-qa details p { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: rgba(247,239,230,.78); max-width: 62ch; }
+.fiche-qa-src { margin-top: 12px; font-size: 12px; line-height: 1.5; color: rgba(247,239,230,.5); }
+.fiche-qa-src a { text-decoration: underline; text-underline-offset: 3px; }
