@@ -2,6 +2,7 @@ import "server-only";
 import { geolocation, ipAddress } from "@vercel/functions/headers";
 import { createClient } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
+import { utmOf } from "@/lib/trafficSource";
 
 export async function logVisit(req: NextRequest): Promise<void> {
   try {
@@ -19,6 +20,15 @@ export async function logVisit(req: NextRequest): Promise<void> {
       return;
     }
 
+    // Préchargement d'une page par le site lui-même (survol d'un lien) : personne ne l'a ouverte.
+    if (req.headers.get("next-router-prefetch") || req.headers.get("purpose") === "prefetch") return;
+
+    // Provenance : le site d'origine s'il est externe, sinon le marqueur du lien (?utm_source=…).
+    const header = req.headers.get("referer");
+    let external = false;
+    try { external = !!header && !new URL(header).hostname.includes("dailyrapfrance"); } catch { external = false; }
+    const referer = external ? header : utmOf(req.nextUrl.searchParams) ?? header;
+
     const geo = geolocation(req);
     const ip = ipAddress(req);
 
@@ -29,7 +39,7 @@ export async function logVisit(req: NextRequest): Promise<void> {
       city: geo.city ?? null,
       region: geo.region ?? null,
       path: pathname,
-      referer: req.headers.get("referer"),
+      referer,
       user_agent: req.headers.get("user-agent"),
     });
   } catch {

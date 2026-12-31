@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin, adminClient } from "@/lib/adminAuth";
 
 import { selectAll } from "@/lib/dbAll";
+import { botName, sourceOfVisit } from "@/lib/trafficSource";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -16,9 +17,10 @@ export const maxDuration = 60;
 type Visit = { ip: string | null; country: string | null; city: string | null; path: string | null; referer: string | null; user_agent: string | null; created_at: string };
 
 function day(iso: string) { return iso.slice(0, 10); }
-function hostOf(ref: string | null) {
-  if (!ref) return "Direct";
-  try { const h = new URL(ref).hostname.replace(/^www\./, ""); return h.includes("dailyrapfrance") ? "Interne" : h; } catch { return "Autre"; }
+function hostOf(ref: string | null, ua: string | null) {
+  if (botName(ua)) return "Robots";
+  if (ref && ref.includes("dailyrapfrance") && !ref.startsWith("utm:")) return "Interne";
+  return sourceOfVisit([ref], ua).source;
 }
 function device(ua: string | null) {
   if (!ua) return "Inconnu";
@@ -89,7 +91,7 @@ async function period(from: Date, to: Date) {
     perDay[d].visits++;
     if (!visitorsPerDay.has(d)) visitorsPerDay.set(d, new Set());
     visitorsPerDay.get(d)!.add(vid); visitorsAll.add(vid);
-    inc(pages, normPath(v.path)); inc(sources, hostOf(v.referer));
+    inc(pages, normPath(v.path)); inc(sources, hostOf(v.referer, v.user_agent));
     if (v.country) inc(countries, v.country); if (v.city) inc(cities, `${v.city}${v.country ? ` (${v.country})` : ""}`);
     inc(devices, device(v.user_agent)); inc(browsers, browser(v.user_agent)); inc(oses, os(v.user_agent));
     const dt = new Date(v.created_at); hours[(dt.getUTCHours() + 1) % 24]++; weekdays[(dt.getUTCDay() + 6) % 7]++; // ≈ heure de Paris

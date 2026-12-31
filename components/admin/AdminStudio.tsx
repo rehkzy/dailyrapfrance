@@ -44,7 +44,7 @@ const GROUPS: { label: string; items: { id: SectionId; label: string; Icon: type
   ] },
   { label: "Audience", items: [
     { id: "audience", label: "Analytics", Icon: TrendingUp, hint: "Trafic, jeu, joueurs — par période" },
-    { id: "visits", label: "Visites", Icon: Globe, hint: "Journal des visites" },
+    { id: "visits", label: "Visites", Icon: Globe, hint: "Visites regroupées et provenance" },
   ] },
   { label: "Communication", items: [{ id: "email", label: "Mails", Icon: Mail, hint: "Envoi ciblé" }] },
   { label: "Réglages", items: [{ id: "settings", label: "Pilotage du site", Icon: SettingsIcon, hint: "Annonce, maintenance, interrupteurs" }] },

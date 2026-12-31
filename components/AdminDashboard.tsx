@@ -478,112 +478,203 @@ export function AudienceTab() {
   );
 }
 
-// ── Visites (IP) ─────────────────────────────────────────────────────────
+// ── Visites regroupées et provenance du trafic ───────────────────────────
 
-type VisitLog = {
-  id: number;
-  ip: string | null;
-  country: string | null;
-  city: string | null;
-  region: string | null;
-  path: string | null;
-  referer: string | null;
-  user_agent: string | null;
-  created_at: string;
+type TrafficSource = { source: string; family: string; visits: number; visitors: number; pages: number };
+type GroupedVisit = {
+  id: string; start: string; end: string; source: string; family: string;
+  city: string | null; country: string | null; ip: string | null; device: string;
+  landing: string; pages: { path: string; at: string }[]; pageCount: number;
+};
+type VisitsData = {
+  days: number;
+  totals: { visits: number; visitors: number; pages: number; bots: number };
+  sources: TrafficSource[];
+  bots: { label: string; value: number }[];
+  listed: number;
+  visits: GroupedVisit[];
 };
 
+const PERIODS = [{ days: 1, label: "Aujourd'hui" }, { days: 7, label: "7 jours" }, { days: 30, label: "30 jours" }];
+const FAMILY_ORDER = ["Réseaux sociaux", "Recherche", "IA", "Direct", "Autres sites"];
+
+function visitLength(a: string, b: string) {
+  const s = Math.round((Date.parse(b) - Date.parse(a)) / 1000);
+  if (s < 5) return "passage éclair";
+  if (s < 60) return `${s} s`;
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+}
+function hourOf(iso: string) {
+  return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
 export function VisitsTab() {
-  const [visits, setVisits] = useState<VisitLog[]>([]);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(false);
-  const [total, setTotal] = useState(0);
+  const [days, setDays] = useState(7);
+  const [source, setSource] = useState<string | null>(null);
+  const [data, setData] = useState<VisitsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [shown, setShown] = useState(20);
+  const [opened, setOpened] = useState<string | null>(null);
+  const [showBots, setShowBots] = useState(false);
 
-  const load = useCallback((p: number) => {
-    setLoading(true);
-    fetch(`/api/admin/visits?page=${p}`)
+  useEffect(() => {
+    let alive = true;
+    setLoading(true); setShown(20); setOpened(null);
+    fetch(`/api/admin/visits?days=${days}${source ? `&source=${encodeURIComponent(source)}` : ""}`)
       .then((r) => r.json())
-      .then((d) => {
-        if (d.error) setError(d.error);
-        else {
-          setVisits(d.visits);
-          setHasMore(d.hasMore);
-          setTotal(d.total);
-        }
-      })
-      .catch(() => setError("Chargement impossible."))
-      .finally(() => setLoading(false));
-  }, []);
-  useEffect(() => load(page), [page, load]);
+      .then((d) => { if (!alive) return; if (d.error) setError(d.error); else { setError(null); setData(d); } })
+      .catch(() => alive && setError("Chargement impossible."))
+      .finally(() => alive && setLoading(false));
+    return () => { alive = false; };
+  }, [days, source]);
 
   if (error) return <ErrorCard message={error} />;
 
-  return (
-    <div className="space-y-4">
-      <section className="space-y-3">
-        <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint">Journal des visites (anonyme)</p>
-        <p className="text-[11px] text-ink-faint leading-relaxed">
-          {total} visite{total > 1 ? "s" : ""} journalisée{total > 1 ? "s" : ""} — IP et géolocalisation fournies par
-          Vercel, capturées côté serveur à chaque page vue (hors admin, API et fichiers statiques).
-        </p>
-      </section>
+  const t = data?.totals;
+  const max = Math.max(1, ...(data?.sources ?? []).map((s) => s.visits));
+  const families = FAMILY_ORDER.map((f) => ({ family: f, items: (data?.sources ?? []).filter((s) => s.family === f) })).filter((f) => f.items.length);
 
-      {loading ? (
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {PERIODS.map((p) => (
+          <button
+            key={p.days}
+            onClick={() => { setDays(p.days); setSource(null); }}
+            className={`rounded-full px-4 py-2 text-xs font-mono transition-colors ${days === p.days ? "bg-ink text-bg" : "glass text-ink-faint hover:text-ink"}`}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      {!data ? (
         <Loading />
       ) : (
-        <div className="card overflow-x-auto" data-lenis-prevent>
-          <table className="w-full text-sm min-w-[820px]">
-            <thead>
-              <tr className="text-left text-[11px] font-mono uppercase tracking-wide text-ink-faint border-b border-white/8">
-                <th className="px-4 py-3">IP</th>
-                <th className="px-4 py-3">Localisation</th>
-                <th className="px-4 py-3">Page</th>
-                <th className="px-4 py-3">Référent</th>
-                <th className="px-4 py-3">Date</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/5">
-              {visits.map((v) => (
-                <tr key={v.id} className="hover:bg-white/[0.03]">
-                  <td className="px-4 py-3 font-mono text-xs">{v.ip ?? "—"}</td>
-                  <td className="px-4 py-3 text-ink-muted text-xs">
-                    {[v.city, v.region, v.country].filter(Boolean).join(", ") || "—"}
-                  </td>
-                  <td className="px-4 py-3 font-mono text-xs truncate max-w-[220px]">{v.path ?? "—"}</td>
-                  <td className="px-4 py-3 text-ink-faint text-xs truncate max-w-[180px]">{v.referer ?? "direct"}</td>
-                  <td className="px-4 py-3 text-ink-faint text-xs font-mono">{fmtDate(v.created_at)}</td>
-                </tr>
-              ))}
-              {visits.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-ink-faint text-sm">
-                    Aucune visite journalisée pour l&apos;instant.
-                  </td>
-                </tr>
+        <div className={`space-y-5 transition-opacity ${loading ? "opacity-50" : ""}`}>
+          <div className="card grid grid-cols-3 divide-x divide-white/10">
+            {[
+              { label: "Visites", value: t!.visits, sub: "passages sur le site" },
+              { label: "Visiteurs", value: t!.visitors, sub: "appareils différents" },
+              { label: "Pages vues", value: t!.pages, sub: t!.visits ? `${(t!.pages / t!.visits).toFixed(1).replace(".", ",")} par visite` : "—" },
+            ].map((k) => (
+              <div key={k.label} className="p-4">
+                <p className="text-[11px] font-mono uppercase tracking-wide text-ink-faint">{k.label}</p>
+                <p className="font-display text-2xl sm:text-3xl font-bold mt-1">{k.value.toLocaleString("fr-FR")}</p>
+                <p className="text-[11px] text-ink-faint mt-1 leading-snug">{k.sub}</p>
+              </div>
+            ))}
+          </div>
+
+          <section className="card p-4 sm:p-5 space-y-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint">D&apos;où vient le trafic</p>
+              {source && (
+                <button onClick={() => setSource(null)} className="text-xs text-ink-faint hover:text-ink underline underline-offset-4">
+                  Tout afficher
+                </button>
               )}
-            </tbody>
-          </table>
+            </div>
+            {families.length === 0 && <p className="text-sm text-ink-faint">Aucune visite sur cette période.</p>}
+            {families.map((f) => (
+              <div key={f.family} className="space-y-1">
+                <p className="text-xs text-ink-faint flex justify-between">
+                  <span>{f.family}</span>
+                  <span className="font-mono">
+                    {Math.round((f.items.reduce((n, s) => n + s.visits, 0) / Math.max(1, t!.visits)) * 100)} %
+                  </span>
+                </p>
+                {f.items.map((s) => {
+                  const on = source === s.source;
+                  return (
+                    <button
+                      key={s.source}
+                      onClick={() => setSource(on ? null : s.source)}
+                      aria-pressed={on}
+                      className={`w-full flex items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors ${on ? "bg-white/8" : "hover:bg-white/[0.04]"}`}
+                    >
+                      <span className="text-sm w-36 sm:w-44 truncate shrink-0">{s.source === "Direct" ? "Direct ou inconnu" : s.source}</span>
+                      <span className="flex-1 h-1.5 rounded-full bg-white/5 overflow-hidden">
+                        <span className="block h-full rounded-full bg-ink/70" style={{ width: `${Math.max(2, (s.visits / max) * 100)}%` }} />
+                      </span>
+                      <span className="text-xs font-mono w-12 text-right shrink-0">{s.visits.toLocaleString("fr-FR")}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+            <p className="text-[11px] text-ink-faint leading-relaxed">
+              Touche une ligne pour voir ses visites. « Direct ou inconnu » : lien tapé, favori, ou appli qui ne dit pas
+              d&apos;où vient le visiteur.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-ink-faint">
+              {source ? `Visites venues de ${source === "Direct" ? "Direct ou inconnu" : source}` : "Dernières visites"} · {data.listed.toLocaleString("fr-FR")}
+            </p>
+            <div className="card divide-y divide-white/5">
+              {data.visits.slice(0, shown).map((v) => {
+                const isOpen = opened === v.id;
+                return (
+                  <div key={v.id}>
+                    <button onClick={() => setOpened(isOpen ? null : v.id)} aria-expanded={isOpen} className="w-full text-left px-4 py-3 hover:bg-white/[0.03]">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="text-sm font-medium truncate">{v.source === "Direct" ? "Direct ou inconnu" : v.source}</span>
+                        <span className="text-[11px] font-mono text-ink-faint shrink-0">{fmtDate(v.start)}</span>
+                      </span>
+                      <span className="block text-xs text-ink-faint mt-0.5 truncate">
+                        {[v.city, v.country].filter(Boolean).join(", ") || "Lieu inconnu"} · {v.device} · {v.pageCount} page{v.pageCount > 1 ? "s" : ""} · {visitLength(v.start, v.end)}
+                      </span>
+                      <span className="block text-xs font-mono text-ink-muted mt-0.5 truncate">{v.landing}</span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 pb-3 space-y-1">
+                        {v.pages.map((p, i) => (
+                          <p key={i} className="flex gap-3 text-xs font-mono">
+                            <span className="text-ink-faint shrink-0">{hourOf(p.at)}</span>
+                            <span className="truncate">{p.path}</span>
+                          </p>
+                        ))}
+                        {v.pageCount > v.pages.length && <p className="text-xs text-ink-faint">… et {v.pageCount - v.pages.length} autres pages</p>}
+                        <p className="text-[11px] text-ink-faint pt-1">IP {v.ip ?? "inconnue"}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {data.visits.length === 0 && <p className="px-4 py-8 text-center text-ink-faint text-sm">Aucune visite sur cette période.</p>}
+            </div>
+            {shown < data.visits.length ? (
+              <button onClick={() => setShown((n) => n + 40)} className="glass rounded-full px-4 py-2 text-xs font-mono text-ink-faint hover:text-ink">
+                Afficher plus
+              </button>
+            ) : data.listed > data.visits.length ? (
+              <p className="text-[11px] text-ink-faint">Les {data.visits.length} plus récentes sont affichées. Choisis une provenance ou une période plus courte pour voir les autres.</p>
+            ) : null}
+          </section>
+
+          {t!.bots > 0 && (
+            <section className="text-xs text-ink-faint space-y-2">
+              <button onClick={() => setShowBots((b) => !b)} aria-expanded={showBots} className="underline underline-offset-4 hover:text-ink">
+                {t!.bots.toLocaleString("fr-FR")} passages de robots écartés du compte
+              </button>
+              {showBots && (
+                <div className="card p-4 space-y-1">
+                  {data.bots.map((b) => (
+                    <p key={b.label} className="flex justify-between gap-3">
+                      <span>{b.label}</span>
+                      <span className="font-mono">{b.value.toLocaleString("fr-FR")}</span>
+                    </p>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
         </div>
       )}
-
-      <div className="flex items-center justify-between text-xs font-mono text-ink-faint">
-        <button
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-          disabled={page === 1}
-          className="glass rounded-full px-4 py-2 disabled:opacity-30 hover:text-ink transition-colors"
-        >
-          Page précédente
-        </button>
-        <span>Page {page}</span>
-        <button
-          onClick={() => setPage((p) => p + 1)}
-          disabled={!hasMore}
-          className="glass rounded-full px-4 py-2 disabled:opacity-30 hover:text-ink transition-colors"
-        >
-          Page suivante
-        </button>
-      </div>
     </div>
   );
 }
