@@ -179,8 +179,9 @@ export default function ThemePicker({
     return [...set].sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab]);
-  // Des centaines d'artistes : sans lettre choisie, on montre les 60 premiers (les plus connus) plutôt que de charger 900 pochettes.
-  const ARTISTS_PREVIEW = 60;
+  // « Tous » montre vraiment tous les artistes (les pochettes ne se chargent qu'à l'approche de l'écran).
+  // Au-delà de 300, on coupe pour ne pas alourdir la page : une lettre ou la recherche affiche le reste.
+  const ARTISTS_PREVIEW = 300;
   const catAll = letter ? catItems.filter((t) => firstLetter(t.label) === letter) : catItems;
   const catShown = tab === "Artistes" && !letter ? catAll.slice(0, ARTISTS_PREVIEW) : catAll;
 
